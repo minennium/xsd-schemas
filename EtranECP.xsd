@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+  <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories" schemaLocation="EtranCategories.xsd"/>
+  <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+  
+  <xs:annotation>
+    <xs:documentation>Сообщения информационного обмена АС Этран -внешнее АСУ.ЭЦП</xs:documentation>
+  </xs:annotation>
+
+  <xs:element name="ECPWaitDocStatus" type="SimpleStatus">
+    <xs:annotation>
+      <xs:documentation>Запрос списка документов, ожидающих подписания ЭЦП. В ответ АС Этран возвращает ECPWaitDocStatusReply</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  
+  <xs:element name="ECPWaitDocStatusReplay">
+    <xs:annotation>
+      <xs:documentation>Список документов, ожидающих подписания ЭЦП. Ответ на запрос ECPWaitDocStatus</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="SimpleStatusAnswer">
+          <xs:sequence>
+            <xs:element ref="ECPWaitDocument" minOccurs="0" maxOccurs="unbounded">
+            </xs:element>          
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>  
+
+  <xs:element name="ECPWaitDocument">
+    <xs:annotation>
+      <xs:documentation> Документ, ожидающий подписания ЭЦП</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>   
+     <xs:sequence>
+       <xs:element name="Document" type="SimpleDocument" minOccurs="1" maxOccurs="1">
+         <xs:annotation>
+           <xs:documentation>Электронный документ, в котором необходимо выполнить подписание ЭЦП.</xs:documentation>
+         </xs:annotation>
+       </xs:element>
+       <xs:element name="ECPDate" type="ecat:DateTimeType" minOccurs="1" maxOccurs="1">
+         <xs:annotation>
+           <xs:documentation>Дата фиксации в АС Этран документа, ожидающего подписания ЭЦП</xs:documentation>
+         </xs:annotation>
+       </xs:element>
+       <xs:element name="WaitECPDate" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+         <xs:annotation>
+           <xs:documentation>Дата прекращения ожидания подписания ЭЦП, при отсутствии бессрочно</xs:documentation>
+         </xs:annotation>
+       </xs:element>
+      <xs:element ref="ECPDocType" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Тип документа, ожидающего подписания ЭЦП</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="ECPDocType" type="ECPDocTypeType"/>
+  <xs:complexType name="ECPDocTypeType">
+    <xs:annotation>
+      <xs:documentation>Тип подписываемого ЭЦП документа, обычно заголовок текстового представления (корешок ДВ, квитанция, заявление)</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="ECPDocTypeID" type="ecat:IDShortPosType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Идентификатор типа подписываемого ЭЦП документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ECPDocTypeName" type="ecat:String100Type" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Название типа подписываемого ЭЦП документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

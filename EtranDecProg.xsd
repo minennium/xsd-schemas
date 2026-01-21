@@ -1,0 +1,510 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - внешнее АСУ. 
+Декадный прогноз</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="GetDecProgn">
+        <xs:annotation>
+            <xs:documentation>Запрос Декадного прогноза</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_id" minOccurs="1" maxOccurs="1" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetClaimList">
+        <xs:annotation>
+            <xs:documentation>Запрос списка ГУ-12</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ClOrgId" minOccurs="1" maxOccurs="1" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор клиента.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Year" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Год</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Decada" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Декада</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Month" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Месяц</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Station" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Код ЕСР станции</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Station" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Код ЕСР станции</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NomGr" type="ecat:TSimpleCode" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Номенклатурная группа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="PSogl" type="xs:int" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Признак постоения списка:
+1 - Согласованные ГУ-12
+0 - Не согласованные ГУ-12</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DecPrognStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос статусов Декадного прогноза</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Status" minOccurs="1" maxOccurs="1" type="SimpleStatus">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ClOrgId" minOccurs="0" maxOccurs="1" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор клиента.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Year" type="ecat:String5Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Год</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Decada" type="ecat:String5Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Декада</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Month" type="ecat:String5Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Месяц</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SetDecProgn">
+        <xs:annotation>
+            <xs:documentation>Передача Декадного прогноза</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ClOrgId" minOccurs="1" maxOccurs="1" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор клиента.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Doc_id" minOccurs="1" maxOccurs="1" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Year" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Год</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Decada" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Декада</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Month" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Месяц</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element ref="DecPrognos" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DecPrognStatusReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element minOccurs="0" ref="DECPROGN"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetDecPrognReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="ClOrgId" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор клиента.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Doc_id" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Year" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Год</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Decada" type="ecat:String5Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Декада</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Month" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Месяц</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element ref="DecPrognos" minOccurs="0" maxOccurs="unbounded">
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SetDecPrognReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="ClOrgId" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор клиента.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Doc_id" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Year" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Год</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Decada" type="ecat:String5Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Декада</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Month" type="ecat:String5Type" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Месяц</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element ref="DecPrognos" minOccurs="0" maxOccurs="unbounded">
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetClaimListReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="List" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="List">
+        <xs:annotation>
+            <xs:documentation>Список ГУ-12</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Claim_id" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>ИД заявки ГУ-12</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Claim_Num" type="ecat:String255Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Номер заявки ГУ-12</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Checked" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Флаг выбора ГУ-12 (1-Да, 0-Нет)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NomGr" type="ecat:TSimpleCode" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Номенклатурная группа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="SoglVag" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Согласованные объёмы, вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="SoglTonn" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Согласованные объёмы, тонн</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FR_ID" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>ИД Груза</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FR_CODE_ETSNG" type="ecat:String20Type" minOccurs="0"
+                    maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Код груза ЕТСНГ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FR_NAME" type="ecat:String255Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Наименование груза</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FR_SHORT_NAME" type="ecat:String255Type" minOccurs="0"
+                    maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Наименование груза сокращённое</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ST_ID" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>ИД Станции назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ST_CODE" type="ecat:String20Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Код ЕСР</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ST_NAME" type="ecat:String255Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Наименование станции назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RW_ID" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>ИД дороги назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RW_NAME" type="ecat:String255Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Наименование дороги назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SoglRow">
+        <xs:annotation>
+            <xs:documentation>Объёмы по согласованным заявкам</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Claim_id" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>ИД заявки ГУ-12</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Claim_flag" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Флаг выбора ГУ-12 (1-Да, 0-Нет)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CLPrognPogrVag" type="xs:integer" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Объём, вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CLPrognPogrTonn" type="xs:integer" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Объём, вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="NotSoglRow">
+        <xs:annotation>
+            <xs:documentation>Объёмы по несогласованным заявкам</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Claim_id" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>ИД заявки ГУ-12</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Claim_flag" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Флаг выбора ГУ-12 (1-Да, 0-Нет)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CLPrognPogrVag" type="xs:integer" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Объём, вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CLPrognPogrTonn" type="xs:integer" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Объём, вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DecPrognos">
+        <xs:annotation>
+            <xs:documentation>Декадный прогноз погрузки</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" minOccurs="0" name="numpp" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Порядковый номер строки</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" name="DPR_STNGG_ID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор строки</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="Station" type="TStation">
+                    <xs:annotation>
+                        <xs:documentation>Станция отправления</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="NomGr" type="ecat:TSimpleCode">
+                    <xs:annotation>
+                        <xs:documentation>Номенклатурная группа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="PrognPogrVag" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Прогноз погрузки, вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="PrognPogrTonn" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Прогноз погрузки, тонн</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="SoglVag" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Согласованные объёмы, вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="SoglTonn" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Согласованные объёмы, тонн</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="NSoglVag" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Несогласованные объёмы, вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="NSoglTonn" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Несогласованные объёмы, тонн</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="SoglRow"/>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="NotSoglRow"/>
+                <xs:element minOccurs="0" ref="Reason"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Reason">
+        <xs:annotation>
+            <xs:documentation>Причины невыполнения</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" minOccurs="1" name="ID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>ИД причины по НСИ clp_reason</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="CODE" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Код причины по clp_reason</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="COUNT" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Количество вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="NAME" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование причины</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DECPROGN">
+        <xs:annotation>
+            <xs:documentation>Документы статуса</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" minOccurs="1" name="Doc_id" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="Year" type="ecat:String5Type">
+                    <xs:annotation>
+                        <xs:documentation>Год</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="Decada" type="ecat:String5Type">
+                    <xs:annotation>
+                        <xs:documentation>Декада</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="Month" type="ecat:String5Type">
+                    <xs:annotation>
+                        <xs:documentation>Месяц</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema attributeFormDefault="unqualified" elementFormDefault="qualified"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <xsd:element name="Request">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element type="xsd:string" name="Businessprocessinstanceid"/>
+                <xsd:element type="xsd:string" name="Businessprocesscode"/>
+                <xsd:element name="Sourcesystem">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element type="xsd:string" name="Systemcode"/>
+                            <xsd:element type="xsd:string" name="Nodeid"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+                <xsd:element name="Documentdata">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element type="xsd:string" name="Doctype"/>
+                            <xsd:element type="xsd:string" name="Docid"/>
+                            <xsd:element type="xsd:string" name="Sourcesystemdocid"/>
+                            <xsd:element type="xsd:string" name="Doccontent"/>
+                            <xsd:element name="Docsigntab">
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:element name="item" maxOccurs="unbounded" minOccurs="0">
+                                            <xsd:complexType>
+                                                <xsd:sequence>
+                                                  <xsd:element type="xsd:byte" name="Signstage"/>
+                                                  <xsd:element type="xsd:byte" name="Signnum"/>
+                                                  <xsd:element type="xsd:string" name="Signcontent"/>
+                                                  <xsd:element type="xsd:int" name="Timestamp"/>
+                                                </xsd:sequence>
+                                            </xsd:complexType>
+                                        </xsd:element>
+                                    </xsd:sequence>
+                                </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element type="xsd:string" name="Docprintform"/>
+                            <xsd:element type="xsd:string" name="Docfilename"/>
+                            <xsd:element name="Metadatatab">
+                                <xsd:complexType>
+                                    <xsd:sequence>
+                                        <xsd:element name="item" maxOccurs="unbounded" minOccurs="0">
+                                            <xsd:complexType>
+                                                <xsd:sequence>
+                                                  <xsd:element type="xsd:string" name="Key"/>
+                                                  <xsd:element type="xsd:string" name="Value"/>
+                                                </xsd:sequence>
+                                            </xsd:complexType>
+                                        </xsd:element>
+                                    </xsd:sequence>
+                                </xsd:complexType>
+                            </xsd:element>
+                            <xsd:element type="xsd:string" name="Technicaldocstab"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+                <xsd:element type="xsd:string" name="Additionaldocumentdatatab"/>
+                <xsd:element type="xsd:string" name="Metadatatab"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+</xsd:schema>

@@ -1,0 +1,835 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="setApplicationWagAgr">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в АС ЭТРАН для направления на рассмотрение документа "Заявление об изменении назначения по Соглашению"</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="frontEndID" type="xs:int" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Клиентский идентификатор передаваемого запроса. Служит для предотвращения дублирования документа при повторном запросе, в случае, когда на выполнение первоначального запроса был получен ответ ошибки связи (ошибка с кодом 100).
+Если первоначальный запрос был выполнен, а в следствии ошибки с кодом 100 результат запроса не вернулся пользователю, то при повторном запросе с таким же клиентским идентификатором пользователю будет возвращен результат предыдущего запроса. Если при первоначальном запросе документ не был создан -  при повторном запросе документ будет создан, пользователю вернется результат повторного запроса. Если запрос прошел успешно - то данный клиентский идентификатор считается использованным и не должно быть его использование в других запросах. Глубина хранения идентификаторов в БД ЭТРАН составляет 30 дней 
+</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="agrDocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор соглашения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="MPS_Org_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации РЖД</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ClientID" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации заявителя, (по умолчанию идентификатор организации выполняющей запрос)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RecipID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации получателя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ToStationCode" type="ecat:TSimpleCodeMod11">
+                    <xs:annotation>
+                        <xs:documentation>Станция нового назначения  - Код</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RecipAdress" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Адрес организации получателя( по умолчанию первый найденный действующий) </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+
+                            <xs:element name="addressID" type="ecat:IDShortPosType">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор адреса (из getOrgPassport)</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="RecipTGNL" type="ecat:String5Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>ТГНЛ организации получателя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Invs">
+                    <xs:annotation>
+                        <xs:documentation>Накладные</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="Invoice" maxOccurs="unbounded">
+                                <xs:annotation>
+                                    <xs:documentation>Накладная</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="invoiceID" type="ecat:IDLongType">
+                                            <xs:annotation>
+                                                <xs:documentation>Идентификатор накладной</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="Gu12ClaimID" type="ecat:IDLongType"
+                                            minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Идентификатор заявки ГУ-12</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element minOccurs="0" name="notState">
+                    <xs:annotation>
+                        <xs:documentation>Флаг создания заготовки заявления, без направления на рассмотрение.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setApplicationWagAgrReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа "Заявление об изменении назначения по Соглашению". Ответ на запрос setApplicationWagAgr</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор Заявления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AppNeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ApplicationDateCreate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата создания заявления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="agrDocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор соглашения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="agrDocNum" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Номер соглашения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="agrSignDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата подписания соглашения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="MPS_Org_ID"
+                            type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации РЖД</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="MPS_Org_Name"
+                            type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации РЖД</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации заявителя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации заявителя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации заявителя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipID" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipTGNL" type="ecat:String5Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>ТГНЛ организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToCountryCode" type="ecat:TCountryType">
+                            <xs:annotation>
+                                <xs:documentation>Страна нового назначения  - Код</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToCountryName" type="ecat:String70Type">
+                            <xs:annotation>
+                                <xs:documentation>Страна нового назначения  - Наименование</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToStationCode" type="ecat:TSimpleCodeMod11">
+                            <xs:annotation>
+                                <xs:documentation>Станция нового назначения  - Код</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToStationName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Станция нового назначения  - Наименование</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipAdress" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Адрес организации получателя</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+
+                                    <xs:element name="addressID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор адреса</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="addressText" type="ecat:LongStringType">
+                                        <xs:annotation>
+                                            <xs:documentation>Адрес организации </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="addressTGNL"
+                                        type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>ТГНЛ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="Invs">
+                            <xs:annotation>
+                                <xs:documentation>Накладные</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="Invoice" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                            <xs:documentation>Накладная</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="invoiceID" type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор накладной</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="InvoiceNumber"
+                                                  type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер накладной</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="invDatePriem"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата приема груза</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="InvoicePriznak"
+                                                  type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Признак накладной.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="LastST_CODE"
+                                                  type="ecat:String5Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Последняя станция - Код станции ЕСР</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ST_Name" type="ecat:String40Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Последняя станция - Наименование станции</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Gu12ClaimID"
+                                                  type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявки ГУ-12</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="GU12Num" type="ecat:String100Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер заявки ГУ-12</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="warning" type="ecat:LongStringType">
+                            <xs:annotation>
+                                <xs:documentation>Предупреждение</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getApplicationWagAgr">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в АС ЭТРАН для получения данных Заявления об изменении назначения по Соглашению.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор Заявления об изменении назначения по Соглашению</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getApplicationWagAgrReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа "Заявление об изменении назначения по Соглашению". Ответ на запрос getApplicationWagAgr</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор Заявления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AppNeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ApplicationDateCreate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата создания заявления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="agrDocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор соглашения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="agrDocNum" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Номер соглашения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="agrSignDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата подписания соглашения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="MPS_Org_ID"
+                            type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации РЖД</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="MPS_Org_Name"
+                            type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации РЖД</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации заявителя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации заявителя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации заявителя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:element name="RecipID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipTGNL" type="ecat:IDShortPosType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>ТГНЛ организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToCountryCode" type="ecat:TCountryType">
+                            <xs:annotation>
+                                <xs:documentation>Страна нового назначения  - Код</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToCountryName" type="ecat:String70Type">
+                            <xs:annotation>
+                                <xs:documentation>Страна нового назначения  - Наименование</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToStationCode" type="ecat:TSimpleCodeMod11">
+                            <xs:annotation>
+                                <xs:documentation>Станция нового назначения  - Код</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToStationName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Станция нового назначения  - Наименование</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipAdress" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Адрес организации получателя</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+
+                                    <xs:element name="addressID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор адреса</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="addressText" type="ecat:LongStringType">
+                                        <xs:annotation>
+                                            <xs:documentation>Адрес организации </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="addressTGNL"
+                                        type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>ТГНЛ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="Invs">
+                            <xs:annotation>
+                                <xs:documentation>Накладные</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="Invoice" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                            <xs:documentation>Накладная</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="invoiceID" type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор накладной</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="InvoiceNumber"
+                                                  type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер накладной</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="invDatePriem"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата приема груза</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="InvoicePriznak"
+                                                  type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Признак накладной.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="LastST_CODE"
+                                                  type="ecat:String5Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Последняя станция - Код станции ЕСР</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ST_Name" type="ecat:String40Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Последняя станция - Наименование станции</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Gu12ClaimID"
+                                                  type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявки ГУ-12</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="GU12Num" type="ecat:String100Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер заявки ГУ-12</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ApplicationWagAgrStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО для получения списка документов по обновлению состояний. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает ApplicationWagAgrStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:choice>
+                    <xs:sequence>
+                        <xs:element name="fromDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала периода.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="toDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата конца периода.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                    <xs:element name="OperId" type="ecat:IDLongType">
+                        <xs:annotation>
+                            <xs:documentation>Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:choice>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ApplicationWagAgrStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос ApplicationWagAgrStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Application" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Запись найденного документа</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="ApplicationDocID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор уведомления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ApplicationStateID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ApplicationState" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="AppNeedForEcp" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ApplicationDateCreate"
+                                        type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата создания заявления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="agrDocID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор соглашения</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ClientID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор организации заявителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ClientOKPO" type="ecat:TStringOKPO">
+                                        <xs:annotation>
+                                            <xs:documentation>ОКПО организации заявителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ClientName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование организации заявителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор организации получателя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipOKPO" type="ecat:TStringOKPO">
+                                        <xs:annotation>
+                                            <xs:documentation>ОКПО организации получателя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование организации получателя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Последняя дата диапозона выполнения запроса (для последующих запросов) </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ID последней операции в диапозоне дат выполняеиого запроса (для последующих запросов)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="WagAgrApplicationCancel">
+        <xs:annotation>
+            <xs:documentation>Запрос на Отзыв Заявления об изменении назначения по Соглашению</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор Заявления об изменении назначения по Соглашению</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="WagAgrApplicationCancelReply">
+        <xs:annotation>
+            <xs:documentation>Результат приема запроса на отзыв WagAgrApplicationCancel</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+
+                        <xs:element name="ApplicationDocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор уведомления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:element name="ApplicationStateID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ApplicationState" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AppNeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ApplicationDateCreate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата создания заявления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="agrDocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор соглашения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации заявителя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации заявителя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации заявителя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RecipName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getWagAgrList">
+        <xs:annotation>
+            <xs:documentation>Запрос списка соглашений по порожним вагонам Владельца вагонов. В ответе будут возвращены документы в состоянии "Подписан".</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ClientID" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации заявителя, (по умолчанию идентификатор организации выполняющей запрос)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getWagAgrListReply">
+        <xs:annotation>
+            <xs:documentation>Список соглашений. Ответ на запрос getWagAgrList.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc" maxOccurs="unbounded">
+                            <xs:annotation>
+                                <xs:documentation>Запись найденного соглашения по порожним вагонам</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="agrDocID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор соглашения</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="agrDocNum" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер соглашения</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="agrDateBegin" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата начала действия соглашения</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="agrDateEnd" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата окончания действия</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="agrSignDate" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата подписания соглашения</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element maxOccurs="1" minOccurs="1" name="agrMPS_Org_ID"
+                                        type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор организации РЖД</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element maxOccurs="1" minOccurs="1" name="agrMPS_Org_Name"
+                                        type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование организации РЖД</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

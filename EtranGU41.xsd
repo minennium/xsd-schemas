@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="GU41Status">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных ГУ-41. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает GU41StatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GU41StatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос GU41Status.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="GU41" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getGU41">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных ГУ-41. В ответ АС Этран возвращает getGU41Reply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор ГУ-41</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="setGU41">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных ГУ-45. В ответ АС Этран возвращает getPPSReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocNum" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер формы ГУ-41</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Station" type="TStation">
+                    <xs:annotation>
+                        <xs:documentation>Наименование организации порта/пристани, передающей груз</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="InvoiceSet"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getGU41Reply">
+        <xs:annotation>
+            <xs:documentation>Данные ГУ-41. Ответ на запрос getGU41
+Тело документа содержится в тегах Doccontent в base64, описание приведено в схеме GU41.xsd</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор ГУ-41</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер формы ГУ-41</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Port" type="TOrganization">
+                            <xs:annotation>
+                                <xs:documentation>Организация порта/пристани, передающей груз</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Station" type="TStation">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации порта/пристани, передающей груз</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="REASON_CODE" type="ecat:String20Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Код причины отклонения/порчи</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="FullName" type="ecat:String255Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>ФИО отклонившего/испортившего</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="POSITION" type="ecat:String255Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Должность отклонившего/испортившего</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" ref="Invoices"/>
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GU41Agreement">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для подписания/отклонения  ГУ-41. В ответ АС Этран возвращает GU41AgreementReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор ГУ-41</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Action" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор действия.
+0 - подписать ГУ-41
+1 - Подписать ГУ-41 с отметками
+2 - Подписать ГУ-41 с неприёмом груза</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="InvoiceReject"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setGU41Reply">
+        <xs:annotation>
+            <xs:documentation>Данные ГУ-45. Ответ на запрос getPPS</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор ГУ-41</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер формы ГУ-41</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Port" type="TOrganization">
+                            <xs:annotation>
+                                <xs:documentation>Организация порта/пристани, передающей груз</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Station" type="TStation">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации порта/пристани, передающей груз</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="REASON_CODE" type="ecat:String20Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Код причины отклонения/порчи</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="FullName" type="ecat:String255Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>ФИО отклонившего/испортившего</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="POSITION" type="ecat:String255Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Должность отклонившего/испортившего</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" ref="Invoices"/>
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+
+
+    <xs:element name="GU41AgreementReply">
+        <xs:annotation>
+            <xs:documentation>Данные ГУ-41. Ответ на запрос GU41Agreement</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор ГУ-41</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер формы ГУ-41</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Port" type="TOrganization">
+                            <xs:annotation>
+                                <xs:documentation>Организация порта/пристани, передающей груз</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Station" type="TStation">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации порта/пристани, передающей груз</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="REASON_CODE" type="ecat:String20Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Код причины отклонения/порчи</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="FullName" type="ecat:String255Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>ФИО отклонившего/испортившего</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="POSITION" type="ecat:String255Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Должность отклонившего/испортившего</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" ref="Invoices"/>
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GU41">
+        <xs:annotation>
+            <xs:documentation>Одна запись ГУ-41</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор ГУ-41</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocNum" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер ГУ-41</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата ГУ-41</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocState" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Invoices">
+        <xs:annotation>
+            <xs:documentation>Накладные</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="InvoiceID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="InvNum" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ListNumber" type="ecat:String20Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номер перечня</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Wagnum" type="TCar" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Вагон</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Contnum" type="ecat:String20Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Контейнер</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Freight_ID" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор груза (по НСИ - FREIGHT)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Cargo_number" type="ecat:String20Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Количество мест груза по накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Cargo_brutto" type="xs:float" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Вес контейнера брутто по накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Cargo_netto" type="xs:float" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Вес груза в контейнере нетто по накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="TRCargo_number" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Количество переданных мест груза</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="TRCargo_brutto" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Вес переданного груза</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ActNum" type="ecat:LongStringType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номера актов на несохранность грузов составленных при передаче</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Payment" type="xs:float" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Взыскано при отправлении</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Amount" type="xs:float" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Сумма, причитающаяся по заверительным штемпелям</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Remark" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Замечание к грузу</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="InvLineID" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Ид. накладной для доп. документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FrLineID" type="ecat:String20Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Ид. груза для доп. документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Reason" type="ecat:LongStringType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Причина отказа в принятии груза</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SndSTName" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование станции или порта отправления</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SndRWName" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование железной дороги станции отправления или перевозчика водного транспорта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RcvSTName" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование станции или порта назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RcvRWName" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование железной дороги станции назначения или перевозчика водного транспорта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="InvoiceSet">
+        <xs:annotation>
+            <xs:documentation>Накладные</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="InvoiceID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ListNumber" type="ecat:String20Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номер перечня</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Wagnum" type="TCar" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Вагон</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Contnum" type="ecat:String20Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Контейнер</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="TRCargo_brutto" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Вес переданного груза</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ActNum" type="ecat:LongStringType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номера актов на несохранность грузов составленных при передаче</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Payment" type="xs:float" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Взыскано при отправлении</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Amount" type="xs:float" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Сумма, причитающаяся по заверительным штемпелям</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Remark" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Замечание к грузу</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Reason" type="ecat:LongStringType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Причина отказа в принятии груза</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="InvoiceReject">
+        <xs:annotation>
+            <xs:documentation>Накладные для подписания с неприёмом или отметками</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="InvoiceID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Wagnum" type="TCar" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Вагон</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Contnum" type="ecat:String20Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Контейнер</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ActNum" type="ecat:LongStringType">
+                    <xs:annotation>
+                        <xs:documentation>Номера актов на несохранность грузов составленных при передаче</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

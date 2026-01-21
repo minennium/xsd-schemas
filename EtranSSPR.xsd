@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:include schemaLocation="EDO_DOC.xsd"/>
+    <xs:element name="getSSPR">
+        <xs:annotation>
+            <xs:documentation>Запрос данных ССПР</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор ССПР</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSSPRReply">
+        <xs:annotation>
+            <xs:documentation>Данные ССПР </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="Request"/>
+                        <xs:element ref="DocState"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SSPRStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списка ССПР. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает SSPRStatusReply.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" type="ecat:DateTimeType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="toDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="OperId" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SSPRStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос SSPRStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="SSPR" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Одна запись SSPR</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DocId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор ССПР</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocDate" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата ССПР</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocState" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Состояние документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="StationCode" type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="StationName" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperDate" type="ecat:DateTimeType"/>
+                        <xs:element name="OperId" type="ecat:IDLongType"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SSPRAccept">
+        <xs:annotation>
+            <xs:documentation>Запрос подписания ССПР оператором.
+Выполняется из состояния "На рассмотрении оператора",в случае принятия плана без изменения и "Выполнение ССПР подписано перевозчиком" после получения факта ССПР на подпись в АС ЭТРАН из АСУ СТ. После выполнения запроса подписания, документ переходит в ожидание ЭП. 
+</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор ССПР</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SSPRAcceptReply">
+        <xs:annotation>
+            <xs:documentation>Результат приема запроса подписания SSPRAccept. </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор ССПР</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата ССПР</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SSPRCorrect">
+        <xs:annotation>
+            <xs:documentation>Запрос корректировки плана ССПР.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор ССПР</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" name="ROWCorrect">
+                    <xs:annotation>
+                        <xs:documentation>Данные для корректировки строки. </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="IdStrPlan" type="ecat:IDLongType">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор строки плана  (strokaID). </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:sequence>
+                                <xs:element name="FRCodeETSNG" minOccurs="0" type="ecat:ETSNGType">
+                                    <xs:annotation>
+                                        <xs:documentation>Код груза ЕТСНГ по НСИ FREIGHT</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="FRGGNumber" minOccurs="0" type="xs:int">
+                                    <xs:annotation>
+                                        <xs:documentation>Код группы груза GG_NUMBER по НСИ SUM_FREIGHT</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element minOccurs="0" name="KolVag" type="xs:int">
+                                    <xs:annotation>
+                                        <xs:documentation>Количество вагонов </xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element minOccurs="0" name="DatePodPlan" type="xs:string">
+                                    <xs:annotation>
+                                        <xs:documentation>Время подачи Дата в формате dd.mm.yyyy hh.mm</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element minOccurs="0" name="DateGotovUbor" type="xs:string">
+                                    <xs:annotation>
+                                        <xs:documentation>Время готовности вагонов к уборке Дата в формате dd.mm.yyyy hh.mm</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element minOccurs="0" name="DateUborPlan" type="xs:string">
+                                    <xs:annotation>
+                                        <xs:documentation>Плановое время уборки  Дата в формате dd.mm.yyyy hh.mm</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element minOccurs="0" name="KolVagPlan" type="xs:int">
+                                    <xs:annotation>
+                                        <xs:documentation>Количество вагонов плана погрузки/выгрузки</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element minOccurs="0" name="KolKontPlan" type="xs:int">
+                                    <xs:annotation>
+                                        <xs:documentation>Количество контейнеров плана погрузки/выгрузки</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                            </xs:sequence>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SSPRCorrectReply">
+        <xs:annotation>
+            <xs:documentation>Результат приема запроса подписания SSPRCorrect. </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор ССПР</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата ССПР</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

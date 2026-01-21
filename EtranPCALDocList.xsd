@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getPCALlist">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в АС Этран для получения списка договоров ЭП владельца П/П. В ответ Этран вернет документ getPCALlistReply.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="PcalOrgID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>ИД организации Владельца ПНП (по умолчанию ИД организации пользователя, выполняющего запрос) </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="PcalStCode" type="ecat:ETSNGType">
+                    <xs:annotation>
+                        <xs:documentation> Код станции примыкания ЕСР</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getPCALlistReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getPCALList</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="PcalOrgID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>ИД организации Владельца ПНП </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="PcalOrgOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации Владельца ПНП </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="PcalORGName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации Владельца ПНП </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="PcalStCode" type="ecat:ETSNGType">
+                            <xs:annotation>
+                                <xs:documentation>Код станции примыкания ЕСР</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="PcalStName" type="ecat:String70Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование станции примыкания</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" name="DOC">
+                            <xs:annotation>
+                                <xs:documentation>Одна запись для договора.</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="PcalDocID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор договора ЭП</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="PcalDocNum" type="ecat:String20Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер договора ЭП</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element maxOccurs="unbounded" minOccurs="0"
+                                        name="PcalClients">
+                                        <xs:annotation>
+                                            <xs:documentation>Контрагенты по договору ЭП</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="ClientOrgID"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ИД организации - контрагента</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ClientOrgOKPO"
+                                                  type="ecat:TStringOKPO">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО организации-контрагента</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ClientOrgName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование организации-контрагента.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:include schemaLocation="EDO_DOC.xsd"/>
+    <xs:element name="getGU2V">
+        <xs:annotation>
+            <xs:documentation>Запрос данных Уведомления о подаче вагонов ГУ-2в. В ответ АС ЭТРАН вернет xml документа , полученного из КП ЭДО.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_ID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа в АС ЭТРАН. </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="usePay">
+                    <xs:annotation>
+                        <xs:documentation>Получение платного документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getGU2VReply">
+        <xs:annotation>
+            <xs:documentation>Данные ГУ-2в. Ответ на запрос getGU2V</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа в АС ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="EDO_ID" type="ecat:String50Type">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа в КП ЭДО</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocStateID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа в АС ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocStateName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния документа в АС ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="railway_station_name" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование станции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="railway_station_code" type="ecat:TSimpleCodeMod11">
+                            <xs:annotation>
+                                <xs:documentation>Код станции </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="railway_name" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование железной дороги</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="number" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="notification_date" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата и время уведомления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="orgid" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Id владельца подъездного пути (клиента) в АС ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="contragent" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование клиента</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="get_place" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Место передачи</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="way_name" minOccurs="0" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование пути</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagons">
+                            <xs:annotation>
+                                <xs:documentation>Вагоны</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="wagon" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                            <xs:documentation>Запись одного вагона</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="order_number" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Порядковый номер вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="wagon_number"
+                                                  type="ecat:TCarNumber">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="planned_filing_date"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Планируемая дата и время подачи/уборки вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="operation"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип операции</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="cargo_name"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование груза</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="cargo_code" minOccurs="0"
+                                                  type="ecat:ETSNGType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код груза ЕТСНГ</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="recipient"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование организации Грузополучателя</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="annotation" minOccurs="0"
+                                                  type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Примечание</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="wagOwnerID" minOccurs="0"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор организации владельца вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="wagOwnerOKPO"
+                                                  type="ecat:TStringOKPO">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО организации владельца вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="wagOwnerName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование организации арендатора вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="wagArendatorID" minOccurs="0"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор организации арендатора вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="wagArendatorOKPO"
+                                                  type="ecat:TStringOKPO">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО организации арендатора вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="wagArendatorName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование организации арендатора вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="wagTrustedID" minOccurs="0"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор организации оператора вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="wagTrustedOKPO"
+                                                  type="ecat:TStringOKPO">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО организации оператора вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="wagTrustedName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование организации оператора вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="containers">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Контейнеры</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element maxOccurs="unbounded" name="container">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Одна запись контейнера</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="container_number"
+                                                  type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер контейнера</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="cargo_name"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование груза</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="cargo_code"
+                                                  type="ecat:ETSNGType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код груза ЕТСНГ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="wagons_total" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Всего вагонов</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="position_FIO" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Должность и ФИО работника станции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GU2VStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списка уведомлений ГУ-2в. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает GU2VStatusReply. Запрос может выполняться по периоду с момента указанной fromDate либо OperId. </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" type="ecat:DateTimeType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="toDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="OperId" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GU2VStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос GU2VStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="GU2V" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Одна запись ГУ-2В</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DocId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор документа формы ГУ-2В в АС ЭТРАН</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocNum" type="ecat:String20Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер ГУ-2В</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocDate" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата ГУ-2В</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocState" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Состояние документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата операции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор операции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getUchVedSSP">
+        <xs:annotation>
+            <xs:documentation>Запрос данных учетной ведомости по ССПР</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getUchVedSSPReply">
+        <xs:annotation>
+            <xs:documentation>Данные учетной ведомости по ССПР.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="UchVedStateID" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="UchVedStateName" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DateCreate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата и время создания документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="MonthYear" type="ecat:MonthYearType">
+                            <xs:annotation>
+                                <xs:documentation>Отчетный месяц</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StationCode" type="ecat:TSimpleCodeMod11">
+                            <xs:annotation>
+                                <xs:documentation>Код станции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StationName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование станции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="crgCliID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор клиента ЭТРАН (оператор морского терминала)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование клиента (Оператор морского терминала)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО Клиента(Оператор морского терминала)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ROWS" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Строки Учетной ведомости по данным ССПР</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="ROW" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                            <xs:documentation>Строка с данными по одному ССПР</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="IdSTR" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор строки учетной ведомости</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="SSPRDate" type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата ССПР</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="SoglNormPogr">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Cогласованная норма погрузки</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="Wags" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="WagKonts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Konts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                                <xs:element name="SoglNormVygr">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Cогласованная норма выгрузки</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="Wags" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="WagKonts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Konts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                                <xs:element name="FactVypolPogr">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выполнение погрузки</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="Wags" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Погружено вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Погружено Тонн</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="WagKonts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Погружено вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Konts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Погружено контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                                <xs:element name="FactVypolVygr">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выполнение выгрузки</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="Wags" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выгружено вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выгружено Тонн</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="WagKonts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выгружено вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Konts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выгружено контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                                <xs:element name="NevypPogr">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Невыполнение погрузки</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="OperatorBlame" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагононв невыполнения по вине оператора</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PerevozBlame" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагононв невыполнения по вине перевозчика</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                                <xs:element name="NevypVygr">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Невыполнение выгрузки</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="OperatorBlame" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагононв невыполнения по вине оператора</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PerevozBlame" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагононв невыполнения по вине перевозчика</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="ITOGROW">
+                            <xs:annotation>
+                                <xs:documentation>Суммарные данные по строкам учетной ведомости</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="ItogSoglNormPogr">
+                                        <xs:annotation>
+                                            <xs:documentation>Cогласованная норма погрузки</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Wags" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagKonts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="itogSoglNormVygr">
+                                        <xs:annotation>
+                                            <xs:documentation>Cогласованная норма выгрузки</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Wags" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagKonts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="itogFactVypolPogr">
+                                        <xs:annotation>
+                                            <xs:documentation>Выполнение погрузки</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Wags" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Погружено вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Погружено Тонн</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagKonts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Погружено вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Погружено контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="itogFactVypolVygr">
+                                        <xs:annotation>
+                                            <xs:documentation>Выполнение выгрузки</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Wags" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выгружено вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выгружено Тонн</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagKonts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выгружено вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Выгружено контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="itogNevypPogr">
+                                        <xs:annotation>
+                                            <xs:documentation>Невыполнение погрузки</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="OperatorBlame" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагононв невыполнения по вине оператора</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="PerevozBlame" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагононв невыполнения по вине перевозчика</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="itogNevypVygr">
+                                        <xs:annotation>
+                                            <xs:documentation>Невыполнение выгрузки</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="OperatorBlame" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагононв невыполнения по вине оператора</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="PerevozBlame" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагононв невыполнения по вине перевозчика</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="NevypNormPogr" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Невыполнение нормы погрузки</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="NormPerevozBlame">
+                                        <xs:annotation>
+                                            <xs:documentation>Количественные показатели невыполнения нормы Перевозчиком</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Wags" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество Тонн</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagKonts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="NormOperatorBlame">
+                                        <xs:annotation>
+                                            <xs:documentation>Количественные показатели невыполнения нормы Оператором</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Wags" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество Тонн</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagKonts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="NevypNormVigr" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Невыполнение нормы выгрузки</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="NormPerevozBlame">
+                                        <xs:annotation>
+                                            <xs:documentation>Количественные показатели невыполнения нормы Перевозчиком</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Wags" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество Тонн</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagKonts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="NormOperatorBlame">
+                                        <xs:annotation>
+                                            <xs:documentation>Количественные показатели невыполнения нормы Оператором</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Wags" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество Тонн</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagKonts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов с контейнерами</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="StatNagr" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Статическая нагрузка (Тонн)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="KontsPerWagAmount" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Количество контейнеров в вагоне</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ITOGOPlanNevyp">
+                            <xs:annotation>
+                                <xs:documentation>Общее невыполнение плана</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="ItogPerevozBlame">
+                                        <xs:annotation>
+                                            <xs:documentation>Невыполнение по вине перевозчика</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество Тонн (Рассчитывается путем умножения Суммы в вагонах c грузом по Количеству невыполнения погрузки и выгрузки перевозчиком на Статитечскую нагрузку в тоннах) . </xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров (Рассчитывается путем умножения Суммы в вагонах c контейнерами по Количеству невыполнения погрузки и выгрузки перевозчиком на Среднее количество контейнеров в вагоне ). </xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="ItogOperatorBlame">
+                                        <xs:annotation>
+                                            <xs:documentation>Невыполнение по вине оператора</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Tonn" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество Тонн Рассчитывается по аналогиии с ItogPerevozBlame</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="Konts" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество контейнеров (Рассчитывается по аналогиии с ItogPerevozBlame)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="Fines">
+                            <xs:annotation>
+                                <xs:documentation>Штрафы</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="PerevozFine">
+                                        <xs:annotation>
+                                            <xs:documentation>Штраф на перевозчика</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="AmountFineTon" type="ecat:TMoney">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Сумма штрафа за невыполнение погрузки/выгрузки тонн (руб)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="AmountFineKont" type="ecat:TMoney">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Сумма штрафа за невыполнение погрузки/выгрузки контейнеров (руб)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="OperatorFine">
+                                        <xs:annotation>
+                                            <xs:documentation>Штраф на оператора</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+
+                                            <xs:sequence>
+                                                <xs:element name="AmountFineTon" type="ecat:TMoney">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Сумма штрафа за невыполнение погрузки/выгрузки тонн (руб)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="AmountFineKont" type="ecat:TMoney">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Сумма штрафа за невыполнение погрузки/выгрузки контейнеров (руб)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="SaldoIsNull" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Признак сальдо по штрафам  0. 
+1 - Значение разности штрафов = 0 ;
+0- Значение разности штрафов не равно 0. </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:choice minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Сальдо не в пользу (если SaldoIsNull=1 , параметры не формируются)
+</xs:documentation>
+                            </xs:annotation>
+                            <xs:element name="SaldoForOperator" type="ecat:TMoney">
+                                <xs:annotation>
+                                    <xs:documentation>Оператора (Параметр формируется, если сумма штрафов оператора более суммы штрафов перевозчика)</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="SaldoForPerevoz" type="ecat:TMoney">
+                                <xs:annotation>
+                                    <xs:documentation>Перевозчика ( Параметр формируется, Если сумма штрафов перевозчика более суммы штрафов оператора)</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:choice>
+                    </xs:sequence>
+
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="UchVedSSPStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос списка учетных ведомостей по изменениям за период. Рекомендуется запрашивать ведомости за период не более 3-х часов. </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Начиная с даты: больше или равно указанной даты .</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" type="ecat:DateTimeType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Заканчивая датой менее указанной даты </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="OperId" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>ID последней операции в диапазоне дат выполняемого запроса (для последующих запросов) </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="UchVedSSPStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос списка учетных ведомостей UchVedSSPStatus.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+
+                    <xs:sequence>
+                        <xs:element name="DOC" maxOccurs="unbounded" minOccurs="0">
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DocID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="UchVedStateID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="UchVedStateName" type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование состояния</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="uchVedNeedForECP" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="StationCode" type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="StationName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="crgCliID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор клиента ЭТРАН (оператор морского терминала)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ClientName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование клиента (Оператор морского терминала)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ClientOKPO" type="ecat:TStringOKPO">
+                                        <xs:annotation>
+                                            <xs:documentation>ОКПО Клиента(Оператор морского терминала)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="vedLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ID последней операции в диапазоне дат выполняемого запроса (для последующих запросов) </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Последняя дата диапазона выполнения запроса (для последующих запросов) </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

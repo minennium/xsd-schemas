@@ -1,0 +1,377 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	<xs:element name="dataKEU-4VC">
+	<xs:complexType>
+		  <xs:sequence>
+		  
+			<xs:element name="doc_number" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Номер акта КЭУ-4 ВЦ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="doc_site" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Участок акта КЭУ-4 ВЦ</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="doc_date" type="rjddate">
+				<xs:annotation>
+				<xs:documentation>Дата создания документа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		    <xs:element name="doc_time" type="rjdtime">
+				<xs:annotation>
+				<xs:documentation>Время создания документа</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="carrier" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Перевозчик</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="doc_station_code" type="int6">
+				<xs:annotation>
+				<xs:documentation>Код станции регистрации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="doc_station_name" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Наименование станции регистрации</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="station_to_code" type="int6">
+				<xs:annotation>
+				<xs:documentation>Код станции назначения</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="station_to_name" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Наименование станции назначения</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="station_from_code" type="int6">
+				<xs:annotation>
+				<xs:documentation>Код станции отправления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="station_from_name" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Наименование станции отправления</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="wagon_number" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Номер вагона </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="depart_number" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Номер накладной</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="sender" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Отправитель </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="recipient"  type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Получатель</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="cargo_name" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Наименование груза </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="cargo_place"  type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Место выдачи, приема</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="metod_load"  type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Вагон погружен средствами</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="type_act"  type="int1">
+				<xs:annotation>
+				<xs:documentation>Тип акта: 1 при выдаче всего груза из вагона единовременно. 2при выдаче груза по частям из вагона, склада или прием груза на склад по частям в случае отсутствия необходимости заполнения результатов проверки при выдаче груза. 3 при выдаче груза по частям из вагона, склада и необходимости заполнения результатов проверки при выдаче груза</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="t_out_cargo" type="t_out_cargo">
+				<xs:annotation>
+				<xs:documentation>Выдача груза по частям из вагона, склада или прием груза на склад по частям</xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="all_out" type="xs:int">
+				<xs:annotation>
+				<xs:documentation>Всего выдано по указанному вагону и накладной </xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="t_check_doc" type="t_check_doc">
+				<xs:annotation>
+				<xs:documentation>Результаты проверки при выдаче груза. Значится по документам  </xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="t_check_real" type="t_check_real">
+				<xs:annotation>
+				<xs:documentation>Результаты проверки при выдаче груза. В действительности оказалось </xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="t_check_damaged" type="t_check_damaged">
+				<xs:annotation>
+				<xs:documentation>Результаты проверки при выдаче груза. В том числе поврежденных </xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="fio_carrier" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>ф.и.о. перевозчика</xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="position_carrier" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Должность, перевозчика</xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="org_name" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Наименование грузоотправителя / грузополучателя </xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="org_fio" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>ФИОгрузоотправителя / грузополучателя</xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="proxy_name" type="xs:string">
+				<xs:annotation>
+				<xs:documentation>Номер доверенности</xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			<xs:element name="proxy_date" type="rjddate">
+				<xs:annotation>
+				<xs:documentation>Дата доверенности </xs:documentation>
+				</xs:annotation>	
+			</xs:element>
+			
+		  </xs:sequence>
+	</xs:complexType>
+	</xs:element>
+	
+	<xs:complexType name="t_out_cargo">
+		<xs:sequence>
+			<xs:element name="row" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="date_out" type="rjddate">
+							<xs:annotation>
+								<xs:documentation>Дата выдачи груза по частям</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="time_out" type="rjdtime">
+							<xs:annotation>
+								<xs:documentation>Время выдачи груза по частям</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cargo_name" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Наименование груза</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cargo_cont" type="xs:int">
+							<xs:annotation>
+								<xs:documentation>Количество мест</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cargo_weight" type="xs:int">
+							<xs:annotation>
+								<xs:documentation>Масса, кг.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="number_auto" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Номер автомобиля</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="date_come" type="rjddate">
+							<xs:annotation>
+								<xs:documentation>Дата прибытия</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="time_come" type="rjdtime">
+							<xs:annotation>
+								<xs:documentation>Время прибытия</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="date_out_car" type="rjddate">
+							<xs:annotation>
+								<xs:documentation>Дата убытия</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="time_out_car" type="rjdtime">
+							<xs:annotation>
+								<xs:documentation>Время убытия</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="pass_number" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>№ пропуска</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>	
+	
+	<xs:complexType name="all_out">
+		<xs:sequence>
+			<xs:element name="row" minOccurs="0" maxOccurs="1">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="cargo_cont" type="xs:int">
+							<xs:annotation>
+								<xs:documentation>Количество мест</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="weight" type="xs:int">
+							<xs:annotation>
+								<xs:documentation>Масса, кг</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>	
+	
+	<xs:complexType name="t_check_doc">
+		<xs:sequence>
+		    <xs:element name="row" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="place_count" type="xs:int">
+							<xs:annotation>
+								<xs:documentation>Количество мест</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="package" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Упаковка</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cargo_name" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Наименование груза</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cargo_weight" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Общая масса, кг</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="weight_plase" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Масса одного места, при стандартной упаковке </xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>	
+	
+		
+	<xs:complexType name="t_check_real">
+		<xs:sequence>
+		    <xs:element name="row" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="place_count" type="xs:int">
+							<xs:annotation>
+								<xs:documentation>Количество мест</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="package" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Упаковка</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cargo_name" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Наименование груза</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cargo_weight" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Общая масса, кг</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="weight_plase" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Масса одного места, при стандартной упаковке </xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>	
+		
+	<xs:complexType name="t_check_damaged">
+		<xs:sequence>
+		    <xs:element name="row" minOccurs="0" maxOccurs="unbounded">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="place_count" type="xs:int">
+							<xs:annotation>
+								<xs:documentation>Количество мест</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="package" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Упаковка</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cargo_name" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Наименование груза</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cargo_weight" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Общая масса, кг</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="weight_plase" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Масса одного места, при стандартной упаковке </xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>	
+	
+	 <xs:simpleType name="rjddate">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(([0][1-9])|([1-2][0-9])|([3][0-1]))[.](([0][1-9])|([1][0-2]))[.]\d{4}"/>
+    </xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="rjdtime">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(([0-1][0-9])|([2][0-3]))[:]([0-5][0-9])"/>
+    </xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="int6">
+    <xs:restriction base="xs:int">
+      <xs:pattern value="(-)?\d{1,6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+	<xs:simpleType name="int1">
+    <xs:restriction base="xs:int">
+      <xs:pattern value="d{1}"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

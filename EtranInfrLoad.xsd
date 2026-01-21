@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="GetInfrLoadReport">
+        <xs:annotation>
+            <xs:documentation>Запрос информации о загрузке инфраструктуры на Западно - Сибирскую железную дорогу . </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="dateBegin" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="dateEnd" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания периода</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetInfrLoadReportReply">
+
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос GetInfrLoadReport </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="ErrorAnswer">
+                    <xs:sequence>
+                        <xs:element name="Answer" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Данные ответа ДМЗИ в секции CDATA</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

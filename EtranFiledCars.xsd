@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - внешнее АСУ. 
+            Информация о наличии/отсутствии заготовок накладных на порожние собственные вагоны поданные, но не убранные с пути необщего пользования.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="invoiceFiledCars">
+        <xs:annotation>
+            <xs:documentation>Запрос справки о наличии/отсутствии заготовок накладных на порожние собственные вагоны поданные, но не убранные с пути необщего пользования. 
+                Поиск данных осуществляется за период 60 дней. В ответ АС Этран возвращает invoiceFiledCarsReply
+            </xs:documentation>
+        </xs:annotation>
+    </xs:element>
+
+    <xs:element name="invoiceFiledCarsReply">
+        <xs:annotation>
+            <xs:documentation>Список заготовок накладных на порожние собственные вагоны поданные, но не убранные с пути необщего пользования. 
+                В ответе передается список порожних вагонов с накладными на порожняк, если они есть (только в состояниях "Приемосдатчиком принято" и "Согласование уведомления"). Ответ на запрос invoiceFiledCars. </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="invoiceFiledCar" minOccurs="0" maxOccurs="unbounded">
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="invoiceFiledCar">
+        <xs:annotation>
+            <xs:documentation>Накладная на поданный собственный порожний вагон</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Document" type="SimpleDocument" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Электронный документ на поданный собственный порожний вагон.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FiledCarDate" type="ecat:DateTimeType" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата подачи на путь необщего пользования</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Car" type="TCar" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Поданный собственный порожний вагон</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Station" type="TStation" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Станция подачи</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ToStation" type="TStation" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Станция назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

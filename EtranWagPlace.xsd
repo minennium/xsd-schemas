@@ -1,0 +1,1043 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="WagPlaceStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по заявкам на размещение вагонов. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает WagPlaceStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDLongType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="useTenantCar" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Флаг получения документов владельца вагона. При указании флага ЭТРАН выдаёт и документы Клиента, и документы Владельца.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getWagPlaceClaim">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по заявке на размещение вагонов. В ответ АС Этран возвращает getWagPlaceClaimReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="wagPlaceId">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор заявки на размещение вагонов.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="usePay">
+                    <xs:annotation>
+                        <xs:documentation>Получение платного документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="useTenantCar" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Флаг получения документов владельца вагона. При указании флага ЭТРАН выдаёт и документы Клиента, и документы Владельца.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getWagPlaceClaimReply">
+        <xs:annotation>
+            <xs:documentation>Данные заявки на размещение вагонов. Ответ на запрос getWagPlaceClaim</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="wagPlaceId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceNeedForECP" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStateID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractNum" type="ecat:String70Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер догововора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractBegin" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала действия договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractEnd" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания действия договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDateEnd" type="ecat:DateType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания размещения вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDuration" type="ecat:Positive3" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Срок размещения вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStCode" type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код предполагаемой станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование предполагаемой станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceClaimId" minOccurs="0" type="ecat:IDShortPosType"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор соответствующей заявки ГУ-12</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceInvoices" minOccurs="0" maxOccurs="1"
+                            type="TInvoices">
+                            <xs:annotation>
+                                <xs:documentation>Список соответствующих накладных</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации заявителя в АС ЭТРАН.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации заявителя.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceAttyOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации поверенного в АС ЭТРАН.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceAttyOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации поверенного.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceConfirmedStCode" type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код утвержденной станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceConfirmedStName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование утвержденной станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceRespOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации, рассматривающей заявку.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceRespOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации, рассматривающей заявку.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="wagPlaceParentID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор родительской заявки (для продлённых заявок)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlacePayerOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации плательщика в АС ЭТРАН.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlacePayerOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации плательщика.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="ReasonDelay" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Причина задержки вагонов в пути следования</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="TransitData">
+                            <xs:annotation>
+                                <xs:documentation>Данные АС КРВВ</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element maxOccurs="unbounded" name="Row">
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="InvID" type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор накладной</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="NomTsmp" type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер вагона/контейнера</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="PrTsmp" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>тип объекта 1-вагон, 2 контейнер</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="SVV"
+                                                  type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Срок временного ввоза/вывоза</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="NomTDTS"
+                                                  type="ecat:String30Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Регистрационный номер ТДТС (8/6/9)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="NomGTD"
+                                                  type="ecat:String30Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер таможенной декларации</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="GTDType"
+                                                  type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип таможенной декларации</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="wagPlaceClaimAgreement">
+        <xs:annotation>
+            <xs:documentation>Создание заявки на размещение вагонов. Ответ должен возвратиться  в wagPlaceClaimAgreementReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="wagPlaceDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата заявки на размещение вагонов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagPlaceContractId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор договора на размещение вагонов в ЭТРАН</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagPlaceDateEnd" type="ecat:DateType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания размещения вагонов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagPlaceDuration" type="ecat:Positive3" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Срок размещения вагонов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagPlaceStCode" type="ecat:TSimpleCode">
+                    <xs:annotation>
+                        <xs:documentation>Код предполагаемой станции размещения.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagPlaceClaimId" minOccurs="0" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор соответствующей заявки ГУ-12</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagPlaceInvoices" minOccurs="0" maxOccurs="unbounded"
+                    type="TInvoices">
+                    <xs:annotation>
+                        <xs:documentation>Список соответствующих накладных</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagPlaceOrgId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации клиента</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagPlaceRespOrgId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации ТЦФТО</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="ReasonDelay" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Причина задержки вагонов в пути следования</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="wagPlaceClaimRefusal">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для выполнения отказа клиента от заявки на размещение вагонов. В ответ АС Этран возвращает wagPlaceClaimRefusalReply.
+Выполнение отказа возможно только для состояния документа 566 - Согласована</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="wagPlaceId">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор заявки на размещение вагонов.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="wagPlaceClaimReNew">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для выполнения изменения срок размещения заявки на размещение вагонов. В ответ АС Этран возвращает wagPlaceClaimReNewReply.
+Выполнение отказа возможно только для состояния документа 566 - Согласована</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="wagPlaceId">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор заявки на размещение вагонов.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="wagPlaceDateEnd" type="ecat:DateType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания размещения вагонов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagPlaceDuration" type="ecat:Positive3" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Срок размещения вагонов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="wagPlaceClaimAgreementReply">
+        <xs:annotation>
+            <xs:documentation>Данные заявки на размещение вагонов. Ответ на запрос wagPlaceClaimAgreement</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="wagPlaceId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceNeedForECP" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStateID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractNum" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractBegin" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала действия договора на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractEnd" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания действия договора на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDateEnd" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания размещения вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDuration" type="ecat:Positive3">
+                            <xs:annotation>
+                                <xs:documentation>Срок размещения вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStCode" type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код предполагаемой станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование предполагаемой станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceClaimId" minOccurs="0" type="ecat:IDShortPosType"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор соответствующей заявки ГУ-12</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceInvoices" minOccurs="0" maxOccurs="unbounded"
+                            type="TInvoices">
+                            <xs:annotation>
+                                <xs:documentation>Список соответствующих накладных</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации заявителя в АС ЭТРАН.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации заявителя.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceConfirmedStCode" type="ecat:TSimpleCode"
+                            minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Код утвержденной станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceConfirmedStName" type="ecat:String40Type"
+                            minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Наименование утвержденной станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceRespOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации, рассматривающей заявку.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceRespOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации, рассматривающей заявку.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="ReasonDelay" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Причина задержки вагонов в пути следования</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="TransitData">
+                            <xs:annotation>
+                                <xs:documentation>Данные АС КРВВ</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element maxOccurs="unbounded" name="Row">
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="InvID" type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор накладной</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="NomTsmp" type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер вагона/контейнера</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="PrTsmp" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>тип объекта 1-вагон, 2 контейнер</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="SVV"
+                                                  type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Срок временного ввоза/вывоза</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="NomTDTS"
+                                                  type="ecat:String30Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Регистрационный номер ТДТС (8/6/9)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="NomGTD"
+                                                  type="ecat:String30Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер таможенной декларации</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="GTDType"
+                                                  type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип таможенной декларации</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="WagPlaceStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос WagPlaceStatus.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="WagPlace" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="wagPlaceClaimRefusalReply">
+        <xs:annotation>
+            <xs:documentation>Данные заявки на размещение вагонов. Ответ на запрос getWagPlaceClaim</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="wagPlaceId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceNeedForECP" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStateID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractNum" type="ecat:String70Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер догововора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractBegin" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала действия договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractEnd" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания действия договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDateEnd" type="ecat:DateType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания размещения вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDuration" type="ecat:Positive3" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Срок размещения вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStCode" type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код предполагаемой станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование предполагаемой станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceClaimId" minOccurs="0" type="ecat:IDShortPosType"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор соответствующей заявки ГУ-12</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceInvoices" minOccurs="0" maxOccurs="unbounded"
+                            type="TInvoices">
+                            <xs:annotation>
+                                <xs:documentation>Список соответствующих накладных</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации заявителя в АС ЭТРАН.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации заявителя.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceConfirmedStCode" type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код утвержденной станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceConfirmedStName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование утвержденной станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceRespOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации, рассматривающей заявку.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceRespOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации, рассматривающей заявку.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="wagPlaceParentID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор родительской заявки (для продлённых заявок)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="TransitData">
+                            <xs:annotation>
+                                <xs:documentation>Данные АС КРВВ</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element maxOccurs="unbounded" name="Row">
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="InvID" type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор накладной</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="NomTsmp" type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер вагона/контейнера</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="PrTsmp" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>тип объекта 1-вагон, 2 контейнер</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="SVV"
+                                                  type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Срок временного ввоза/вывоза</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="NomTDTS"
+                                                  type="ecat:String30Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Регистрационный номер ТДТС (8/6/9)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="NomGTD"
+                                                  type="ecat:String30Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер таможенной декларации</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="GTDType"
+                                                  type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип таможенной декларации</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="wagPlaceClaimReNewReply">
+        <xs:annotation>
+            <xs:documentation>Данные заявки на размещение вагонов. Ответ на запрос getWagPlaceClaim</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="wagPlaceId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceNeedForECP" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата заявки на размещение вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStateID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractNum" type="ecat:String70Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер догововора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractBegin" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала действия договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceContractEnd" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания действия договора на размещение вагонов в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDateEnd" type="ecat:DateType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания размещения вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceDuration" type="ecat:Positive3" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Срок размещения вагонов.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStCode" type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код предполагаемой станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceStName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование предполагаемой станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceClaimId" minOccurs="0" type="ecat:IDShortPosType"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор соответствующей заявки ГУ-12</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceInvoices" minOccurs="0" maxOccurs="unbounded"
+                            type="TInvoices">
+                            <xs:annotation>
+                                <xs:documentation>Список соответствующих накладных</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации заявителя в АС ЭТРАН.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации заявителя.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceConfirmedStCode" type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код утвержденной станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceConfirmedStName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование утвержденной станции размещения.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceRespOrgId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации, рассматривающей заявку.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="wagPlaceRespOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации, рассматривающей заявку.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="wagPlaceParentID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор родительской заявки (для продлённых заявок)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="ReasonDelay" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Причина задержки вагонов в пути следования</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="TransitData">
+                            <xs:annotation>
+                                <xs:documentation>Данные АС КРВВ</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element maxOccurs="unbounded" name="Row">
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="InvID" type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор накладной</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="NomTsmp" type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер вагона/контейнера</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="PrTsmp" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>тип объекта 1-вагон, 2 контейнер</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="SVV"
+                                                  type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Срок временного ввоза/вывоза</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="NomTDTS"
+                                                  type="ecat:String30Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Регистрационный номер ТДТС (8/6/9)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="NomGTD"
+                                                  type="ecat:String30Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер таможенной декларации</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="GTDType"
+                                                  type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип таможенной декларации</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="WagPlace">
+        <xs:annotation>
+            <xs:documentation> Одна запись заявки на размещение вагонов.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор заявки на размещение вагонов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocNum" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер заявки на размещение вагонов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocNeedForECP" type="xs:byte">
+                    <xs:annotation>
+                        <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата заявки на размещение вагонов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocState" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocPrice" type="xs:float">
+                    <xs:annotation>
+                        <xs:documentation>Стоимость запроса документа, не более (руб.)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="TInvoices">
+        <xs:annotation>
+            <xs:documentation>Список накладных</xs:documentation>
+        </xs:annotation>
+        <xs:sequence maxOccurs="unbounded" minOccurs="0">
+            <xs:element name="invoiceID" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

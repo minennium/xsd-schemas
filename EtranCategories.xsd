@@ -1,0 +1,447 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    targetNamespace="http://intellex.ru/Etran/ASUASU/Categories"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:annotation>
+        <xs:documentation>Описание базовых типов справочной информации АС Этран</xs:documentation>
+    </xs:annotation>
+    <xs:simpleType name="IDShortPosType">
+        <xs:annotation>
+            <xs:documentation>Числовой идентификатор для коротких последовательностей</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="IDLongType">
+        <xs:annotation>
+            <xs:documentation>Числовой идентификатор для длинных последовательностей</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:long">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String40Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 40 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="40"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String70Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 70 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="70"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String50Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 50 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="50"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String12Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 12 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="12"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String11Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 11 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="11"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String30Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 30 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="30"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String1000Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 1000 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="1000"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String5Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 5 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TSimpleCode">
+        <xs:annotation>
+            <xs:documentation>Строка 5 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{5}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TSimpleCodeMod11">
+        <xs:annotation>
+            <xs:documentation>Строка 5 или 6 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{5,6}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TString8">
+        <xs:annotation>
+            <xs:documentation>Cтрока 8 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{8}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TStringOKPO">
+        <xs:annotation>
+            <xs:documentation>ОКПО</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{8,10}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Positive3">
+        <xs:annotation>
+            <xs:documentation>Положительное число не более чем из 3-х знаков</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:positiveInteger">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="999"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Positive4">
+        <xs:annotation>
+            <xs:documentation>Положительное число не более чем из 4-х знаков</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:positiveInteger">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="9999"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="Int5">
+        <xs:annotation>
+            <xs:documentation>Целое число не более чем из 5-х знаков</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="-9999"/>
+            <xs:maxInclusive value="99999"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TCarNumber">
+        <xs:annotation>
+            <xs:documentation>Номер вагона</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{4,20}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TInvoiceNumber">
+        <xs:annotation>
+            <xs:documentation>Номер накладной</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(\d{4,8})|([А-Я]\d{6,7})|([А-Я]{2}\d{6})"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="ETSNGType">
+        <xs:annotation>
+            <xs:documentation>Код ЕТСНГ (5 или 6 знаков)</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{5,6}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String20Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 20 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String100Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 100 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="100"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String255Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 255 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="255"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String300Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 300 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="300"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="String500Type">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 500 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="500"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="LongStringType">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 4000 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="4000"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="DateTimeType">
+        <xs:annotation>
+            <xs:documentation>Дата в формате DD.MM.YYYY HH24:MI:SS</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:length value="19"/>
+            <xs:pattern
+                value="(((0[1-9]|[12]\d|3[01])\.(0[13578]|1[02])\.((19|[2-9]\d)\d{2}))|((0[1-9]|[12]\d|30)\.(0[13456789]|1[012])\.((19|[2-9]\d)\d{2}))|((0[1-9]|1\d|2[0-8])\.02\.((19|[2-9]\d)\d{2}))|(29\.02\.((1[6-9]|[2-9]\d)(0[48]|[2468][048]|[13579][26])|((16|[2468][048]|[3579][26])00)))) (([0-1][0-9])|(2[0-3])):[0-5][0-9]:[0-5][0-9]"
+            />
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="DateTimeTypeHM">
+        <xs:annotation>
+            <xs:documentation>Дата в формате DD.MM.YYYY HH24:MI</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:length value="16"/>
+            <xs:pattern
+                value="(((0[1-9]|[12]\d|3[01])\.(0[13578]|1[02])\.((19|[2-9]\d)\d{2}))|((0[1-9]|[12]\d|30)\.(0[13456789]|1[012])\.((19|[2-9]\d)\d{2}))|((0[1-9]|1\d|2[0-8])\.02\.((19|[2-9]\d)\d{2}))|(29\.02\.((1[6-9]|[2-9]\d)(0[48]|[2468][048]|[13579][26])|((16|[2468][048]|[3579][26])00)))) (([0-1][0-9])|(2[0-3])):[0-5][0-9]"
+            />
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TimeType">
+        <xs:annotation>
+            <xs:documentation>Время в формате HH24:MI:SS</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:length value="8"/>
+            <xs:pattern value="([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="DateType">
+        <xs:annotation>
+            <xs:documentation>Дата в формате DD.MM.YYYY</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="((0[1-9])|([12]\d)|(3[01]))\.((0[1-9])|(1[0-2]))\.\d{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="MonthYearType">
+        <xs:annotation>
+            <xs:documentation>Дата в формате MM.YYYY</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="((0[1-9])|(1[0-2]))\.\d{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TWeight">
+        <xs:annotation>
+            <xs:documentation>Вес груза</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:decimal">
+            <xs:totalDigits value="8"/>
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="CheckType">
+        <xs:annotation>
+            <xs:documentation>Тип для описания булевых значений Да-Нет</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="1"/>
+            <xs:enumeration value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TRailwayType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{2,2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TCountryType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TMonth">
+        <xs:annotation>
+            <xs:documentation>Cтрока 2 символа, тип для описания месяца.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="12"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TDay">
+        <xs:annotation>
+            <xs:documentation>Cтрока 2 символа, тип для описания дня.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="31"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TClaimNumber">
+        <xs:annotation>
+            <xs:documentation>Номер заявки.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{10}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TPayerCode">
+        <xs:annotation>
+            <xs:documentation>Код плательщика.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{10}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TMoney">
+        <xs:annotation>
+            <xs:documentation>Тип для описания денежных сумм, 2 знака после запятой.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:decimal">
+            <xs:fractionDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="inn">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{0,16}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="kpp">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{0,15}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="els">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="1000000000"/>
+            <xs:maxInclusive value="9999999999"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TVal">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="errorCodeType">
+        <xs:annotation>
+            <xs:documentation>Типы ошибок обработки АС Этран входных сообщений</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="ecat:IDShortPosType">
+            <xs:enumeration value="1">
+                <xs:annotation>
+                    <xs:documentation>Ошибка синтаксиса XML</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="2">
+                <xs:annotation>
+                    <xs:documentation>Неизвестный XML-запрос</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="3">
+                <xs:annotation>
+                    <xs:documentation>Неизвестный XML-тэг в запросе</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="4">
+                <xs:annotation>
+                    <xs:documentation>Ошибка при проверке данных</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="5">
+                <xs:annotation>
+                    <xs:documentation>XML-тэг без значения или с пустым значением в запросе</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="errorStatusCodeType">
+        <xs:annotation>
+            <xs:documentation>Типы детализаций ошибок обработки АС Этран входных сообщений</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="ecat:IDShortPosType">
+            <xs:enumeration value="400">
+                <xs:annotation>
+                    <xs:documentation>Общая ошибка обработки данных в системе Этран</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="401">
+                <xs:annotation>
+                    <xs:documentation>Ошибка авторизации пользователя в АС Этран</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="404">
+                <xs:annotation>
+                    <xs:documentation>Данные не найдены или нет прав доступа к данным</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="406">
+                <xs:annotation>
+                    <xs:documentation>Неприменимый формат XML запроса</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="500">
+                <xs:annotation>
+                    <xs:documentation>Прочие ошибки  com-объекта</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="503">
+                <xs:annotation>
+                    <xs:documentation>Ошибка связи с внешними сервисами</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="504">
+                <xs:annotation>
+                    <xs:documentation>АС Этран остановлена до указанного периода времени</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

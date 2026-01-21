@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО. Уведомление о размере штрафа</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="getFineNTF">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных Уведомления о размере штрафа. В ответ АС Этран возвращает getFineNTFReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocID" type="ecat:IDLongType" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="useMod11" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Получение 6-значных кодов в ответе</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getFineNTFReply">
+        <xs:annotation>
+            <xs:documentation>Данные Уведомления о размере штрафа. Ответ на запрос getFineNTF</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+
+                        <xs:element name="DocID" type="ecat:IDLongType" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Num" type="ecat:String255Type" maxOccurs="1" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="FineNTFDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата уведомления о штрафе</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="ParentId" type="ecat:IDLongType" maxOccurs="1"
+                            minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа - источника штрафа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="ParentType" type="DocTypeType" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Тип документа - источника штрафа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="PayerCode" type="ecat:els" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Код плательщика</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Payer" type="TOrganization" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Плательщик</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="PayForm" type="TOrganization" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор формы расчета за перевозку PAY_FORM по НСИ INV_PAY_FORM</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="PayPlace" type="TOrganization" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор места расчета PAY_PLACE по НСИ INV_PAY_PLACE</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="PayPlaceOrg" type="TOrganization" maxOccurs="1"
+                            minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ид. организации места ведения ЕЛС</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Expire" type="ecat:IDShortPosType" maxOccurs="1"
+                            minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Срок оплаты (календарные дни)</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Station" type="TStation" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Станция</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Fine47Sign" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Штраф по статье 47 устава (1-да , 0- нет)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" ref="Due"/>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" ref="Pay"/>
+                    </xs:sequence>
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="FineNTFStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списка Уведомлений о размере штрафов. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает FineNTFStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="fromDate" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="OperId" type="ecat:IDLongType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>
+                                    Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                                </xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="FineNTFStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос FineNTFStatus.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="FineNTF" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="FineNTF">
+        <xs:annotation>
+            <xs:documentation>Одна запись Уведомление о размере штрафа</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocNumber" type="ecat:String255Type" maxOccurs="1" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номер документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocState" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Due">
+        <xs:annotation>
+            <xs:documentation>Начисления</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Order" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Порядковый номер сбора</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Remark" type="ecat:LongStringType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Примечание</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Stat_Id" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор статьи сбора (по НСИ ds_statlist)</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Sum" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма штрафа, руб.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Pay">
+        <xs:annotation>
+            <xs:documentation>Платежи</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Order" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Порядковый номер сбора</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Remark" type="ecat:LongStringType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Примечание</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_id" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа на оплату</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_Date" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата документа на оплату</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_Num" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер документа подтверждающего оплату (платежного поручения или РС-97 или чека)</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_Type" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Тип документа по оплате - ID по НСИ COMMON для PARAMID=257</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Sum" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма штрафа, руб.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

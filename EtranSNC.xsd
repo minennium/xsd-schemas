@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.
+Сведения о санкционных товарах</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="SNCStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по документам Сведения о санкционных товарах</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setSNC">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для создания и подписания документа Сведения о санкционных товарах</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="InvNumber" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер накладной</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="InvDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата накладной (дата заключения договора перевозки)</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="StationFrom" type="ecat:TSimpleCode">
+                    <xs:annotation>
+                        <xs:documentation>Код станции отправления без контрольного знака</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element ref="GDS"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SNCSpoil">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для порчи документа Сведения о санкционных товарах</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSNC">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения документа Сведения о санкционных товарах</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setSNCReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Сведения о санкционных товарах</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_State_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_State_Name" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="InvNumber" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер накладной</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="InvDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата накладной</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="StationFrom"
+                            type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код станции отправления без контрольного знака</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="Clorg" type="TOrganization">
+                            <xs:annotation>
+                                <xs:documentation>Организация - экспедитор</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element ref="GDS"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSNCReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Сведения о санкционных товарах</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_State_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_State_Name" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="InvNumber" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер накладной</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="InvDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата накладной</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="StationFrom"
+                            type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код станции отправления без контрольного знака</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="Clorg" type="TOrganization">
+                            <xs:annotation>
+                                <xs:documentation>Организация - экспедитор</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element ref="GDS" maxOccurs="unbounded"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SNCSpoilReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Сведения о санкционных товарах</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_State_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_State_Name" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="InvNumber" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер накладной</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="InvDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата накладной</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="StationFrom"
+                            type="ecat:TSimpleCode">
+                            <xs:annotation>
+                                <xs:documentation>Код станции отправления без контрольного знака</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="1" name="Clorg" type="TOrganization">
+                            <xs:annotation>
+                                <xs:documentation>Организация - экспедитор</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element ref="GDS"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SNCStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос SNCStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="SNC"/>
+                        <xs:element name="OperDate" minOccurs="0" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="SNC">
+        <xs:annotation>
+            <xs:documentation>Одна запись документа Сведения о санкционных товарах</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_Date" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_State_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_State_Name" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование состояния</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GDS">
+        <xs:annotation>
+            <xs:documentation>Лист грузов ТНВЭД</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор груза ТНВЭД по НСИ</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Name" type="ecat:String100Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование груза ТНВЭД</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Code" type="ecat:String100Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Код груза ТНВЭД</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="CN_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор страны происхождения товара</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="CN_NAME" type="ecat:String100Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование страны происхождения товара</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element minOccurs="0" name="CN_CODE" type="ecat:TCountryType">
+                    <xs:annotation>
+                        <xs:documentation>Код страны</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

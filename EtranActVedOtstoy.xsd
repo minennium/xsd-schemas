@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="ActVedStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по актам/ведомостям по договорам отстоя. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает ActVedStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDLongType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getActVed">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по актам/ведомостям по договорам отстоя. В ответ АС Этран возвращает getActVedReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта услуг</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="usePay">
+                    <xs:annotation>
+                        <xs:documentation>Получение платного документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getActVedReply">
+        <xs:annotation>
+            <xs:documentation>Данные акта/ведомости по договору на отстой. Ответ на запрос getActVed</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="ActVedID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор акта/ведомости по договору на отстой.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ActVedNumber" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер акта (MMYY+ИД организации клиента по договору)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ActVedNeedForECP" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ActVedDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала отчетного месяца</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ActVedDogovorID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор договора на отстой.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ActVedOrgID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации клиента по договору.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ActVedMPSOrgID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации МПС - ответственная организация по договору.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element ref="ActVedDoc">
+                            <xs:annotation>
+                                <xs:documentation>Содержание акта/ведомости</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ActVedStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос ActVedStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="actved" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:IDLongType" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="actved">
+        <xs:annotation>
+            <xs:documentation> Одна запись акта/ведомости по договору на отстой.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ActVedID">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта/ведомости.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="ActVedStateID">
+                    <xs:annotation>
+                        <xs:documentation>ID состояния акта/ведомости.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:Positive3" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="ActVedState" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Наименование состояния акта/ведомости.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String40Type" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="ActVedNeedForECP">
+                    <xs:annotation>
+                        <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="xs:byte" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="ActVedNumber">
+                    <xs:annotation>
+                        <xs:documentation>Номер акта/ведомости.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String20Type" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="ActVedType">
+                    <xs:annotation>
+                        <xs:documentation>Тип документа (COMMON категории 355)</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="xs:byte" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="ActVedVid">
+                    <xs:annotation>
+                        <xs:documentation>Вид документа, 0-основной, 1-корректировочный</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="xs:byte" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="ActVedLastOper">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="DocPrice">
+                    <xs:annotation>
+                        <xs:documentation>Стоимость запроса документа, не более (руб.)</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="xs:float" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ActVedDoc">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="ACT"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ACT">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="INFO">
+                    <xs:annotation>
+                        <xs:documentation>Общая информация о документе.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:choice>
+                    <xs:element ref="ACTS" minOccurs="1" maxOccurs="unbounded">
+                        <xs:annotation>
+                            <xs:documentation>Одна строка корректировочной ведомости.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element ref="WAGS" minOccurs="1" maxOccurs="unbounded">
+                        <xs:annotation>
+                            <xs:documentation>Одна строка основной ведомости.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:choice>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ACTS">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="INFO">
+                    <xs:annotation>
+                        <xs:documentation>Общая информация о документе.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="WAGS">
+                    <xs:annotation>
+                        <xs:documentation>Вагоны в корректировочной ведомости.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="KORR_OLD" type="xs:byte">
+                                <xs:annotation>
+                                    <xs:documentation/>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element minOccurs="0" name="SUMMA_OTST_OLD" type="xs:float"/>
+                            <xs:element minOccurs="0" name="SUMMA_EMPTY_OLD" type="xs:float"/>
+                            <xs:element minOccurs="0" name="SUMMA_MANEVR_OLD" type="xs:float"/>
+                            <xs:element name="SUMMA_OLD" type="TMoney" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation/>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element minOccurs="0" name="SUMMA_NDS_OLD" type="xs:float"/>
+                            <xs:element name="KORR_NEW" type="xs:byte">
+                                <xs:annotation>
+                                    <xs:documentation/>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element minOccurs="0" name="SUMMA_OTST_NEW" type="xs:float"/>
+                            <xs:element minOccurs="0" name="SUMMA_EMPTY_NEW" type="xs:float"/>
+                            <xs:element minOccurs="0" name="SUMMA_MANEVR_NEW" type="xs:float"/>
+                            <xs:element name="SUMMA_NEW" type="TMoney" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Сумма штрафа, рублей.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element minOccurs="0" name="SUMMA_NDS_NEW" type="xs:float"/>
+                            <xs:element name="KORR_IZM" type="ecat:String500Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Сумма платы к уменьшению.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="KORR_PLAT" type="ecat:String500Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Сумма платы по договору после корректировки.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="KORR_ALL" type="ecat:String500Type">
+                                <xs:annotation>
+                                    <xs:documentation>Всего с учётом изменений сумма платы по ведомости.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="KORR_1" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>В результате корректировок вносятся изменения в следующие строки:</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element ref="ROW" minOccurs="1" maxOccurs="unbounded"/>
+                                        <xs:element name="ITOGO" type="ecat:TMoney" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Итого.</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="ITOGO_NDS" type="ecat:TMoney"
+                                            minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Сумма платы за маневровую работу с учетом НДС (Для акта оказанных услуг по перестановке вагонов на другие пути отстоя).</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="KORR_2" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Нижеперечисленные строки принимаются в следующей редакции:</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element ref="ROW" minOccurs="1" maxOccurs="unbounded"/>
+                                        <xs:element name="ITOGO" type="ecat:TMoney" minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Итого.</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="ITOGO_NDS" type="ecat:TMoney"
+                                            minOccurs="0">
+                                            <xs:annotation>
+                                                <xs:documentation>Сумма платы за маневровую работу с учетом НДС (Для акта оказанных услуг по перестановке вагонов на другие пути отстоя).</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="WAGS">
+        <xs:annotation>
+            <xs:documentation>Вагоны.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="KORR_OLD" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_OTST_OLD" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_EMPTY_OLD" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_MANEVR_OLD" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_OLD" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_NDS_OLD" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="KORR_NEW" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_OTST_NEW" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_EMPTY_NEW" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_MANEVR_NEW" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_NEW" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_NDS_NEW" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="KORR_PLAT" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="KORR_ALL" type="xs:float" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element ref="ROW" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="INFO">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:choice>
+                    <xs:sequence maxOccurs="1" minOccurs="0">
+                        <xs:element name="ACT_TYPE" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Тип документа (COMMON категории 355).</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ACT_VID" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Вид документа, 0-основной, 1-корректировочный.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="TYPE2016" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Тип договора.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                    <xs:sequence maxOccurs="1" minOccurs="0">
+                        <xs:element name="ACT_NUM" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер акта (MMYY+ИД организации клиента по договору)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+
+                        <xs:element name="FIRST_DATE" type="ecat:DateType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала отчетного периода</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="REP_DATE" type="ecat:DateType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Отчетный месяц</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NOW_DATE" type="ecat:DateType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Отчетный месяц</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="LAST_DATE" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата конца отчетного периода</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="LAST_KORR_DATE" type="ecat:DateType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Дата конца корректируемого периода</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+
+                        <xs:element name="DOG_NUM" type="ecat:String100Type">
+                            <xs:annotation>
+                                <xs:documentation>Дата и номер договора на отстой.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CLORG_NAME" type="ecat:String100Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации клиента.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="TYPE2016" type="xs:byte" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Тип договора.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ACT_TYPE" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Тип документа (COMMON категории 355).</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ACT_TYPE_NAME" type="ecat:String100Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование типа документа.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ACT_VID" type="xs:byte">
+                            <xs:annotation>
+                                <xs:documentation>Вид документа, 0-основной, 1-корректировочный.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ACT_VID_NAME" type="ecat:String100Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование вида документа.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:choice>
+                            <xs:sequence minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Ведомость вагонов, находящихся на станциях отстоя сверх сроков, указанных в заявках. Корректировочный.</xs:documentation>
+                                </xs:annotation>
+
+                                <xs:element name="KORR_ORDER" type="xs:byte">
+                                    <xs:annotation>
+                                        <xs:documentation>Порядок вывода записей, только для корректировочных актов/ведомостей.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="DATE_DOG" type="ecat:DateType">
+                                    <xs:annotation>
+                                        <xs:documentation>Дата договора на отстой</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="SUMMA" type="ecat:TMoney">
+                                    <xs:annotation>
+                                        <xs:documentation>Сумма итогов на отчетную дату - только для корректировочных актов/ведомостей.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                            </xs:sequence>
+
+                            <xs:sequence minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Ведомость вагонов, находящихся на станциях отстоя сверх сроков, указанных в заявках. Основной</xs:documentation>
+                                </xs:annotation>
+                                <xs:element name="TYPE2016" type="xs:byte"/>
+                                <xs:element name="SUMMA" type="ecat:TMoney">
+                                    <xs:annotation>
+                                        <xs:documentation>Сумма штрафа, рублей.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="SUMMA_NDS" type="ecat:TMoney" minOccurs="0">
+                                    <xs:annotation>
+                                        <xs:documentation>Итого c учетом НДС, рублей.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="SUMMA_OTST" type="ecat:TMoney" minOccurs="0"
+                                    maxOccurs="1">
+                                    <xs:annotation>
+                                        <xs:documentation>Итого за предоставление путей (без учёта НДС), рублей.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="SUMMA_EMPTY" type="ecat:TMoney" minOccurs="0"
+                                    maxOccurs="1">
+                                    <xs:annotation>
+                                        <xs:documentation>Итого за постановку вагона на станцию (со станции) отстоя, не открытую для выполнения для грузовых операций в соответствии с трарифным руководством №4 (без учёта НДС), рублей.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="SUMMA_MANEVR" type="ecat:TMoney" minOccurs="0"
+                                    maxOccurs="1">
+                                    <xs:annotation>
+                                        <xs:documentation>Итого за маневровую работу (без учёта НДС), рублей.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="SUMMA_PROPIS" type="ecat:String255Type"
+                                    minOccurs="0">
+                                    <xs:annotation>
+                                        <xs:documentation>Сумма прописью.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element minOccurs="0" name="NDS" type="xs:int"/>
+                                <xs:element minOccurs="0" name="DP_PETROPAV" type="xs:int">
+                                    <xs:annotation>
+                                        <xs:documentation>Признак станции Петропавловского отделения Южно-Уральской железной дороги.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                            </xs:sequence>
+                            <xs:sequence minOccurs="0">
+                                <xs:element name="SUMMA" type="ecat:TMoney">
+                                    <xs:annotation>
+                                        <xs:documentation>Сумма неустойки, рублей - для ведомости заявок на отстой, по которой вагоны не былт отправлены на станцию отстоя или Сумма платы за маневровую работу без учёта НДС, рублей - для акта оказанных услуг по перестановке вагонов на другие пути отстоя.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="SUMMA_NDS" type="ecat:TMoney" minOccurs="0">
+                                    <xs:annotation>
+                                        <xs:documentation>Сумма платы за маневровую работу с учётом НДС, рублей - для акта оказанных услуг по перестановке вагонов на другие пути отстоя.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                            </xs:sequence>
+                        </xs:choice>
+                    </xs:sequence>
+                </xs:choice>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ROW">
+        <xs:complexType>
+            <xs:all>
+                <xs:element minOccurs="0" name="ACT_NUM" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер акта (MMYY+ИД организации клиента по договору)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="WAGNUM" type="TWag" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номер вагона.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ST_OTST_NAME" type="ecat:String100Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование железнодорожной станции и железной дороги отстоя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DATE_IN" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата и время начала отстоя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CL_OTST_NUM" type="DigitsType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номер заявки на отстой вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+
+                <xs:element name="INV_NUM_IN" type="ecat:TInvoiceNumber" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Номер накладной по прибытию.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DATE_OUT" type="ecat:DateType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата и время конца отстоя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="WAG_LENGTH" type="TMoney" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Длина вагона в метрах.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RATE" type="TMoney" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Ставка за отстой, рублей.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RASCH_TIME" type="TMoney" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Расчетное время, сутки.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUM_OTST" type="TMoney" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Сумма платы за предоставление путей (без учёта НДС), рублей.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA" type="TMoney" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Сумма, рублей.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUMMA_NDS" type="TMoney" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Итого с учетом НДС, рублей.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DISCOUNT" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="KORR_OLD" type="xs:int"/>
+                <xs:element name="DATE_END_CLAIM" type="ecat:DateType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания отстоя по заявке</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DATE_END" type="ecat:DateType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания отстоя по заявке</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="INV_NUM_OUT" type="TInvoiceNumber" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Номер накладной по отправлению.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="TIME_MANEVR" type="TMoney" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Время затраченное на выполнение маневровых работ, часов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUM_EMPTY" type="TMoney" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Сумма платы за постановку вагона на станцию (со станции) отстоя, не открытую для выполнения для грузовых операций в соответствии с трарифным руководством №4 (без учёта НДС), рублей.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SUM_MANEVR" type="TMoney" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Сумма платы за маневровую работу (без учёта НДС), рублей.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="DATE_KORR" type="ecat:DateType"/>
+                <xs:element minOccurs="0" name="DATE_KORR_Z" type="ecat:DateType"/>
+                <xs:element minOccurs="0" name="SUM_ALL" type="TMoney"/>
+                <xs:element minOccurs="0" name="SUM_ALL_NDS" type="TMoney"/>
+                <xs:element minOccurs="0" name="NOM_OSN" type="ecat:String20Type"/>
+                <xs:element minOccurs="0" name="ECP_RZD_USER" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation/>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="ECP_CLIENT_USER" type="ecat:String255Type"/>
+                <xs:element minOccurs="0" name="NDS" type="xs:int"/>
+            </xs:all>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ActVedAgreement">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для подписания клиентом акта/ведомости по договору на отстой. В ответ АС Этран возвращает ActVedAgreementReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта/ведомости по договору на отстой.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="AgreementTypeID" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Тип подписания (1 - Подписан без разногласий (значение по умолчанию), 2 - Подписан с разногласиями, 3 - Отказ от разногласий)</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="Disagreements" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Описание разногласий(для AgreementTypeID 2)/причины отказа от разногласий(для AgreementTypeID 3)</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:LongStringType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ActVedAgreementReply">
+        <xs:annotation>
+            <xs:documentation>Ответ ЭТРАНа при подписании клиентом акта/ведомости по договору на отстой. Ответ на запрос ActVedAgreement</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор акта/ведомости по договору на отстой.</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:IDShortPosType" use="required"
+                                />
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="AgreementTypeID" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Тип подписания (1 - Подписан без разногласий (значение по умолчанию), 2 - Подписан с разногласиями, 3 - Отказ от разногласий)</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:IDShortPosType" use="required"
+                                />
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="Disagreements" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Описание разногласий(для AgreementTypeID 2)/причины отказа от разногласий(для AgreementTypeID 3)</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:LongStringType" use="required"
+                                />
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="ResultId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Результат бизнес-операции документооборота АС ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ResultName" type="ecat:String100Type"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:simpleType name="DateType">
+        <xs:annotation>
+            <xs:documentation>Дата в формате DD.MM.YYYY или DD.MM.YYYY HH:MM DD.MM.YYYY HH:MM:SS или пустой атрибут</xs:documentation>
+        </xs:annotation>
+        <xs:union memberTypes="ecat:DateType ecat:DateTimeType">
+            <xs:simpleType>
+                <xs:restriction base="xs:string">
+                    <xs:pattern
+                        value="((((0[1-9]|[12]\d|3[01])\.(0[13578]|1[02])\.((19|[2-9]\d)\d{2}))|((0[1-9]|[12]\d|30)\.(0[13456789]|1[012])\.((19|[2-9]\d)\d{2}))|((0[1-9]|1\d|2[0-8])\.02\.((19|[2-9]\d)\d{2}))|(29\.02\.((1[6-9]|[2-9]\d)(0[48]|[2468][048]|[13579][26])|((16|[2468][048]|[3579][26])00)))) (([0,1][0-9])|(2[0-3])):[0-5][0-9])?"
+                    />
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:union>
+    </xs:simpleType>
+    <xs:simpleType name="DigitsType">
+        <xs:annotation>
+            <xs:documentation>Строка цифр от 0 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d*"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TMoney">
+        <xs:annotation>
+            <xs:documentation>Строка цифр, два знака после запятой или пустой атрибут</xs:documentation>
+        </xs:annotation>
+        <xs:union memberTypes="ecat:TMoney DigitsType"> </xs:union>
+    </xs:simpleType>
+    <xs:simpleType name="TInvoiceNumber">
+        <xs:annotation>
+            <xs:documentation>Номер накладной или пустой атрибут</xs:documentation>
+        </xs:annotation>
+        <xs:union memberTypes="ecat:TInvoiceNumber DigitsType"> </xs:union>
+    </xs:simpleType>
+    <xs:simpleType name="TWag">
+        <xs:annotation>
+            <xs:documentation>Число условных вагонов или номер вагона из 8 цифр</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="99999999"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

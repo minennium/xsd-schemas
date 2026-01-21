@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - внешнее АСУ. 
+Отчёт оказанных услуг</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="GetServiceReport">
+        <xs:annotation>
+            <xs:documentation>Запрос Отчёта оказанных услуг</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_id" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ServiceReportAgreement">
+        <xs:annotation>
+            <xs:documentation>Запрос Согласования/Отклонения отчёта оказанных услуг</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_id" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Sign" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Действие. 
+1 - Согласование
+0 - Отклонение</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Comment" type="ecat:String255Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Примечание при отклонении</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ServiceReportStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос списка Отчётов оказанных услуг</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Status" type="SimpleStatus" minOccurs="0" maxOccurs="1"> </xs:element>
+                <xs:element name="Cli_ID" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации-клиента (по умолчанию - организация пользователя)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Month" type="ecat:MonthYearType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Отчётный месяц</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetServiceReportReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc_id" type="xs:int" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NeedForECP" type="xs:int" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Doc_Num" type="ecat:String20Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="State" type="xs:int" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="ecat:String255Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="MPS_ID" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Организация РЖД - ИД ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Cli_ID" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Клиент - ИД ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="PayerID" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Плательщик - ИД ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Period_begin" type="ecat:DateType" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Начало периода отчёта</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Period_end" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Окончание периода отчёта</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="TotalSUM" minOccurs="1" maxOccurs="1" type="xs:float">
+                            <xs:annotation>
+                                <xs:documentation>Сумма по документу (с НДС)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" ref="Services"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ServiceReportAgreementReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc_id" type="xs:int" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NeedForECP" type="xs:int" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Doc_Num" type="ecat:String20Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="State" type="xs:int" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="ecat:String255Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="MPS_ID" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Организация РЖД - ИД ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Cli_ID" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Клиент - ИД ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="PayerID" minOccurs="1" maxOccurs="1" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Плательщик - ИД ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Period_begin" type="ecat:DateType" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Начало периода отчёта</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Period_end" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Окончание периода отчёта</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="TotalSUM" minOccurs="1" maxOccurs="1" type="xs:float">
+                            <xs:annotation>
+                                <xs:documentation>Сумма по документу (с НДС)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" ref="Services"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ServiceReportStatusReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="Doc"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Doc">
+        <xs:annotation>
+            <xs:documentation>Документы</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_id" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Doc_date" type="ecat:DateTimeType" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="State" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="StateName" type="ecat:String255Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Наименование состояния</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Services">
+        <xs:annotation>
+            <xs:documentation>Услуги</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Serv_name" type="ecat:String255Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Наименование услуги</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Count" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Количество услуг</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Price" type="xs:float" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Стоимость</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Summa" type="xs:float" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Сумма без НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SummNDS" type="xs:float" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Сумма с НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

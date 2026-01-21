@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:import namespace="http://suitability.sap.to.etran.rzd/" schemaLocation="kti-wagon.xsd"/>
+    <xs:element name="GetInformKTI">
+        <xs:annotation>
+            <xs:documentation>Запрос для получения информационных справок КТИ вагонов из ЕК АСУВ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="RequestMode" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Режим запроса (1- Текущий срез данных по всем вагонам, с глубиной поиска не более 3-х суток; 2- Запрос истории по одному вагону с глубиной поиска не более 90 суток.)
+
+Справочно
+1) В случае, если режим запроса = 1, то должны выполняться следующие условия:
+- Период запроса не должен быть более 24 часов, так же период запроса может быть не задан;
+- Заданное значение dtBegin не должно быть меньше чем (текущая дата dd.mm.yyyy 00:00:00 – 72 часа) - В данном режиме запроса нельзя выполнять запрос сведений старше 3-х дней;
+- При запросе допускается указание параметров wagons, dtBegin, dtEnd , ridgeWidth
+
+2) В случае, если режим запроса = 2, то должны выполняться следующие условия:
+- Период в запросе не должен быть более 90 суток
+- Дата начала периода dtBegin не может быть меньше текущей даты чем на 90 суток.
+- В запросе не должно быть передано более одного номера вагона
+- Указание периода по датам обязательно</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+            <xs:anyAttribute namespace="http://suitability.sap.to.etran.rzd">
+                <xs:annotation>
+                    <xs:documentation>Передается сообщение getKtiWagonRequest из схемы kti-wagon</xs:documentation>
+                </xs:annotation>
+            </xs:anyAttribute>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetInformKTIReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос GetInformKTI</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="ASUVReply" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ответ АСУВ в секциях CDATA;
+XML документы getKtiWagonResponse и Fault описаны в схеме kti-wagon</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="ErrObj" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Объекты , к которым отсутствует доступ у организации Пользователя. Номера вагонов через запятую.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+
+</xs:schema>

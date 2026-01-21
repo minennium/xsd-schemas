@@ -1,0 +1,676 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="ActExpedStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных актам подтверждения оплаты экспедитором. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает ActExpedStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getActExped">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных акта подтверждения оплаты экспедитором. В ответ АС Этран возвращает getActExpedReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта подтверждения оплаты экспедитором</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="usePay">
+                    <xs:annotation>
+                        <xs:documentation>Флаг подтверждения запроса платного документа.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getActExpedReply">
+        <xs:annotation>
+            <xs:documentation>Данные акта подтверждения оплаты экспедитором. Ответ на запрос getActExped</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:element name="DocNum" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="State" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа(наименование)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="InvoiceID" type="xs:int" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор накладной</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="InvNumber" type="ecat:String255Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Номер накладной</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="invFromStationCode" type="ecat:TSimpleCodeMod11"
+                            minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Код станции отправления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="invFromStationName" type="ecat:String255Type"
+                            minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование станции отправления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="invFromCountryCode" type="ecat:String255Type"
+                            minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Код страны отправления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="invFromCountryName" type="ecat:String255Type"
+                            minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование страны отправления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="invToStationCode" type="ecat:TSimpleCodeMod11"
+                            minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Код станции назначения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="invToStationName" type="ecat:String255Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование станции назначения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="invToCountryCode" type="ecat:String255Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Код страны назначения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="invToCountryName" type="ecat:String255Type" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование страны назначения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DatePriem" type="ecat:DateType" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата приёма груза к перевозке</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element ref="Freight"/>
+                        <xs:element minOccurs="0" ref="Car"/>
+                        <xs:element minOccurs="0" ref="Cont"/>
+                        <xs:element name="ExpredID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИД экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredName" type="ecat:String255Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredOKPO" type="ecat:TStringOKPO" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CreateDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата создания документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AcceptDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата подтверждения факта оплаты</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RejectDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата отказа от оплаты</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Node" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Примечание</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+
+
+                        <xs:element minOccurs="0" name="exitSTCode" type="ecat:TSimpleCodeMod11">
+                            <xs:annotation>
+                                <xs:documentation>Код станции выхода из РФ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="exitSTName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование станции выхода из РФ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ActStationCode" type="ecat:TSimpleCodeMod11">
+                            <xs:annotation>
+                                <xs:documentation>Код станции составления Акта</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ActStationName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование станции составления акта</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+
+
+    <xs:element name="ActExpedAcceptReply">
+        <xs:annotation>
+            <xs:documentation>Данные акта подтверждения оплаты экспедитором. Ответ на запрос ActExpedAccept</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:element name="DocNum" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="State" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа(наименование)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="InvoiceID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор накладной</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИД экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredName" type="ecat:String255Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredOKPO" type="ecat:TStringOKPO" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CreateDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата создания документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AcceptDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата подтверждения факта оплаты</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RejectDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата отказа от оплаты</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Node" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Примечание</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+
+
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActExpedRejectReply">
+        <xs:annotation>
+            <xs:documentation>Данные акта подтверждения оплаты экспедитором. Ответ на запрос ActExpedReject</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:element name="DocNum" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="State" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа(наименование)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="InvoiceID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор накладной</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИД экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredName" type="ecat:String255Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredOKPO" type="ecat:TStringOKPO" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CreateDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата создания документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AcceptDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата подтверждения факта оплаты</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RejectDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата отказа от оплаты</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Node" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Примечание</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+
+
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActExpedRejectCancelReply">
+        <xs:annotation>
+            <xs:documentation>Данные акта подтверждения оплаты экспедитором. Ответ на запрос getActExpedRejectCancel</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:element name="DocNum" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="State" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа(наименование)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="InvoiceID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор накладной</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИД экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredName" type="ecat:String255Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ExpredOKPO" type="ecat:TStringOKPO" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО экспедитора ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CreateDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата создания документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AcceptDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата подтверждения факта оплаты</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RejectDate" type="ecat:DateTimeType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата отказа от оплаты</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Node" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Примечание</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+
+
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActExpedStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос ActExpedStatus.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="Act" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Act">
+        <xs:annotation>
+            <xs:documentation>Одна запись акта</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocNum" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер акта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата акта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocState" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="docPrice" type="xs:float">
+                    <xs:annotation>
+                        <xs:documentation>Стоимость запроса/просмотра документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Freight">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element type="ecat:ETSNGType" minOccurs="0" name="FreightCode">
+                    <xs:annotation>
+                        <xs:documentation>Груз по ЕТ СНГ (код ЕТСНГ по НСИ - FREIGHT)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="FreightName" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование груза ЕТ СНГ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="FreightCodeGNG" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Груз по ГНГ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="FreightNameGNG"
+                    type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование груза ГНГ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="FreightWeight" type="xs:float">
+                    <xs:annotation>
+                        <xs:documentation>Вес груза в КГ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Car">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="carNumber" type="ecat:TCarNumber">
+                    <xs:annotation>
+                        <xs:documentation>Номер вагона</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="carTypeName" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование типа вагона</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Cont">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ContNumber" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер контейнера</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="ContTypeName" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование типа контейнера</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActExpedAccept">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для подписания данных акта подтверждения оплаты экспедитором. В ответ АС Этран возвращает ActExpedAcceptReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта подтверждения оплаты экспедитором</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Node" type="ecat:LongStringType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Примечание</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActExpedReject">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для отказа от подписания акта подтверждения оплаты экспедитором. В ответ АС Этран возвращает ActExpedRejectReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта подтверждения оплаты экспедитором</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Node" type="ecat:LongStringType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Примечание</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActExpedRejectCancel">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для отмены отказа от подписания акта подтверждения оплаты экспедитором. В ответ АС Этран возвращает ActExpedRejectCancelReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта подтверждения оплаты экспедитором</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Node" type="ecat:LongStringType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Примечание</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

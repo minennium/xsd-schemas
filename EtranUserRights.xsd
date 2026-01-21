@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getURList">
+        <xs:annotation>
+            <xs:documentation>Запрос АСУ ГО в Этран для получения списка полномочий пользователя. В ответ ЭТРАН возващает документ getURListReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="USER_ID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор пользователя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getURListReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос списка полномочий пользователя getURList</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="USER_ID" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор пользователя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="USER_ORG_ID" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации пользователя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="right">
+                            <xs:annotation>
+                                <xs:documentation>Одна запись полномочия</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="rightID" type="ecat:Positive3">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор полномочия</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rightName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование полномочия</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="dateEnd" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата окончания действия</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

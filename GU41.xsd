@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:wmh="http://www.wmhelp.com/2003/eGenerator" elementFormDefault="qualified">
+  <xs:element name="data">
+    <xs:complexType>
+      <xs:sequence>
+
+        <xs:element name="doc_type" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Тип документа</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="register_type" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Тип передачи, RW – с жд на воду, WR с воды на жд</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="number" type="xs:string">	
+          <xs:annotation>
+            <xs:documentation>Номер формы ГУ-41</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="transmitting_station_port_name" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Наименование станции (порта/пристани) передающих груз</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="railway_station_code" minOccurs="0" type="int6">
+          <xs:annotation>
+            <xs:documentation>Код ECP станции передающих груз</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="orgid" minOccurs="0" type="int">
+          <xs:annotation>
+            <xs:documentation>ID клиента (порта/пристани) передающего или принимающего груз</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="railway_name" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Наименование железной дороги станции (порта/пристани) передающих груз</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="receiving_port_station_name" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Наименование станции (порта/пристани) принимающих груз</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+
+        <xs:element name="table" type="invoice_line" maxOccurs="unbounded"/>
+
+          </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:complexType name="invoice_line">
+          <xs:sequence>
+
+            <xs:element name="invoice_line_id" type="xs:int">
+              <xs:annotation>
+                <xs:documentation>Идентификатор записи в накладной для дополнительного документа</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+
+            <xs:element name="invoice_number" type="xs:string">
+              <xs:annotation>
+                <xs:documentation>Номер накладной</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="list_number" type="xs:int">
+              <xs:annotation>
+                <xs:documentation>Номер перечня</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+
+            <xs:element name="car_ship" type="car_ship_type" maxOccurs="unbounded"/>
+
+          </xs:sequence>
+          </xs:complexType>
+
+        <xs:complexType name="car_ship_type">
+          <xs:sequence>
+
+            <xs:element name="car_ship_id" type="xs:int">
+              <xs:annotation>
+                <xs:documentation>Идентификатор вагона для дополнительного документа</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+
+            <xs:element name="wagon_ship_number" type="xs:string">
+              <xs:annotation>
+                <xs:documentation>Номер вагона</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+
+            <xs:element name="container" type="container_type" minOccurs="0"/>
+            <xs:element name="car_freight" type="freight_type" minOccurs="0"/>
+
+          </xs:sequence>
+          </xs:complexType>
+
+        <xs:complexType name="container_type">
+          <xs:sequence>
+
+	            <xs:element name="container_id" type="xs:int">
+        	      <xs:annotation>
+                	<xs:documentation>Идентификатор контейнера для дополнительного документа</xs:documentation>
+	              </xs:annotation>
+        	    </xs:element>
+
+                     <xs:element name="contNumber" minOccurs="0">
+                      <xs:complexType>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="contTypeSize" minOccurs="0">
+                      <xs:complexType>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="contFreightCode" minOccurs="0">
+                      <xs:complexType>
+                        <xs:attribute name="value" type="xs:string"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="contTonnage" minOccurs="0">
+                      <xs:complexType>
+                        <xs:attribute name="value" type="xs:int"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="contTypeBig" minOccurs="0">
+                      <xs:complexType>
+                        <xs:attribute name="value" type="xs:int"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="contSizeBig" minOccurs="0">
+                      <xs:complexType>
+                        <xs:attribute name="value" type="xs:int"/>
+                      </xs:complexType>
+                    </xs:element>
+
+            <xs:element name="freight" type="freight_type" minOccurs="0" maxOccurs="unbounded"/>
+
+          </xs:sequence>
+          </xs:complexType>
+
+        <xs:complexType name="freight_type">
+          <xs:sequence>
+
+            <xs:element name="freight_id" type="xs:int">
+              <xs:annotation>
+                <xs:documentation>Идентификатор груза для дополнительного документа</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+
+            <xs:element name="departure_railway_station_name" type="xs:string">
+              <xs:annotation>
+                <xs:documentation>Наименование станции или порта отправления</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="departure_railway_station_code" minOccurs="0" type="int6">
+              <xs:annotation>
+                <xs:documentation>Код ECP станции или порта отправления</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="departure_railway_name" minOccurs="0" type="xs:string">
+              <xs:annotation>
+                <xs:documentation>Наименование железной дороги станции отправления или перевозчика водного транспорта</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="destination_railway_station_name" type="xs:string">
+              <xs:annotation>
+                <xs:documentation>Наименование станции или порта назначения</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="destination_railway_station_code" minOccurs="0" type="int6">
+              <xs:annotation>
+                <xs:documentation>Код ECP станции или порта назначения</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="destination_railway_name" minOccurs="0" type="xs:string">
+              <xs:annotation>
+                <xs:documentation>Наименование железной дороги станции назначения или перевозчика водного транспорта</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="Freight_Name" type="xs:string">
+              <xs:annotation>
+                <xs:documentation>Наименование груза</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+<xs:element name="Freight_Code" minOccurs="0" type="xs:string">
+              <xs:annotation>
+                <xs:documentation>Код груза</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="cargo_number" type="xs:int">
+              <xs:annotation>
+                <xs:documentation>Количество мест груза по накладной</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="cargo_brutto" type="xs:float">
+              <xs:annotation>
+                <xs:documentation>Вес контейнера брутто по накладной</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="cargo_netto" minOccurs="0" type="xs:float">
+              <xs:annotation>
+                <xs:documentation>Вес груза в контейнере нетто по накладной</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="transferred_cargo_number" type="xs:int">
+              <xs:annotation>
+                <xs:documentation>Количество переданных мест груза</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="transferred_cargo_brutto" type="xs:float">
+              <xs:annotation>
+                <xs:documentation>Вес переданного груза</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="act_number" minOccurs="0" type="xs:string">
+              <xs:annotation>
+                <xs:documentation>Номера актов на несохранность грузов составленных при передаче</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="payment" minOccurs="0" type="xs:float">
+              <xs:annotation>
+                <xs:documentation>Взыскано при отправлении</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="amount" minOccurs="0" type="xs:float">
+              <xs:annotation>
+                <xs:documentation>Сумма причитающаяся по заверительным штепселям</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+
+                  </xs:sequence>
+                </xs:complexType>
+
+  
+  <xs:simpleType name="int6">
+    <xs:restriction base="xs:int">
+      <xs:pattern value="(-)?\d{1,6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+ </xs:schema>

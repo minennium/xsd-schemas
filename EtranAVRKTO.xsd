@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:element name="ActVRKTOAgreement">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для подписи / отклонения Акта выполненных работ. </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта в ЭТРАН</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Action" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Операция (1- подписание; 0 - отклонение)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Reasons" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Причины отклонения, обязательно для action=0</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element maxOccurs="unbounded" name="Reason">
+                                <xs:annotation>
+                                    <xs:documentation>Запись одной причины</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="rsCode" type="ecat:IDShortPosType">
+                                            <xs:annotation>
+                                                <xs:documentation>Код причины отклонения
+1- Неверно указаны сроки 
+2- Неверно указаны реквизиты договора
+3- Неверное написание наименования, должности и ФИО
+4- Неверно указан адрес заказчика
+5- Неверно указано наименование работ
+6- Неверно указана единица измерения
+7- Неверно указано количество
+8- Неверно указана цена за единицу
+</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element minOccurs="0" name="Remark"
+                                            type="ecat:String255Type"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActVRKTOAgreementReply">
+        <xs:annotation>
+            <xs:documentation>Результат приема запроса на подпись/отклонение ActVRKTOAgreement</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+
+
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор акта в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="EDO_ID" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа ЭДО</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActVRStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списка АВР(КТО). Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает ActVRStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" type="ecat:DateTimeType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="toDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="OperId" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActVRStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос ActVRStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="AVR" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Одна запись Акта Выполненных работ.</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DocId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор акта в ЭТРАН</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="EDO_ID" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор документа ЭДО</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocNum" type="ecat:String20Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер акта выполненных работ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocDate" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата акта АВР</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocState" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Состояние документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последней проанализированной операции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор операции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getActVRKTO">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных Акта выполненных работ (КТО).</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта в ЭТРАН</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getActVRKTOReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getActVRKTOReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор акта в ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="EDO_ID" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа ЭДО</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Contractid" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор договора</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации Клиента в АС ЭТРАН</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО Организации Клиента</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClientName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации Клиента</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="avrDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>дата акта выполненных работ в АСУ ТСК</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="avrDateBegin" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала оказания услуг</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="avrDateEnd" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания оказания услуг</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Services">
+                            <xs:annotation>
+                                <xs:documentation>Список оказанных услуг</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element maxOccurs="unbounded" name="service">
+                                        <xs:annotation>
+                                            <xs:documentation>Запись одной услуги</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="stCode"
+                                                  type="ecat:TSimpleCodeMod11">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код станции</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="stName" type="ecat:String40Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование станции</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="idService"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор услуги</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="StatCode"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код статьи сбора</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="cost" type="ecat:TMoney">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Стоимость оказанных услуг</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="volume" type="ecat:TMoney">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Объем оказанных услуг</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

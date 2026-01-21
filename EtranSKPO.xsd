@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getSKPOData">
+        <xs:annotation>
+            <xs:documentation>Запрос Суточного клиентского плана обеспечения</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:choice>
+                    <xs:element maxOccurs="unbounded" minOccurs="1" name="ClpDate"
+                        type="ecat:DateType">
+                        <xs:annotation>
+                            <xs:documentation>Дата суточного плана</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="DateForm" type="ecat:DateType">
+                        <xs:annotation>
+                            <xs:documentation>Дата формирования СКПО. При указании данного тега будут возвращены данные для формирования СКПО на запрошенную дату формирования</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:choice>
+                <xs:element maxOccurs="1" minOccurs="0" name="RecipId" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор грузополучателя – не обязателен при запросе информационными системами ОАО "РЖД"</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="WPCFlag" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Флаг запроса получения ИД и состояния заявок на отстой в перевозочном процессе.
+                            1 - Да
+                            0 - Нет.
+                            Значение по умолчанию - 0.
+                            При указании флага в ответе будет возвращён только список идентификаторов и состояний заявок на отстой по строке СКПО Клиента (БЕЗ передачи данных самого СКПО, факта выполнения и т.д.).
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSKPODataReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос Суточного клиентского плана обеспечения getSKPOData</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="RecipRowSKPO" maxOccurs="unbounded" minOccurs="0"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SetSKPOData">
+        <xs:annotation>
+            <xs:documentation>Запрос получения Суточного клиентского плана обеспечения от Клиента</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" minOccurs="1" name="DateForm" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата формирования СКПО</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" name="RecipId" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор клиента-получателя.
+                            Значение по умолчанию - организация, выполняющая запрос.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" ref="SKPODataFromCL"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SetSKPODataReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос получения СКПО от Клиента setSKPOData.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element maxOccurs="1" minOccurs="1" name="DateForm" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата суточного плана</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="1" name="RecipId" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор грузополучателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="1" name="Result" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Результат обработки запроса.
+                                    1 - Запрос обработан успешно</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RecipRowSKPO">
+        <xs:annotation>
+            <xs:documentation>Данные Суточного клиентского плана обеспечения по организации</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" name="RecipId" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор грузополучателя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" name="RecipOKPO" type="ecat:TStringOKPO">
+                    <xs:annotation>
+                        <xs:documentation>Код ОКПО грузополучателя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" name="RecipName" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование грузополучателя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:choice>
+                    <xs:element maxOccurs="1" name="ClpDate" type="ecat:DateType">
+                        <xs:annotation>
+                            <xs:documentation>Дата суточного плана</xs:documentation>
+                        </xs:annotation>
+
+                    </xs:element>
+                    <xs:element name="DateForm" type="ecat:DateType">
+                        <xs:annotation>
+                            <xs:documentation>Дата формирования СКПO</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:choice>
+                <xs:element maxOccurs="unbounded" minOccurs="0" ref="SKPOData"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SKPOData">
+        <xs:annotation>
+            <xs:documentation>Данные Суточного клиентского плана обеспечения</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" minOccurs="0" name="ClpId" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор строки суточного плана</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="UNO" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>УНО перевозочного документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="ToRWCode" type="ecat:TRailwayType">
+                    <xs:annotation>
+                        <xs:documentation>Код дороги назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="ToStCode" type="ecat:TSimpleCodeMod11">
+                    <xs:annotation>
+                        <xs:documentation>Код станции назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="invID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="InvNum" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="CarCount" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Количество вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" minOccurs="0" name="CarNumber"
+                    type="ecat:TString8">
+                    <xs:annotation>
+                        <xs:documentation>Номер вагона</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="CarType" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Учётный род вагона по НСИ KIND_CAR_SVOD</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="RWCodeDisl" type="ecat:TRailwayType">
+                    <xs:annotation>
+                        <xs:documentation>Код дороги дислокации</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="StCodeDisl"
+                    type="ecat:TSimpleCodeMod11">
+                    <xs:annotation>
+                        <xs:documentation>Код станции дислокации</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="DateExpire" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Нормативный срок доставки</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="ClaimUsl" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Заявка на оказание услуги:
+                            1 - обеспечение,
+                            2 – отстой,
+                          
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="DateContrArrivalOrOtst"
+                    type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Договорной срок прибытия или вывода вагонов из отстоя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="DateSogl" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата, согласованная ОАО "РЖД"</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="WPCID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор заявки на размещение в перевозочном процессе</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="WPCState" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Состояние заявки на размещение в перевозочном процессе - STATE по НСИ DOC_STATE</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="DateFactArrivalOrOtst"
+                    type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Фактическая дата прибытия вагонов на станцию или вывода из отстоя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="priorFreightCode" type="ecat:ETSNGType">
+                    <xs:annotation>
+                        <xs:documentation>Код ранее перевозимого груза ЕТСНГ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="priorFreightName" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование ранее перевозимого груза</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="carTenantID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор оператора подвижного состава</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="carTenantName" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование оператора подвижного состава.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="signChart" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Признак раздела СКПО (не передается для АСУ МР)
+1 - Отправки с расчетным сроком доставки на предстоящие сутки
+2 - Отправки, находящиеся на дороге назначения с расчетным сроком доставки от 2-х и более суток
+3 - Вагоны, находящиеся на станции по состоянию на дату формирования.
+4 - Вагоны с расчетным сроком доставки в текущие сутки</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="claimGU12Num" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>номер заявки ф.ГУ-12, под которую следуют порожние вагоны</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SKPODataFromCL">
+        <xs:annotation>
+            <xs:documentation>Данные формирования Суточного клиентского плана обеспечения от Клиента</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" name="ClpId" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор строки суточного плана</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" name="ClaimUsl" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Заявка на оказание услуги:
+                            1 - обеспечение,
+                            2 – отстой,
+                       
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" name="DateContrArrivalOrOtst" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Договорной срок прибытия или вывода вагонов из отстоя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="WPCID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор заявки на размещение в перевозочном процессе.
+                            Передается при наличии заявки на размещение в случае проставления в теге ClaimUsl «Заявка на оказание услуги» значения 2 – отстой</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

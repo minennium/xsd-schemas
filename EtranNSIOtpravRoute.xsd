@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getNSIOtprRouteList">
+        <xs:annotation>
+            <xs:documentation>Запрос НСИ отправительских маршрутов</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="SenderID" type="xs:long">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор грузоотправителя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="PriznForm" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Признак формирования (ID по НСИ COMMON где PARAMID = 316)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OtptypeID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation> Тип отправительского маршрута (ID по НСИ COMMON где PARAMID in (145))</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FromStID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Станция отправления (ID по НСИ STATION) </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ToStID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation> Станция назначения/распыления (ID по НСИ STATION) </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="StPerelomID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation> Станция перелома веса (ID по НСИ STATION)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getNSIOtprRouteListReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getNSIOtprRouteList</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="Row">
+                            <xs:annotation>
+                                <xs:documentation>Найденные записи НСИ отправительских маршрутов</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="OtprRouteID" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор записи в НСИ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderNum" type="ecat:String300Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер распоряжения (Номер АСОВ)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="SenderID" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор грузоотправителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="StPerelomID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation> Станция перелома веса (ID по НСИ STATION)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="FromStID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Станция отправления (ID по НСИ STATION) </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ToStID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation> Станция назначения/распыления (ID по НСИ STATION) </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="WeightNormMin" type="xs:long" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Норма веса минимальная</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="WeightNormMax" type="xs:long" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Норма веса максимальная</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="WagLenMin" type="xs:long" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Минимальная длина поезда(вагонов)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="WagLenMax" type="xs:long" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Максимальная длина поезда(вагонов)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="WagMinUnits" type="xs:long" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Минимальное кол-во вагонов в УЕ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="WagMaxUnits" type="xs:long" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Максимальное кол-во вагонов в УЕ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="FR_ID" minOccurs="0" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>ИД Груза (FR_ID по НСИ FREIGHT )</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="FR_CODE_ETSNG" type="ecat:TSimpleCodeMod11"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Род груза (FR_CODE_ETSNG по НСИ FREIGHT )</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="GG_NUMBER" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>ИД группы груза (по НСИ SUM_FREIGHT)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="WagTypeIDs" type="ecat:LongStringType"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Род подвижного состава, через запятую. Идентификаторы по НСИ WAG_TYPE . </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="KernelMaxWeight" minOccurs="0" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Максимальный вес ядра, тонн</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="KernelLen" minOccurs="0" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Длина ядра (вагонов)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="KernelLenUsl" minOccurs="0" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Длина ядра в УЕ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipID" minOccurs="0" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Грузополучатель</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

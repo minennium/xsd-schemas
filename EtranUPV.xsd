@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories"
+    xmlns:envelope="http://schemas.xmlsoap.org/soap/envelope/" xmlns:util="http://rzd/util">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:import namespace="http://schemas.xmlsoap.org/soap/envelope/" schemaLocation="envelope.xsd"/>
+    <xs:import namespace="http://rzd/util" schemaLocation="util.xsd"/>
+
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="getStatusUPV">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по уведомлениям о подаче вагонов. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает UPVStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDLongType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getUPVDoc">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по уведомлению по подаче вагонов. В ответ АС Этран возвращает getUPVDocReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор уведомления о подаче вагона</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getUPVDocReply">
+        <xs:annotation>
+            <xs:documentation>Данные уведомления о подаче вагона. Ответ на запрос getUPVDoc</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор уведомления о подаче вагона</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocNum" type="ecat:String70Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер уведомления о подаче вагона</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="EtdId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор уведомления в ЭТД</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="doc" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>xml-документ, присланный из ЭТД.</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element ref="data"/>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getStatusUPVReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getStatusUPV</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="upv" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:IDLongType" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="upv">
+        <xs:annotation>
+            <xs:documentation> Одна запись уведомления о подаче вагонов.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="upvID">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор уведомления о подаче вагонов.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="EtdId">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор уведомления в ЭТД</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" use="required" type="ecat:IDShortPosType"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="DocNum">
+                    <xs:annotation>
+                        <xs:documentation>Номер уведомления о подаче вагона</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" use="required" type="ecat:String70Type"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="DocStateID">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" use="required" type="ecat:IDShortPosType"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="DocState">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" use="required" type="ecat:String40Type"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="DocLastOper">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="DocDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата и время уведомления.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="OrgId">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации владельца подъездного пути (клиента) а АС ЭТРАН.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" use="required" type="ecat:IDShortPosType"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="StCode">
+                    <xs:annotation>
+                        <xs:documentation>Код станции оформления.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" use="required" type="ecat:TSimpleCode"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="StName">
+                    <xs:annotation>
+                        <xs:documentation>Наименование станции оформления.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" use="required" type="ecat:String40Type"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="data">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="formname"/>
+                <xs:element ref="tv"/>
+                <xs:element ref="system_sign"/>
+                <xs:element ref="user_role"/>
+                <xs:element ref="CONTR_PRIZ"/>
+                <xs:element ref="v_arhive"/>
+                <xs:element name="P_1" type="string1to40">
+                    <xs:annotation>
+                        <xs:documentation>Наименование станции.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="P_1a" type="string1to6">
+                    <xs:annotation>
+                        <xs:documentation>Код ЕСР станции.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="P_2">
+                    <xs:annotation>
+                        <xs:documentation>Номер уведомления.</xs:documentation>
+                    </xs:annotation>
+                    <xs:simpleType>
+                        <xs:restriction base="xs:int">
+                            <xs:minInclusive value="1"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="P_3_1" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата уведомления.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="P_3_2" type="UTime">
+                    <xs:annotation>
+                        <xs:documentation>Время уведомления.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element ref="P_3serv"/>
+                <xs:element name="P_4" type="string0to80">
+                    <xs:annotation>
+                        <xs:documentation>Наименование владельца п/п (клиента).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="P_4a" type="string0to12">
+                    <xs:annotation>
+                        <xs:documentation>ОКПО владельца п/п (клиента).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="P_4b" type="inn">
+                    <xs:annotation>
+                        <xs:documentation>ИНН владельца п/п (клиента).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="P_4v" type="kpp">
+                    <xs:annotation>
+                        <xs:documentation>КПП владельца п/п (клиента).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="P_5" type="string1to30">
+                    <xs:annotation>
+                        <xs:documentation>Место подачи.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="P_7_1" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="P_7_2" type="UTime">
+                    <xs:annotation>
+                        <xs:documentation>Время.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element ref="table3"/>
+                <xs:element ref="table1"/>
+                <xs:element ref="P_12_1"/>
+                <xs:element ref="dolg"/>
+                <xs:element ref="fio"/>
+                <xs:element ref="P_13_1"/>
+                <xs:element ref="dolg2"/>
+                <xs:element ref="fio2"/>
+                <xs:element ref="total_rows"/>
+                <xs:element ref="total_pages"/>
+                <xs:element ref="polz_pag"/>
+                <xs:element ref="sign_time1"/>
+                <xs:element ref="sys_stage_flag"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="formname" type="xs:NCName"/>
+    <xs:element name="tv" type="xs:NMTOKEN"/>
+    <xs:element name="system_sign">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="user_role">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="CONTR_PRIZ" type="xs:integer"/>
+    <xs:element name="v_arhive" type="xs:integer"/>
+    <xs:element name="P_3serv" type="xs:string"/>
+    <xs:element name="table3">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="row"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="table1">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" ref="row"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="P_12_1" type="xs:string"/>
+    <xs:element name="dolg" type="xs:string"/>
+    <xs:element name="fio" type="xs:string"/>
+    <xs:element name="P_13_1">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="dolg2">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="fio2">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="total_rows" type="xs:integer"/>
+    <xs:element name="total_pages" type="xs:integer"/>
+    <xs:element name="polz_pag" type="xs:integer"/>
+    <xs:element name="sign_time1">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="envelope:Envelope"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="sys_stage_flag" type="xs:integer"/>
+    <xs:element name="row">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:choice>
+                    <xs:sequence>
+                        <xs:element name="P_9_4_1" type="string0to12">
+                            <xs:annotation>
+                                <xs:documentation>Номер контейнера.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="P_9_4_2" type="string0to12">
+                            <xs:annotation>
+                                <xs:documentation>Типоразмер контейнера.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" ref="P_9_1"/>
+                        <xs:choice minOccurs="0">
+                            <xs:sequence>
+                                <xs:element ref="P_9_1_1"/>
+                                <xs:element ref="P_9_1_2"/>
+                                <xs:element ref="P_9_1_3"/>
+                                <xs:element ref="P_9_1_4"/>
+                                <xs:element ref="P_9_1_5"/>
+                                <xs:element ref="P_9_1_6"/>
+                            </xs:sequence>
+                            <xs:sequence>
+                                <xs:element name="P_9_2" type="string1to8">
+                                    <xs:annotation>
+                                        <xs:documentation>Номер вагона.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="P_9_3" type="string0to150">
+                                    <xs:annotation>
+                                        <xs:documentation>Наименование груза.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element ref="P_9_3height"/>
+                                <xs:element ref="table2"/>
+                            </xs:sequence>
+                        </xs:choice>
+                    </xs:sequence>
+                </xs:choice>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="P_9_1" type="xs:string"/>
+    <xs:element name="P_9_1_1">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="P_9_1_2">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="P_9_1_3">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="P_9_1_4">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="P_9_1_5">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="P_9_1_6">
+        <xs:complexType/>
+    </xs:element>
+    <xs:element name="P_9_3height" type="xs:string"/>
+    <xs:element name="table2">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="row"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:simpleType name="string1to6">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="6"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="string1to8">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="8"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="string0to12">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="12"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="string1to30">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="30"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="string1to40">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="40"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="string0to80">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="80"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="string0to150">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="150"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="inn">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{0,16}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="kpp">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{0,15}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="UDate">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="((0[1-9])|([12]\d)|(3[01]))\.((0[1-9])|(1[0-2]))\.\d{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="UTime">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(([01]\d)|(2[0-3])):([0-5]\d)"/>
+            <xs:pattern value="\d{0,5}"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

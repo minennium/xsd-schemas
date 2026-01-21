@@ -1,0 +1,1057 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:include schemaLocation="УПДУКД.xsd"/>
+    <xs:element name="getUPDukd">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по УПД/УКД. В ответ АС Этран возвращает getUPDukdReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="Flag">
+                    <xs:annotation>
+                        <xs:documentation>Флаг. 
+1-отдать только УПД/УКД - блок UPDukd
+2-отдать только Перечень - будет сформирован блок DocList (не запакованный в gzip)
+0-отдать обе части документа и УПД/УКД и Перечень (не запакованный в gzip)
+12-отдать только Перечень-Zip(Перечень запакованный в gzip и закодированный в base64) - будет сформирован блок DocListZip 
+10-отдать обе части документа и УПД/УКД и Перечень-gZip(Перечень запакованный в zip и закодированный в base64). </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getUPDukdReply">
+        <xs:annotation>
+            <xs:documentation>Данные УПД/УКД. Ответ на запрос getUPDukd</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocNum" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OrgID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации-клиента</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="UPDukd" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>XML c данными УПД/УКД (из АСУФР)</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element ref="Файл"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element minOccurs="0" name="DocList">
+                    <xs:annotation>
+                        <xs:documentation>XML с данными перечня первичных документов (из АСУФР)</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:choice>
+                                <xs:element name="Z63_SFEN">
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="IDOC">
+                                                <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element ref="EDI_DC40" minOccurs="0"/>
+                                                  <xs:element maxOccurs="unbounded"
+                                                  ref="Z63_SF_USLUGA"/>
+                                                  <xs:element ref="Z63_SFDS"/>
+                                                  </xs:sequence>
+                                                  <xs:attribute name="BEGIN" use="required"
+                                                  type="xs:integer"/>
+
+                                                </xs:complexType>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                                <xs:element name="Z63_SFEN_CORR">
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="IDOC">
+                                                <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element ref="EDI_DC40" minOccurs="0"/>
+                                                  <xs:element maxOccurs="unbounded"
+                                                  ref="Z63_SF_USLUGA_CORR"/>
+                                                  <xs:element ref="Z63_SFDS_CORR"/>
+                                                  </xs:sequence>
+                                                  <xs:attribute name="BEGIN" use="required"
+                                                  type="xs:integer"/>
+                                                </xs:complexType>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                            </xs:choice>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element minOccurs="0" name="UPDukdZip" type="ecat:LongStringType">
+                    <xs:annotation>
+                        <xs:documentation>XML с данными УПД/УКД (из АСУФР), запакованных в gzip и кодированный base64</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="DocListZip" type="ecat:LongStringType">
+                    <xs:annotation>
+                        <xs:documentation>XML с данными перечня первичных документов (из АСУФР), запакованных в gzip и кодированный base64</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="UPDukdStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списка(статусов) УПД/УКД. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает UPDukdStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="fromDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="toDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="OperID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="UPDukdStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос UPDukdStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="UPDUKD">
+                    <xs:annotation>
+                        <xs:documentation>Одна запись УПД/УКД</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="UPDukdID" type="ecat:IDLongType">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор документа</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="UPDukdStateID" type="ecat:Positive3">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="UPDukdState" type="ecat:String40Type">
+                                <xs:annotation>
+                                    <xs:documentation>Наименование состояния</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="UPDukdNumber" type="ecat:String255Type">
+                                <xs:annotation>
+                                    <xs:documentation>Номер УПД/УКД</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="UPDukdLastOper" type="ecat:DateTimeType">
+                                <xs:annotation>
+                                    <xs:documentation>Дата последней операции над документом</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="OperDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OperID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="EDI_DC40">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="TABNAM" type="xs:NCName"/>
+                <xs:element name="MANDT" type="xs:integer"/>
+                <xs:element name="DOCNUM" type="xs:integer"/>
+                <xs:element name="DOCREL" type="xs:integer"/>
+                <xs:element name="STATUS" type="xs:integer"/>
+                <xs:element name="DIRECT" type="xs:integer"/>
+                <xs:element name="OUTMOD" type="xs:integer"/>
+                <xs:element name="IDOCTYP" type="xs:NCName"/>
+                <xs:element name="MESTYP" type="xs:NCName"/>
+                <xs:element name="SNDPOR" type="xs:NCName"/>
+                <xs:element name="SNDPRT" type="xs:NCName"/>
+                <xs:element name="SNDPRN" type="xs:NCName"/>
+                <xs:element name="RCVPOR" type="xs:NCName"/>
+                <xs:element name="RCVPRT" type="xs:NCName"/>
+                <xs:element name="RCVPRN" type="xs:NCName"/>
+                <xs:element name="CREDAT" type="xs:integer"/>
+                <xs:element name="CRETIM" type="xs:integer"/>
+                <xs:element name="SERIAL" type="xs:integer"/>
+            </xs:sequence>
+            <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Z63_SF_USLUGA">
+        <xs:annotation>
+            <xs:documentation>Таблица сумм, сгруппированных по услугам.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="NAME" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование услуги.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO1_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам без НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO2_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам сумма НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO3_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам всего в т.ч. НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO1_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам без НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO2_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам сумма НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO3_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам всего в т.ч. НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VAL_CODE" type="TVal">
+                    <xs:annotation>
+                        <xs:documentation>Код валюты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" ref="Z63_SF_SF"/>
+            </xs:sequence>
+            <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Z63_SF_USLUGA_CORR">
+        <xs:annotation>
+            <xs:documentation>Таблица сумм, сгруппированных по услугам.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="NAME" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование услуги.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_BEFORE_ALL" type="TMoney" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Первоначальная сумма</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_BEFORE_NDS" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Первоначальная сумма НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_CHANGE_ALL" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма изменений</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_CHANGE_NDS" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма изменений НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_AFTER_ALL" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма после изменений</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_AFTER_NDS" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма после изменений НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VAL_CODE" type="TVal" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Код валюты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" ref="Z63_SF_SF_CORR"/>
+            </xs:sequence>
+            <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Z63_SF_SF">
+        <xs:annotation>
+            <xs:documentation>Таблица сумм, сгруппированных по СФ (внутри услуг)</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="NUM_SF" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер счета-Фактуры</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DATE_SF" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата счета-фактуры</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NUM_SF_FULL" type="ecat:LongStringType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номер счета-фактуры полный</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO1_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам без НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO2_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам сумма НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO3_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам всего в т.ч. НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO1_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам без НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO2_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам сумма НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO3_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам всего в т.ч. НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VAL_CODE" type="TVal">
+                    <xs:annotation>
+                        <xs:documentation>Код валюты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" ref="Z63_SF_SF_REC"/>
+            </xs:sequence>
+            <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Z63_SF_SF_CORR">
+        <xs:annotation>
+            <xs:documentation>Таблица сумм, сгруппированных по СФ (внутри услуг)</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="NUM_CORR_SF" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер корректировочного счета-Фактуры</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NUM_SF" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер счета-Фактуры</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DATE_SF" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата счета-фактуры</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NUM_SF_FULL" type="ecat:LongStringType">
+                    <xs:annotation>
+                        <xs:documentation>Дата счета-фактуры</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_BEFORE_ALL" type="ecat:TMoney" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Первоначальная сумма</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_BEFORE_NDS" type="ecat:TMoney" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Первоначальная сумма НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_CHANGE_ALL" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма изменений</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_CHANGE_NDS" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма изменений НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_AFTER_ALL" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма после изменений</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_AFTER_NDS" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма после изменений НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VAL_CODE" type="TVal">
+                    <xs:annotation>
+                        <xs:documentation>Код валюты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element ref="Z63_SF_SF_REC_CORR" maxOccurs="unbounded" minOccurs="1"/>
+            </xs:sequence>
+            <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Z63_SF_SF_REC">
+        <xs:annotation>
+            <xs:documentation>Таблица по перевозкам внутри СФ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="NO" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Порядковый номер</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CODE" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Код платежа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NAIM" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование платежа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="PERIOD" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Период перевозки</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="MESS_NAME" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование вида сообщения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DATE_OTPR" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата отправления</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DATE_RASKR" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата раскредитования</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="DATE_PRI" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата приема груза к перевозке</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="TYPE" type="xs:NCName">
+                    <xs:annotation>
+                        <xs:documentation>Тип (ДВ, НВ, ПУ)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DOR_FROM" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Дорога, станция отправления</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DOR_TO" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Дорога, станция назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="MESS_TYPE" type="xs:NCName">
+                    <xs:annotation>
+                        <xs:documentation>Вид сообщения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="PRIZN">
+                    <xs:annotation>
+                        <xs:documentation>Признак перевозки</xs:documentation>
+                    </xs:annotation>
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:maxLength value="3"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="DOC_NO" type="xs:NMTOKEN">
+                    <xs:annotation>
+                        <xs:documentation>№ документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VSEGO_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам без НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ST_NDS_RUB" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Налоговая ставка</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NDS_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам сумма НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VSEGO_NDS_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам всего в т.ч. НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VSEGO_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам без НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NDS_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам сумма НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VSEGO_NDS_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам всего в т.ч. НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VAL_CODE" type="TVal">
+                    <xs:annotation>
+                        <xs:documentation>Код валюты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ETRAN_DOC_ID" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>ИД документа АС ЭТРАН</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ETRAN_DOC_STATE" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа АС ЭТРАН</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ETRAN_DOC_NPOS" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Номер позиции в документе АС ЭТРАН (порядковый номер платежа)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="Z63_GRUZ_VES">
+                    <xs:annotation>
+                        <xs:documentation>Масса груза</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="VES" type="xs:string">
+                                <xs:annotation>
+                                    <xs:documentation>Масса</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="Z63_GRUZ_NAME">
+                    <xs:annotation>
+                        <xs:documentation>Наименование груза</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="NAME" type="xs:string">
+                                <xs:annotation>
+                                    <xs:documentation>Код груза ЕТСНГ</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="Z63_VAG_NO">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="NO" type="string1to8">
+                                <xs:annotation>
+                                    <xs:documentation>Номер вагона</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="Z63_KONT_NO">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="NO" type="ecat:String20Type">
+                                <xs:annotation>
+                                    <xs:documentation>Номер контейнера</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Z63_SF_SF_REC_CORR">
+        <xs:annotation>
+            <xs:documentation>Таблица по перевозкам внутри СФ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" maxOccurs="unbounded" name="NO" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Порядковый номер</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ACT_NO" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер акта оказанных услуг</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ACT_DATE" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата акта оказанных услуг</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SF_NO" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер счета-Фактуры</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SF_DATE" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата счета-Фактуры</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DOC_TYPE" type="xs:NCName">
+                    <xs:annotation>
+                        <xs:documentation>Тип (ДВ, НВ, ПУ)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DOC_NO" type="xs:NMTOKEN">
+                    <xs:annotation>
+                        <xs:documentation>№ документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DOC_DATE" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OPER" type="ecat:String100Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="BEFORE_ALL" type="ecat:TMoney" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Первоначальная сумма</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="BEFORE_NDS" type="ecat:TMoney" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Первоначальная сумма НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CHANGE_ALL" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма изменений</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CHANGE_NDS" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма изменений НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="AFTER_ALL" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма после изменений</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="AFTER_NDS" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма после изменений НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VAL_CODE" type="TVal">
+                    <xs:annotation>
+                        <xs:documentation>Код валюты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Z63_SFDS">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DOCUID" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Внутренний номер первичного документа SAP</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ID_PAK" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Уникальный идентификатор пакета документов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ENUM_TYPE" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>0 - основной, 1 - вновь выявл, 2 - кор +, 3 - кор -, 4 - исправительный</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NUM_ACT" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер акта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DATE_ACT" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата акта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SALEPLACECODE" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Код пункта продаж</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SALEPLACENAME" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование пункта продаж</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RECEIPTPLACECODE" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Код пункта выдачи</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RECEIPTPLACENAME" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование пункта выдачи</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NAME_CLI" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование клиента</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DOG_NUM" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>№ Договора</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DOG_DATE" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата договора</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ELS_CODE" type="els">
+                    <xs:annotation>
+                        <xs:documentation>Код ЕЛС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="YEAR" type="xs:gYear">
+                    <xs:annotation>
+                        <xs:documentation>Год</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="MONTH" type="ecat:TMonth">
+                    <xs:annotation>
+                        <xs:documentation>Месяц</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NUM5">
+                    <xs:annotation>
+                        <xs:documentation>Номер пятидневки</xs:documentation>
+                    </xs:annotation>
+                    <xs:simpleType>
+                        <xs:restriction base="xs:byte">
+                            <xs:minInclusive value="1"/>
+                            <xs:maxInclusive value="6"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="ITOGO1_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам без НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO2_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам сумма НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO3_RUB" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам всего в т.ч. НДС, руб.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO1_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам без НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO2_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам сумма НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO3_VAL" type="TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Начислено по оказанным услугам всего в т.ч. НДС, валюта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="VAL_CODE" type="TVal">
+                    <xs:annotation>
+                        <xs:documentation>Код валюты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Z63_SFDS_CORR">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DOCUID" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Внутренний номер первичного документа SAP</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ID_PAK" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Уникальный идентификатор пакета документов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ENUM_TYPE" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>0 - основной, 1 - вновь выявл, 2 - кор +, 3 - кор -, 4 - исправительный</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NUM_ACT" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер акта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DATE_ACT" type="UDate">
+                    <xs:annotation>
+                        <xs:documentation>Дата акта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SALEPLACECODE" type="xs:integer">
+                    <xs:annotation>
+                        <xs:documentation>Код пункта продаж</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SALEPLACENAME" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование пункта продаж</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RECEIPTPLACECODE" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Код пункта выдачи</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RECEIPTPLACENAME" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование пункта выдачи</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NAME_CLI" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование клиента</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DOG_NUM" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>№ Договора</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DOG_DATE" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Дата договора</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ELS_CODE" type="els">
+                    <xs:annotation>
+                        <xs:documentation>Код ЕЛС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="YEAR" type="xs:gYear">
+                    <xs:annotation>
+                        <xs:documentation>Год</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="MONTH" type="TMonth">
+                    <xs:annotation>
+                        <xs:documentation>Месяц</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NUM5">
+                    <xs:annotation>
+                        <xs:documentation>Номер пятидневки</xs:documentation>
+                    </xs:annotation>
+                    <xs:simpleType>
+                        <xs:restriction base="xs:byte">
+                            <xs:minInclusive value="1"/>
+                            <xs:maxInclusive value="6"/>
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="ITOGO_BEFORE_ALL" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Первоначальная сумма</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_BEFORE_NDS" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Первоначальная сумма НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_AFTER_ALL" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма после изменений</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_AFTER_NDS" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма после изменений НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_CHANGE_ALL" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма изменений</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_CHANGE_NDS" type="ecat:TMoney">
+                    <xs:annotation>
+                        <xs:documentation>Сумма изменений НДС</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ITOGO_VAL" type="TVal">
+                    <xs:annotation>
+                        <xs:documentation>Код валюты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="SEGMENT" use="required" type="xs:integer"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:simpleType name="FlagType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-2]{1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="CheckType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-1]{1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="inn">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{0,16}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="kpp">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{0,15}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TMoney">
+        <xs:annotation>
+            <xs:documentation>Специальный денежный тип с минусом в конце</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(([0-9])*)\.\d{2}(\-)*"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="UDate">
+        <xs:restriction base="xs:string"> </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="els">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="1000000000"/>
+            <xs:maxInclusive value="9999999999"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TVal">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\d{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="string1to8">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="8"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="TMonth">
+        <xs:annotation>
+            <xs:documentation>Cтрока 2 символа, тип для описания месяца.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="12"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

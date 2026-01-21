@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:element name="getRepairContract">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в АС ЭТРАН для получения данных договора на ремонт. В ответ Этран вернет сообщение getRepairContractReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа в АС Этран.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getRepairContractReply">
+        <xs:annotation>
+            <xs:documentation>Данные договора на ремонт. Ответ на запрос getRepairContract</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="DocDataReply"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RepairContractStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списка Договоров на ремонт. Рекомендуется запрашивать данные за период не более 24 часов. В ответ АС Этран возвращает RepairContractStatusReply </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:choice>
+                <xs:sequence>
+                    <xs:element name="fromDate" type="ecat:DateTimeType">
+                        <xs:annotation>
+                            <xs:documentation>Дата начала периода.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="toDate" type="ecat:DateTimeType">
+                        <xs:annotation>
+                            <xs:documentation>Дата конца периода.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:sequence>
+                <xs:sequence>
+                    <xs:element name="OperId" type="ecat:IDLongType">
+                        <xs:annotation>
+                            <xs:documentation>Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:sequence>
+            </xs:choice>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RepairContractStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос RepairContractStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Одна запись для документа</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="ContractID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>ID договора</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ContractNum" type="ecat:String20Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер договора
+                                    </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocStateID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>ИД состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocState" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции по документу</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="CarOwnerID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>ИД организации владельца вагонов</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="CarOwnerName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование организации владельца вагонов</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="CLorgID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>ИД организации клиента </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="CLorgName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование организации клиента </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="VRPorgID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>ИД организации ремонтного предприятия</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="VRPorgName" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование организации ремонтного предприятия</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ctrStationCode" type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции примыкания</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getVRPList">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в АС ЭТРАН для получения списка Вагонно-Ремонтных предприятий,подключенных к услуге мониторинга вагонов.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="OrgId" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации, выполняющей запрос. (По умолчанию организация пользователя,выполняющего запрос). </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getVRPListReply">
+        <xs:annotation>
+            <xs:documentation>Cписок Вагонно-Ремонтных предприятий,подключенных к услуге мониторинга вагонов. Ответ на запрос getVRPList</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="row">
+                            <xs:annotation>
+                                <xs:documentation>Запись для одного предприятия</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="VrpOrgID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор организации</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="VrpOKPO" type="ecat:TStringOKPO">
+                                        <xs:annotation>
+                                            <xs:documentation>ОКПО организации</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="VrpName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование организации</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setRepairContract">
+        <xs:annotation>
+            <xs:documentation>Запрос регистрации договора на ремонт</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="frontEndId" type="xs:long">
+                    <xs:annotation>
+                        <xs:documentation>Клиентский идентификатор передаваемого запроса</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ContractNum" type="ecat:String50Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер договора
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Month" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Месяц</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Year" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Год</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="WagTypeID" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Род вагона WAG_CONREP_ID по НСИ WAG_TYPE_CONREPAIR.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="WagCount" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Количество вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CarOwnerID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>ИД организации владельца вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CLorgID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>ИД организации клиента </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CustOrgID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>ИД организации заказчика по договору</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ctrStationCode" type="ecat:TSimpleCodeMod11">
+                    <xs:annotation>
+                        <xs:documentation>Код станции примыкания (ST_CODE по НСИ STATION)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RepairTypeID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>ID Вида ремонта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setRepairContractReply">
+        <xs:annotation>
+            <xs:documentation>Результат приема запроса setRepairContract</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="DocDataReply"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RCTermination">
+        <xs:annotation>
+            <xs:documentation>Запрос на прекращение договора на ремонт</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ContractID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>ID договора</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RCTerminationReply">
+        <xs:annotation>
+            <xs:documentation>Результат приема запроса RCTermination</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="DocDataReply"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setRCCorrect">
+
+        <xs:annotation>
+            <xs:documentation>Запрос корректировки договора на ремонт</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ContractID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>ID договора</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="WagCount" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Количество вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setRCCorrectReply">
+        <xs:annotation>
+            <xs:documentation>Результат приема запроса setRCCorrect</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="DocDataReply"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:group name="DocDataReply">
+
+        <xs:annotation>
+            <xs:documentation>Данные договора на ремонт</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="ContractID" type="ecat:IDLongType">
+                <xs:annotation>
+                    <xs:documentation>ID договора</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ContractNum" type="ecat:String50Type">
+                <xs:annotation>
+                    <xs:documentation>Номер договора
+                        </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ctrStateID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>ИД состояния документа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ctrState" type="ecat:String40Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование состояния документа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ContractDateBegin" type="ecat:DateType">
+                <xs:annotation>
+                    <xs:documentation>Дата начала периода действия договора</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="ContractDateEnd" type="ecat:DateType">
+                <xs:annotation>
+                    <xs:documentation>Дата конца периода действия договора</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CarOwnerID" type="ecat:IDLongType">
+                <xs:annotation>
+                    <xs:documentation>ИД организации владельца вагонов</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CarOwnerName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование организации владельца вагонов</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CarOwnerINN" type="ecat:inn">
+                <xs:annotation>
+                    <xs:documentation>ИНН организации владельца вагонов</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CarOwnerOKPO" type="ecat:TStringOKPO">
+                <xs:annotation>
+                    <xs:documentation>ОКПО организации владельца вагонов</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CLorgID" type="ecat:IDLongType">
+                <xs:annotation>
+                    <xs:documentation>ИД организации клиента </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CLorgName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование организации клиента </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CLorgINN" type="ecat:inn">
+                <xs:annotation>
+                    <xs:documentation>ИНН организации клиента </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CLorgOKPO" type="ecat:TStringOKPO">
+                <xs:annotation>
+                    <xs:documentation>ОКПО организации клиента </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="VRPorgID" type="ecat:IDLongType" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>ИД организации ремонтного предприятия</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="VRPorgName" type="ecat:String255Type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Наименование организации ремонтного предприятия</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="VRPorgINN" type="ecat:inn" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>ИНН организации ремонтного предприятия</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="VROKPO" type="ecat:TStringOKPO" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>ОКПО организации ремонтного предприятия</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+
+            <xs:element name="ctrStationCode" type="ecat:TSimpleCodeMod11">
+                <xs:annotation>
+                    <xs:documentation>Код станции примыкания</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ctrStationName" type="ecat:String40Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование станции примыкания</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="RW_ID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>ИД дороги</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="RW_ShortName" type="ecat:String5Type">
+                <xs:annotation>
+                    <xs:documentation>Краткое наименование дороги ( 3 символа). </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="WagTypeID" type="ecat:IDShortPosType" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Род вагона WAG_CONREP_ID по НСИ WAG_TYPE_CONREPAIR.</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="WagTypeName" type="ecat:String50Type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Наименование рода вагона</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="WagCount" type="xs:int">
+                <xs:annotation>
+                    <xs:documentation>Количество вагонов</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vrpMonitorSign" type="xs:int">
+                <xs:annotation>
+                    <xs:documentation>Подключен к мониторингу ВРП (1-да,0-нет).</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="WagCountUsed" type="xs:int">
+                <xs:annotation>
+                    <xs:documentation>Количество вагонов использовано</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="RepairTypeID" type="xs:int" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>ID Вида ремонта</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="RepairTypeName" type="ecat:String50Type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Наименование вида ремонта</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CustOrgID" type="xs:int" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>ИД организации заказчика по договору</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CustOrgOKPO" type="ecat:TStringOKPO" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>ОКПО организации заказчика по договору</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CustOrgName" type="ecat:String255Type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Наименование организации заказчика по договору</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+
+    </xs:group>
+</xs:schema>

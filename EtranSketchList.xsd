@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:element name="getINVSKETCHList">
+        <xs:annotation>
+            <xs:documentation>Запрос списка Эскизов по организации</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ORG_ID" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации грузоотправителя. </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FastenerID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор (ID) НСИ FASTENING ,где  CATHEGORY = "ГЛАВА".
+</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getINVSKETCHListReply">
+        <xs:annotation>
+            <xs:documentation>Список доступных организации -Грузоотправителю эскизов. Ответ на запрос getINVSKETCHList. </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Sketches" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Эскизы</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element maxOccurs="unbounded" name="Sketch">
+                                        <xs:annotation>
+                                            <xs:documentation>Запись одного эскиза</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="SketchID"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор эскиза</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="SketchCode"
+                                                  type="ecat:LongStringType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="SketchName"
+                                                  type="ecat:LongStringType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="SketchDateExp"
+                                                  type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата отмены/приостановки</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,393 @@
+<xsd:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+    <xsd:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xsd:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xsd:annotation>
+        <xsd:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:element name="ListAofRequest">
+        <xsd:annotation>
+            <xsd:documentation>Запрос по АСУ ГО списка актов общей формы - аналог режима в АРМ ППД НП
+                "Акты общей формы (Клиенту)"</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element ref="Request"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+    <xsd:element name="listPayAofResponse">
+        <xsd:annotation>
+            <xsd:documentation>Ответ - список актов общей формы - аналог режима в АРМ ППД НП "Акты
+                общей формы (Клиенту)"</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="Result">
+                    <xsd:complexType>
+                        <xsd:sequence>
+                            <xsd:element ref="verify"/>
+                            <xsd:element minOccurs="0" ref="over100"/>
+                            <xsd:element maxOccurs="unbounded" minOccurs="0" ref="listAnswer"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+    <xsd:element name="AofIDRequest">
+        <xsd:annotation>
+            <xsd:documentation>Запрос по АСУ ГО информации актов общей формы - аналог режима в АРМ
+                ППД НП "Акты общей формы (Клиенту)"</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="aofId" type="xs:int" minOccurs="1" maxOccurs="1"/>
+                <xsd:element name="usePay" minOccurs="0" maxOccurs="1">
+                    <xsd:annotation>
+                        <xsd:documentation>Флаг запроса платного документа</xsd:documentation>
+                    </xsd:annotation>
+                </xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+    <xsd:element name="Request">
+        <xsd:annotation>
+            <xsd:documentation/>
+        </xsd:annotation>
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="listQuestion" type="listQuestion" maxOccurs="1"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+    <xsd:element name="verify" type="xs:string">
+        <xsd:annotation>
+            <xsd:documentation>Признак получения ответа. Ок - ответ
+                            получен</xsd:documentation>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="over100" type="xs:int">
+        <xsd:annotation>
+            <xsd:documentation>Признак ограничения количества документов в ответе 100
+                            записями. 1 - количество записей ограничено</xsd:documentation>
+        </xsd:annotation>
+    </xsd:element>
+    <xsd:element name="listAnswer" type="listAnswer"/>
+    <xsd:element name="idAnswer" type="idAnswer"/>
+    <xsd:element name="getPayAofResponse">
+        <xsd:annotation>
+            <xsd:documentation>Отве - информаций актов общей формы - аналог режима в АРМ ППД НП "Акты
+                общей формы (Клиенту)"</xsd:documentation>
+        </xsd:annotation>
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element form="qualified" name="Result">
+                    <xsd:complexType mixed="false">
+                        <xsd:sequence>
+                            <xsd:element ref="verify"/>
+                            <xsd:element minOccurs="0" ref="idAnswer"/>
+                        </xsd:sequence>
+                    </xsd:complexType>
+                </xsd:element>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+    <xsd:complexType name="listQuestion">
+        <xsd:sequence>
+            <xsd:element name="aofNum" type="xsd:int" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>Номер акта ГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="date1" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>НачалопериодапоискаактовГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="date2" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>ОкончаниепериодапоискаактовГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="aofStation" type="xsd:string" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>КодстанциисоставленияактовГУ-23 (первые 5
+                        символовЕТСНГ)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofStationName" type="xsd:string" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>НаименованиестанциисоставленияактаГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="aofReason" type="xsd:string" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>КодпричинысоставленияактаГУ-23
+                        (поНСИЕАСАПР)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="viewType" type="xsd:boolean" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>Признаквидимости</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="payType" type="xsd:boolean" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>Признакплатности</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="cars" minOccurs="0" maxOccurs="10">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="carNum" type="xsd:string" minOccurs="1" maxOccurs="1">
+                            <xsd:annotation>
+                                <xsd:documentation>№ вагона</xsd:documentation>
+                            </xsd:annotation>
+                        </xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="sends" minOccurs="0" maxOccurs="10">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="sendNum" type="xsd:string" minOccurs="1" maxOccurs="1">
+                            <xsd:annotation>
+                                <xsd:documentation>№ отправки</xsd:documentation>
+                            </xsd:annotation>
+                        </xsd:element>
+
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="conts" minOccurs="0" maxOccurs="10">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="contNum" type="xsd:string" minOccurs="1" maxOccurs="1">
+                            <xsd:annotation>
+                                <xsd:documentation>№ контейнера</xsd:documentation>
+                            </xsd:annotation>
+                        </xsd:element>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+    <xsd:complexType name="listAnswer" mixed="true">
+        <xsd:sequence>
+            <xsd:element name="aofStation" type="xsd:string" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>КодстанциисоставленияактаГУ-23 (первые 5
+                        символовЕТСНГ)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element name="aofStationName" type="xsd:string" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>НаименованиестанциисоставленияактовГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofNum" type="xsd:int" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>№ актаГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofDate" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>ДатаактаГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofId" type="xsd:int" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>ID актаГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofReason" type="xsd:string" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>КодпричинысоставленияактаГУ-23
+                        (поНСИЕАСАПР)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofReasonName" type="xsd:string" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>НаименованиепричинысоставленияактаГУ-23
+                        (поНСИЕАСАПР)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="viewType" type="xs:string" minOccurs="0"/>
+            <xsd:element name="payType" type="xs:string" minOccurs="0"/>
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="idAnswer" mixed="true">
+        <xsd:sequence>
+            <xsd:element name="aofNum" type="xsd:int" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>№ актаГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofDate" type="xsd:dateTime" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>ДатаактаГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofStation" type="xsd:string" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>КодстанциисоставленияактаГУ-23 (первые 5
+                        символовЕТСНГ)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofStationName" type="xsd:string" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>НаименованиестанциисоставленияактовГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofRailName" type="xsd:string" minOccurs="1" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>НаименованиедорогисоставленияактовГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofReasonName" type="xsd:string" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>НаименованиепричинысоставленияактаГУ-23
+                        (поНСИЕАСАПР)</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+
+            <xsd:element name="aofDescription" type="xsd:string" minOccurs="0" maxOccurs="1">
+                <xsd:annotation>
+                    <xsd:documentation>Описаниеобстоятельств (толькотекстоваячасть, безтаблиц)
+                        ГУ-23</xsd:documentation>
+                </xsd:annotation>
+            </xsd:element>
+            <xsd:element minOccurs="0" name="viewType" type="xs:string"/>
+            <xsd:element minOccurs="0" name="payType" type="xs:string"/>
+            <xsd:element name="cars" minOccurs="0" maxOccurs="unbounded">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="carNum" type="xsd:string" minOccurs="1"
+                            maxOccurs="unbounded">
+                            <xsd:annotation>
+                                <xsd:documentation>№ вагона</xsd:documentation>
+                            </xsd:annotation>
+                        </xsd:element>
+
+                        <xsd:element name="carOwner" type="xsd:string" minOccurs="0"
+                            maxOccurs="unbounded">
+                            <xsd:annotation>
+                                <xsd:documentation>Наименованиевладельцавагона</xsd:documentation>
+                            </xsd:annotation>
+                        </xsd:element>
+
+
+                        <xsd:element name="sends" minOccurs="0" maxOccurs="unbounded">
+                            <xsd:complexType>
+                                <xsd:sequence>
+                                    <xsd:element name="sendNum" type="xsd:string" minOccurs="0"
+                                        maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>№ отправки</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+
+                                    <xsd:element name="stationFrom" type="xsd:string" minOccurs="0"
+                                        maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Кодстанцииотправления (первые 5
+                                                символовЕТСНГ)</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+
+                                    <xsd:element name="stationFromName" type="xsd:string"
+                                        minOccurs="0" maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Наименованиестанцииотправления</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+                                    <xsd:element name="railFrom" type="xsd:string" minOccurs="0"
+                                        maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Коддорогиотправления</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+
+                                    <xsd:element name="stationTo" type="xsd:string" minOccurs="0"
+                                        maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Кодстанцииназначения (первые 5
+                                                символовЕТСНГ)</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+
+                                    <xsd:element name="stationToName" type="xsd:string"
+                                        minOccurs="0" maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Наименованиестанцииназначения</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+
+                                    <xsd:element name="railTo" type="xsd:string" minOccurs="0"
+                                        maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Коддорогиназначения</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+
+                                    <xsd:element name="senderName" type="xsd:string" minOccurs="0"
+                                        maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Наименованиеотправителя</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+
+                                    <xsd:element name="receiverName" type="xsd:string" minOccurs="0"
+                                        maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>Наименованиеполучателя</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+
+                                </xsd:sequence>
+                            </xsd:complexType>
+                        </xsd:element>
+
+
+                        <xsd:element name="conts" minOccurs="0" maxOccurs="unbounded">
+                            <xsd:complexType>
+                                <xsd:sequence>
+                                    <xsd:element name="contNum" type="xsd:string" minOccurs="1"
+                                        maxOccurs="1">
+                                        <xsd:annotation>
+                                            <xsd:documentation>№ контейнера</xsd:documentation>
+                                        </xsd:annotation>
+                                    </xsd:element>
+
+                                </xsd:sequence>
+                            </xsd:complexType>
+                        </xsd:element>
+
+
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+</xsd:schema>

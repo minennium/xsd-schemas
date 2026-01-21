@@ -1,0 +1,452 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema elementFormDefault="qualified" xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+    schemaLocation="EtranCategories.xsd"/>
+
+  <xs:annotation>
+    <xs:documentation>Базовые сообщения информационного обмена АС Этран -внешнее АСУ.</xs:documentation>
+  </xs:annotation>
+
+  <xs:element name="DocState" type="DocStateType"/>
+  <xs:complexType name="DocStateType">
+    <xs:annotation>
+      <xs:documentation>Состояние электронного документа</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="StateId" type="ecat:IDShortPosType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Идентификатор состояния электронного документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StateName" type="ecat:String40Type" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Название состояния электронного документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="DocType" type="DocTypeType"/>
+  <xs:complexType name="DocTypeType">
+    <xs:annotation>
+      <xs:documentation>Тип электронного документа (накладная, заявка и т.д)</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="DocTypeId" type="ecat:IDShortPosType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Идентификатор типа электронного документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="DocTypeName" type="ecat:String40Type" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Название типа электронного документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SimpleDocument">
+    <xs:annotation>
+      <xs:documentation>Абстрактный электронный документ</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="DOC_ID" type="ecat:IDLongType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Уникальный идентификатор документа в АС Этран</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Last_Date" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Дата последнего обновления документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="DocDescription" type="ecat:LongStringType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Произвольное описание документа, наличие зависит от типа документа и запроса, в котором используется элемент этого типа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element ref="DocState" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Состояние электронного документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element ref="DocType" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Тип электронного документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SimpleStatus">
+    <xs:annotation>
+      <xs:documentation>Базовый тип для всех запросов списков документов</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="fromDate" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>
+            Дата элемента списка (обычно дата операции в истории электронного документа) начиная с которой производится выборка элементов списка при его сканировании
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="toDate" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>
+            Дата элемента списка (обычно дата операции в истории электронного документа) заканчивая которой производится выборка элементов списка при его сканировании
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="OperId" type="ecat:IDLongType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>
+            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="FilteredStatus">
+    <xs:annotation>
+      <xs:documentation>Расширение базового типа запросов типа документа, налагающее дополнительные ограничения</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="SimpleStatus">
+        <xs:sequence>
+          <xs:element name="CustomResult" type="TBusinessFunctionResult" minOccurs="0"
+            maxOccurs="unbounded">
+            <xs:annotation>
+              <xs:documentation>Список результатов бизнес-операций для ограничения списка документов</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="SimpleStatusAnswer">
+    <xs:annotation>
+      <xs:documentation>Базовый тип для всех ответов АС Этран, возвращающих списки документов</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="SimpleAnswer">
+        <xs:sequence>
+          <xs:element name="OperId" type="ecat:IDLongType" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="OperDate" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:element name="SimpleDocumentStatusReply">
+    <xs:annotation>
+      <xs:documentation>Базовый тип для всех ответов АС Этран, возвращающих списки нетипизированных документов АС ЭТРАН</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="SimpleStatusAnswer">
+          <xs:sequence>
+            <xs:element name="Document" type="SimpleDocument" minOccurs="0" maxOccurs="unbounded">
+            </xs:element>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+
+
+  <xs:element name="error" type="ErrorAnswer">
+    <xs:annotation>
+      <xs:documentation>Ошибочный ответ</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+
+  <xs:complexType name="SimpleAnswer">
+    <xs:annotation>
+      <xs:documentation>Базовый тип для всех ответов АС Этран</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Warning" type="ecat:LongStringType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Дополнительная информация, возникшая при обработке запроса внешнего АСУ</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="errorCode" type="ecat:errorCodeType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Код ошибки обработки запроса внешнего АСУ</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="errorMessage" type="ecat:LongStringType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Текст ошибки обработки запроса внешнего АСУ</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="errorStatusCode" type="ecat:errorStatusCodeType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Детализация кода ошибки обработки запроса внешнего АСУ</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ErrorAnswer">
+    <xs:annotation>
+      <xs:documentation>Базовый тип для всех ошибочных ответов АС Этран</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="errorCode" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Код ошибки обработки запроса внешнего АСУ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+          <xs:attribute name="value" type="ecat:errorCodeType"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="errorMessage" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Текст ошибки обработки запроса внешнего АСУ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+          <xs:attribute name="value" type="ecat:LongStringType"/>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="errorStatusCode" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Детализация кода ошибки обработки запроса внешнего АСУ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+          <xs:attribute name="value" type="ecat:errorStatusCodeType"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ForeingKeyDocument">
+    <xs:annotation>
+      <xs:documentation>Базовый тип для запросов содержащих ид запроса в во внешней АСУ, предназначен для предотвращения повторного выполнения запроса</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="frontEndId" type="ecat:LongStringType" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:annotation>
+    <xs:documentation>Оргструктура АС ЭТРАН</xs:documentation>
+  </xs:annotation>
+  <xs:complexType name="TOrgType">
+    <xs:annotation>
+      <xs:documentation>Тип организации</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="OrgTypeId" type="ecat:IDLongType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="OrgTypeName" type="ecat:String100Type" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TOrganization">
+    <xs:annotation>
+      <xs:documentation>Организация</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="OrgType" type="TOrgType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="OrgId" type="ecat:IDLongType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="OrgName" type="ecat:String100Type" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TOrgPost">
+    <xs:annotation>
+      <xs:documentation>Должность</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="PostId" type="ecat:IDShortPosType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="PostName" type="ecat:String100Type" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TUser">
+    <xs:annotation>
+      <xs:documentation>Тип описывающий пользователя АС ЭТРАН</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="UserId" type="xs:long" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Идентификатор пользователя</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="LastName" type="ecat:String40Type" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Фамилия</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="FirstName" type="ecat:String40Type" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Имя</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SecondName" type="ecat:String40Type" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Отчество</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Post" type="TOrgPost" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Должность</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TOrgUser">
+    <xs:annotation>
+      <xs:documentation>Тип для описания сотрудника организации, являющегося пользователем АС ЭТРАН</xs:documentation>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="TUser">
+        <xs:sequence>
+          <xs:element name="Organization" type="TOrganization" minOccurs="1" maxOccurs="1">
+            <xs:annotation>
+              <xs:documentation>Организация, к которой относится пользователь</xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="TStation">
+    <xs:annotation>
+      <xs:documentation>Станция</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="StationId" type="ecat:IDShortPosType" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Идентификатор станции</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:group ref="StationCodeGroup" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="StationName" type="ecat:String40Type" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Наименование станции</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:group name="StationCodeGroup">
+    <xs:choice>
+      <xs:element name="StationCode" type="ecat:TSimpleCode" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Код станции без контрольного знака</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="StationCodeMod11" type="ecat:TSimpleCodeMod11" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Код станции с контрольным знаком</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:choice>
+  </xs:group>
+
+  <xs:group name="ETSNGCodeGroup">
+    <xs:choice>
+      <xs:element name="ETSNGCode" type="ecat:TSimpleCode" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Код ЕТСНГ без контрольного знака</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="ETSNGCodeMod11" type="ecat:TSimpleCodeMod11" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Код ЕТСНГ с контрольным знаком</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:choice>
+  </xs:group>
+
+  <xs:complexType name="TCar">
+    <xs:annotation>
+      <xs:documentation>Вагон</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="carNumber" type="ecat:TCarNumber" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:annotation>
+    <xs:documentation>Документооборот АС ЭТРАН</xs:documentation>
+  </xs:annotation>
+  <xs:complexType name="TBusinessFunction">
+    <xs:annotation>
+      <xs:documentation>Бизнес-операции документооборота АС ЭТРАН</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="BusFuncId" type="ecat:IDShortPosType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="BusFuncName" type="ecat:String100Type" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TBusinessFunctionResult">
+    <xs:annotation>
+      <xs:documentation>Результат бизнес-операции документооборота АС ЭТРАН</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="ResultId" type="ecat:IDShortPosType" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="ResultName" type="ecat:String100Type" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="TOperation">
+    <xs:annotation>
+      <xs:documentation>Операция с электронным документом</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="OperId" type="ecat:IDLongType" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Идентификатор операции</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="OperDate" type="ecat:DateTimeType" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Дата и время выполнения операции в АС Этран</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="DateFact" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Дата и время указанное пользователем</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="PreviosState" type="DocStateType" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>первоначальное состояние документа</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="BusinessFunction" type="TBusinessFunction" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>выполненная бизнес-функция</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="BusinessFunctionResult" type="TBusinessFunctionResult" minOccurs="1"
+        maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Результат выполнения бизнес-функция</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="User" type="TOrgUser" minOccurs="1" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>пользователь, выполнивший операцию</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Remark" type="xs:string" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>произвольная информация по операции с документом</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

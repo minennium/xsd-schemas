@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="getRouteSPF">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных СПФ. В ответ АС Этран возвращает getRouteSPFReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор отправительского маршрута СПФ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getRouteSPFReply">
+        <xs:annotation>
+            <xs:documentation>Данные СПФ. Ответ на запрос getRouteSPF</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="xs:int" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:element name="DocNum" type="xs:string" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="State" type="xs:int" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="xs:string" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа(наименование)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocLastDate" type="ecat:DateTimeType" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата и время последнего обновления документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="FromStation" type="TStationSPF" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Станция отправления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToStation" type="TStationSPF" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Станция назначения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClorgID" type="xs:int" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИД Клиента - отправителя ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClorgName" type="ecat:String255Type" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование Клиента - отправителя ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClorgINN" type="ecat:String255Type" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИНН Клиента - отправителя ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClorgOKPO" type="ecat:TStringOKPO" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО Клиента - отправителя ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="GG_NUMBER" type="xs:int" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИД группы груза - по НСИ SUM_FREIGHT</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="GG_NAME" type="ecat:String255Type" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование группы груза</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RouteSPFStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по СПФ. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает RouteSPFStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RouteSPFStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос RouteSPFStatus.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" ref="RSPF"/>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RSPF">
+        <xs:annotation>
+            <xs:documentation>Одна запись СПФ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocState" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SetOperRouteSPF">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для перевода СПФ по документообороту. В ответ АС Этран возвращает SetOperReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор отправительского маршрута СПФ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Action" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор выполняемого действия:
+1 - Открыть маршрут (Перевод в состояние Открыт из состояния Сформирован)
+2 - Сформировать маршрут (Перевод в состояние Сформирован из состояния Открыт)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SetOperRouteSPFReply">
+        <xs:annotation>
+            <xs:documentation>Данные уведомления. Ответ на запрос SetOperSPF</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="xs:int" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:element name="DocNum" type="xs:string" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="State" type="xs:int" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="StateName" type="xs:string" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа(наименование)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocLastDate" type="ecat:DateTimeType" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата и время последнего обновления документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="FromStation" type="TStationSPF" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Станция отправления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToStation" type="TStationSPF" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Станция назначения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClorgID" type="xs:int" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИД Клиента - отправителя ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClorgName" type="ecat:String255Type" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование Клиента - отправителя ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClorgINN" type="ecat:String255Type" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИНН Клиента - отправителя ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ClorgOKPO" type="ecat:TStringOKPO" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО Клиента - отправителя ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="GG_NUMBER" type="xs:int" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>ИД группы груза - по НСИ SUM_FREIGHT</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="GG_NAME" type="ecat:String255Type" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Наименование группы груза</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:complexType name="TStationSPF">
+        <xs:annotation>
+            <xs:documentation>Станция</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element maxOccurs="1" minOccurs="1" name="StationCode" type="ecat:TSimpleCode">
+                <xs:annotation>
+                    <xs:documentation>Код станции без контрольного знака</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element maxOccurs="1" minOccurs="1" name="StationName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование станции</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

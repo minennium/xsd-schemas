@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.
+Печатные формы документов</xs:documentation>
+    </xs:annotation>
+    <xs:element name="getPrintForm">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения печатной формы документа. 
+Доступен запрос печатной формы документов следующих типов:
+- "Накладная"; 
+- "Заявка на грузоперевозкуформы ГУ-12";
+- "Учетная карточка из ГУ-12";
+- "Уведомление о завершение грузовой операции ГУ-2б";
+- "Накопительная ведомость формы ФДУ-92";
+- "Ведомость подачи уборки ГУ-46";
+- "Счет-фактура";
+- "Акт сверки расчетов";
+- "Акт оказанных услуг".
+
+</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element minOccurs="0" name="doctype" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>1) Для накладной:
+Вид документа, значение по умолчанию – «0»
+Доступные значения:
+Тип бланка ГУ-27
+0- Получение печатной формы оригинала накладной;
+1- Получение печатной формы дорожной ведомости;
+2- Получение печатной формы корешка дорожной ведомости;
+3- Получение печатной формы квитанции о приеме груза.
+
+Тип бланка СМГС 2015(безномерной)
+
+0- Лист 1 (Оригинал накладной (для получателя) , Лист 1 оборот ( Разделы по расчету провозных платежей)
+1- Лист 2 (Дорожная ведомость для перевозчика, выдающего груз получателю)) , Лист 2 оборот ( Разделы по расчету провозных платежей)
+2 - Лист 4 (Дубликат накладной (для отправителя)) , Лист 4 оборот (Разделы по расчету провозных платежей)
+3 -  Лист 5 ( Лист приема груза (для договорного перевозчика) , Лист 5 оборот ((Разделы по расчету провозных платежей)
+
+РФПЖС безномерной (тип бланка = 10) 
+0- Лист 1 (Оригинал накладной (для получателя) , Лист 1 оборот ( Разделы по расчету провозных платежей)
+1- Лист 2 (Дорожная ведомость) , Лист 2 оборот ( Разделы по расчету провозных платежей)
+2 - Лист 3 (Дубликат накладной (для отправителя)) , Лист 3 оборот (Разделы по расчету провозных платежей)
+3 - Лист 4 (Лист приема груза (для договорного перевозчика)), Лист 4 Оборот ( Разделы по расчету провозных платежей)</xs:documentation>
+                        <xs:documentation>2) Для заявки на грузоперевозку ГУ-12 нужно задать параметр doctype = 1
+</xs:documentation>
+                        <xs:documentation>3) Для учетной карточки задать doctype = -1 и указать идентификатор заявки ГУ-12. 
+</xs:documentation>
+                        <xs:documentation>4) Уведомление о завершении грузовой операции ф. ГУ-2б - указание doctype не требуется </xs:documentation>
+                        <xs:documentation>5) Накопительная ведомость ф. ФДУ – 92 - указание doctype не требуется</xs:documentation>
+                        <xs:documentation>6) Ведомость подачи-уборки ф. ГУ-46 - указание doctype не требуется</xs:documentation>
+                        <xs:documentation>7) Счет- фактура - указание doctype не требуется.
+</xs:documentation>
+                        <xs:documentation>8)Акт сверки расчетов 
+- "10" - отдать только ПФ раздела "Акт"(по умолчанию),
+- "11" - отдать только ПФ раздела "Справка"</xs:documentation>
+                        <xs:documentation>9) Акт оказанных услуг. 
+- "10" - отдать только ПФ раздела "Акт"(по умолчанию),
+- "11" - отдать только ПФ раздела "Перечень";</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="Paper">
+                    <xs:annotation>
+                        <xs:documentation>Размер и ориентация листа, используется только при запросах печатных форм документов следующих типов: Счет-фактура, Акт сверки расчетов ,Акт оказанных услуг . Доступно заполнение значения для указания в формате "XX-Y". Где XX - "А2", "А3", "А4" или "А5", а Y - "P" (портретная ориентация) или "L" (альбомная ориентация). Пример "A4-L".</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="usePay" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Получение платного документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getPrintFormReply">
+        <xs:annotation>
+            <xs:documentation>Данные печатной формы</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="doctype" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Вид документа:
+0 – Оригинал накладной, 1 – Дорожная ведомость, 2 - Корешок дорожной ведомости, 3 - Квитанция о приеме груза
+                                </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="PrintFormPDF" type="ecat:LongStringType">
+                            <xs:annotation>
+                                <xs:documentation>PDF-файл с печатной формой документа в base64</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getAofEasaprPF">
+        <xs:annotation>
+            <xs:documentation>Запрос печатной формы ЕАСАПР М акта общей формы в формате PDF  </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="usePay" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Получение платного документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="formType">
+                    <xs:annotation>
+                        <xs:documentation>тип запрашиваемой ПФ. Обрабатывается только при запросах актов общей формы с ЭП в состоянии "Отказ Клиента от подписи". Доступные значения для указания:
+1 - Выполнить запрос ПФ основного акта (по умолчанию);
+2 - Выполнить запрос ПФ Акта на отказ.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getAofEasaprPFReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getAofEasaprPF</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="PrintFormPDF" type="ecat:LongStringType">
+                            <xs:annotation>
+                                <xs:documentation>PDF-файл с печатной формой документа в base64</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getPrintFormPPS">
+        <xs:annotation>
+            <xs:documentation>Запрос печатной формы КП ЭДО документа "Памятка приемосдатчика" в формате PDF.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="usePay" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Получение платного документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getPrintFormPPSReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос печатной формы документа "Памятка приемосдатчика".</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="PrintFormPDF" type="ecat:LongStringType">
+                            <xs:annotation>
+                                <xs:documentation>PDF-файл с печатной формой документа в base64</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getClaimBlank">
+        <xs:annotation>
+            <xs:documentation>Запрос данных документа Заявка на обеспечение бланками</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа в АС ЭТРАН</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getClaimBlankReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Заявка на обеспечение бланками. Ответ на запрос getClaimBlank</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="claimBlankData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ClaimBlankStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН списка документов Заявка на обеспечение бланками по обновлению состояния документов.  Рекомендуется запрашивать данные за период не более трех часов.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:choice>
+                <xs:sequence>
+                    <xs:element name="fromDate" maxOccurs="1" type="ecat:DateTimeType">
+                        <xs:annotation>
+                            <xs:documentation>Дата начала периода.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                        <xs:annotation>
+                            <xs:documentation>Дата конца периода.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:sequence>
+                <xs:element name="OperId" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:choice>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ClaimBlankStatusReply">
+        <xs:annotation>
+            <xs:documentation>Список заявок на обеспечение бланками. Ответ на запрос ClaimBlankStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="Claim">
+                            <xs:annotation>
+                                <xs:documentation>Одна запись найденной заявки</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DocId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор Заявки</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocNum" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер Заявки</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocDate" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата создания заявки</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ClientID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор организации - Клиента</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocState" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Состояние документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NeedForECP" type="xs:int" maxOccurs="1">
+                                        <xs:annotation>
+                                            <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.) </xs:documentation>
+                                        </xs:annotation>
+
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setClaimBlank">
+        <xs:annotation>
+            <xs:documentation>Запрос создания и подачи на согласование заявки на обеспечение бланками
+</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="frontEndID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Клиентский идентификатор передаваемого запроса</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="StationCode" type="ecat:TSimpleCodeMod11">
+                    <xs:annotation>
+                        <xs:documentation>Код станции (ST_CODE по НСИ STATION)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ClaimBlankID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор типа бланка (ID по НСИ Common для Paramid=508)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="BlankCount" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Количество бланков (допускается ввод значения от 0 до 9999999)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setClaimBlankReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Заявка на обеспечение бланками. Ответ на запрос setClaimBlank</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="claimBlankData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="claimBlankCancel">
+        <xs:annotation>
+            <xs:documentation>Запрос порчи заявки на обеспечение бланками ( Может выполняться над документом в состоянии "Заготовка" )</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа в АС ЭТРАН</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="Remark" type="ecat:LongStringType">
+                    <xs:annotation>
+                        <xs:documentation>Причина порчи документа (примечание)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="claimBlankCancelReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Заявка на обеспечение бланками. Ответ на запрос claimBlankCancel</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="claimBlankData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="claimBlankRevoke">
+        <xs:annotation>
+            <xs:documentation>Запрос отзыва заявки на обеспечение бланками (  Может выполняться , когда документ в состоянии  "На согласовании")</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа в АС ЭТРАН</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="Remark" type="ecat:LongStringType">
+                    <xs:annotation>
+                        <xs:documentation>Причина порчи документа (примечание)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="claimBlankRevokeReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа заявка на обеспечение бланками. Ответ на запрос claimBlankRevoke</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="claimBlankData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:group name="claimBlankData">
+        <xs:annotation>
+            <xs:documentation>Данные заявки на обеспечение бланками</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="DocID" type="ecat:IDLongType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор документа в АС ЭТРАН</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="NomZayav" type="ecat:IDLongType">
+                <xs:annotation>
+                    <xs:documentation>Номер заявки</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmStateID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmStateName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование состояния документа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmDateCreate" type="ecat:DateTimeType">
+                <xs:annotation>
+                    <xs:documentation>Дата создания заявки</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmLastOperDate" type="ecat:DateTimeType">
+                <xs:annotation>
+                    <xs:documentation>Дата последней операции по документу</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmDateReg" type="ecat:DateType">
+                <xs:annotation>
+                    <xs:documentation>Дата регистрации заявки</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="NeedForECP" type="xs:int" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.) </xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="ClorgID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор организации Клиента - Заявителя.</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ClorgOKPO" type="ecat:TStringOKPO">
+                <xs:annotation>
+                    <xs:documentation>ОКПО организации - заявителя</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ClorgName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование организации - Заявителя</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="StationCode" type="ecat:TSimpleCodeMod11">
+                <xs:annotation>
+                    <xs:documentation>Код станции (ST_CODE по НСИ STATION)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="StationName" type="ecat:String40Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование станции</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ClaimBlankID" type="xs:int">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор типа бланка (ID по НСИ Common для Paramid=508)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="BlankCount" type="xs:int">
+                <xs:annotation>
+                    <xs:documentation>Количество бланков</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="ReasonID" type="xs:int">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор причины отклонения (ID по НСИ Common для PARAMID = 507)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:group>
+</xs:schema>

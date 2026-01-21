@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - внешнее АСУ. Запрос просмотра справки по ГУ-45</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="getPPSRef">
+        <xs:annotation>
+            <xs:documentation>Запрос справки</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" minOccurs="0" name="Clorg_ID">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор Клиента ПУЖТ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="xs:long"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="StationCode">
+                    <xs:annotation>
+                        <xs:documentation>Код станции</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:TSimpleCodeMod11"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="Railway">
+                    <xs:annotation>
+                        <xs:documentation>Код ЖД</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String5Type"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="Wagnum">
+                    <xs:annotation>
+                        <xs:documentation>Номер вагона</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String20Type"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="FromDate">
+                    <xs:annotation>
+                        <xs:documentation>Начало периода запроса</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateType"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="0" name="ToDate">
+                    <xs:annotation>
+                        <xs:documentation>Окончание периода запроса</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateType"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getPPSRefReply">
+        <xs:annotation>
+            <xs:documentation>Данные справки</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element maxOccurs="1" minOccurs="0" name="Clorg_ID">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор Клиента ПУЖТ</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="xs:long"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="0" name="StationCode">
+                            <xs:annotation>
+                                <xs:documentation>Код станции</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:TSimpleCodeMod11"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="0" name="Railway">
+                            <xs:annotation>
+                                <xs:documentation>Код ЖД</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:String5Type"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="0" name="Wagnum">
+                            <xs:annotation>
+                                <xs:documentation>Номер вагона</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:String20Type"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="0" name="FromDate">
+                            <xs:annotation>
+                                <xs:documentation>Начало периода запроса</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:DateType"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element maxOccurs="1" minOccurs="0" name="ToDate">
+                            <xs:annotation>
+                                <xs:documentation>Окончание периода запроса</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:DateType"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" ref="Reference" minOccurs="0"/>
+                    </xs:sequence>
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Reference">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="1" minOccurs="1" name="Clorg_ID">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор Клиента ПУЖТ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="xs:long"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="StationCode">
+                    <xs:annotation>
+                        <xs:documentation>Код станции</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:TSimpleCodeMod11"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="Railway">
+                    <xs:annotation>
+                        <xs:documentation>Код ЖД</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String5Type"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="Wagnum">
+                    <xs:annotation>
+                        <xs:documentation>Номер вагона</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:TCarNumber"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="PamPodNum">
+                    <xs:annotation>
+                        <xs:documentation>Номер памятки подачи</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String255Type"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="PamPodTime">
+                    <xs:annotation>
+                        <xs:documentation>Дата и время подачи</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="CargoEndTime">
+                    <xs:annotation>
+                        <xs:documentation>Дата и время завершения грузовой операции</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="UbTime">
+                    <xs:annotation>
+                        <xs:documentation>Дата и время уборки</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="PamUbNum">
+                    <xs:annotation>
+                        <xs:documentation>Номер памятки подачи</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String255Type"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="OperCode">
+                    <xs:annotation>
+                        <xs:documentation>Код операции
+1 ПОГРУЗКА
+2 ВЫГРУЗКА
+3 СДВОЕННАЯ
+4 ТЕХНИЧЕСКАЯ ОПЕРАЦИЯ
+5 БЕЗ ОПЕРАЦИИ
+6 ВАГОН ПОД  ИСПРАВЛЕНИЕ БРАКА
+7 СОРТИРОВКА
+8 ПОД ПЕРЕГРУЗ
+9 ДЛЯ ПЕРЕГРУЗА
+10 ИЗ-ПОД ПЕРЕГРУЗА
+11 ИСПРАВЛЕНИЕ ПОГРУЗКИ ПОСЛЕ ВЗВЕШИВАНИЯ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String5Type"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element maxOccurs="1" minOccurs="1" name="OperName">
+                    <xs:annotation>
+                        <xs:documentation>Наименование операции</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String255Type"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

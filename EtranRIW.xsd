@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="RIWStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по документам Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RIWRefusal">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для отказа/отклонения документа Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DateRefuse" type="ecat:DateType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата отзыва</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="Remark" type="ecat:LongStringType">
+                    <xs:annotation>
+                        <xs:documentation>Примечание</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RIWAttyAccept">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для согласования поверенным/доверителем документа Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setRIW">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для создания и направления на подпись документа Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="DocNum" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер доверенности</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="RIWDate" type="ecat:DateType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата доверенности</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="RIWDateBegin" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала действия доверенности</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="RIWDateEnd" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания действия доверенности</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="PR_Clorg_ID" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Доверитель. Значение по умолчанию - организация пользователя, выполняющего запрос</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="PR_User" type="ecat:IDShortPosType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>ИД пользователя ответственного лица. Значение по умолчанию - пользователь, выполняющий запрос.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="OrgDoc" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Действует на основании</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="ATT_Clorg_ID" type="ecat:IDShortPosType" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Поверенный</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Rights" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation>Перечень полномочий. ID по НСИ COMMON для PARAMID = 318</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="ID" type="ecat:IDShortPosType">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор полномочия</xs:documentation>
+                                </xs:annotation>
+
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="DogNum" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номер договора. Если для выбранных организаций ЭТРАН может подобрать договор самостоятельно - поле можно не заполнять.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element ref="Car"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getRIW">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения документа Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="Doc_ID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RIWAttyAcceptReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="RiwData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="RIWRefusalReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="RiwData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setRIWReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="RiwData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getRIWReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="RiwData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:group name="RiwData">
+        <xs:sequence>
+            <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор документа</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="Doc_State_ID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="Doc_State_Name" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование состояния документа</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="NeedForECP" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор ожидания ЭП.
+                        (-2 - Признак оформления документа по технологии с использованием ЭП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭП, 0 – ЭП не ожидается, 1 - ЭП надо, но не от организации пользователя, 2 - ЭП от организации пользователя, 3 - ЭП от организации пользователя, но ТаймАут просрочен, 4 - ЭП от организации пользователя и откатывать нельзя.) </xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="DocNum" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Номер доверенности</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="RIWDate" type="ecat:DateType" maxOccurs="1" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Дата доверенности</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="RIWDateBegin" type="ecat:DateType">
+                <xs:annotation>
+                    <xs:documentation>Дата начала действия доверенности</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="RIWDateEnd" type="ecat:DateType">
+                <xs:annotation>
+                    <xs:documentation>Дата окончания действия доверенности</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="PR_Clorg_ID" type="ecat:IDShortPosType" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Доверитель. Значение по умолчанию - организация пользователя, выполняющего запрос</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="PR_Clorg_Name" type="ecat:String255Type" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Доверитель. Наименование</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="PR_Clorg_OKPO" type="ecat:String255Type" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Доверитель. ОКПО</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="PR_User" type="ecat:IDShortPosType" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>ИД пользователя ответственного лица. </xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="PR_User_FIO" type="ecat:String255Type" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>ФИО пользователя ответственного лица. </xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="OrgDoc" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Действует на основании</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="ATT_Clorg_ID" type="ecat:IDShortPosType" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Поверенный</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="ATT_Clorg_Name" type="ecat:String255Type" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Поверенный. Наименование</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="ATT_Clorg_OKPO" type="ecat:String255Type" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Поверенный. ОКПО</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="Rights" maxOccurs="unbounded" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Перечень полномочий. ID по НСИ COMMON для PARAMID = 318</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="Id" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор полномочия</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Name" type="ecat:String100Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Наименование полномочия</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="DogNum" type="ecat:String255Type" minOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Номер договора. Если для выбранных организаций ЭТРАН может подобрать договор самостоятельно - поле можно не заполнять.</xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="RiwType" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Тип доверенности (ID по НСИ COMMON для paramid = 393)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="DateRefuse" type="ecat:DateType" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Дата отзыва</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="Car">
+                <xs:annotation>
+                    <xs:documentation>Вагон</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="CarNum" type="ecat:TCarNumber" maxOccurs="unbounded">
+                            <xs:annotation>
+                                <xs:documentation>Номер вагона</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:group>
+    <xs:element name="RIWStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос RIWStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="RIW" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="0" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RIW">
+        <xs:annotation>
+            <xs:documentation>Одна запись документа Доверенность на вагоны</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_Num" type="ecat:String100Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_Date" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_State_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_State_Name" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование состояния</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="Rights">
+        <xs:annotation>
+            <xs:documentation>Перечень полномочий. ID по НСИ COMMON для PARAMID = 318</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор полномочия</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Name" type="ecat:String100Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование полномочия</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Car">
+        <xs:annotation>
+            <xs:documentation>Вагон</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="CarNum" type="ecat:TCarNumber" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation>Номер вагона</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

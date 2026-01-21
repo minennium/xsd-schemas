@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getPrivNTF">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в АС ЭТРАН для получения данных Уведомления о привлечении.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор уведомления о привлечении</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getPrivNTFReply">
+        <xs:annotation>
+            <xs:documentation>Данные уведомления о привлечении.
+Ответ на запрос getPrivNTF</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="NTFDocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор уведомления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFTypeID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор типа уведомления (НСИ COMMON где PARAMID = 998)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFTypeName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование типа уведомления (НСИ COMMON где PARAMID = 998)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFDocNum" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Номер уведомления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFStateID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFState" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния документа</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата уведомления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFCarOwnerID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации владельца Вагонов/Контейнеров</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFCarOwnerOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации владельца Вагонов/Контейнеров</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFCarOwnerName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации владельца Вагонов/Контейнеров</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFRpsID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор рода подвижного состава</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFRpsName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование рода подвижного состава</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AuctionDocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор договора аукциона</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CarOwnerEmail" type="ecat:LongStringType">
+                            <xs:annotation>
+                                <xs:documentation>Email организации владельца вагонов/контейнеров</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFStCode" type="ecat:TSimpleCodeMod11">
+                            <xs:annotation>
+                                <xs:documentation>Код станции операции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NTFStName" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование станции операции</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="BASDocTypeID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Тип договора основания уведомления (НСИ COMMON где PARAMID = 999)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="BASDocTypeName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование типа договора основания уведомления (НСИ COMMON где PARAMID = 999)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="BASDocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор договора основания уведомления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="WagKonts">
+                            <xs:annotation>
+                                <xs:documentation>Вагоны/контейнеры</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element maxOccurs="unbounded" name="WagKont">
+                                        <xs:annotation>
+                                            <xs:documentation>Запись вагона/контейнера</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="WAG_KONT_ID"
+                                                  type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор строки для записи вагона/контейнера</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WAG_KONT_NUMBER"
+                                                  type="ecat:LongStringType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер Вагона/контейнера</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="PrivNTFStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО для получения списка документов по обновлению состояний. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает PrivNTFStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:choice>
+                    <xs:sequence>
+                        <xs:element name="fromDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала периода.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="toDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата конца периода.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                    <xs:element name="OperId" type="ecat:IDLongType">
+                        <xs:annotation>
+                            <xs:documentation>Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:choice>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="PrivNTFStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос PrivNTFStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="NTFDoc" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Запись найденного документа</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="NTFDocID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор уведомления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NTFDocNum" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер уведомления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NTFTypeID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор типа уведомления (НСИ COMMON где PARAMID = 998)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NTFTypeName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование типа уведомления (НСИ COMMON где PARAMID = 998)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NTFStateID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NTFState" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NTFDate" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата уведомления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NTFStCode" type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции операции</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NTFStName" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции операции</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Последняя дата диапозона выполнения запроса (для последующих запросов) </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ID последней операции в диапозоне дат выполняеиого запроса (для последующих запросов)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

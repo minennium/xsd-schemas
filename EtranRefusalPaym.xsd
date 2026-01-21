@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="RefPaymStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных по документам Отказ от отплаты</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getRefPaym">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения документа Отказ от оплаты</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getRefPaymReply">
+        <xs:annotation>
+            <xs:documentation>Данные документа Отказ от оплаты</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_Num" type="ecat:String100Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_Date" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_State_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Doc_State_Name" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Station" type="TStation">
+                            <xs:annotation>
+                                <xs:documentation>Станция</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="PayPlaceID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор места расчёта</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="PayPlaceName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование места расчёта</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Payer_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор плательщика ПУЖТ</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="PayerCode" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Код ЕЛС плательщика</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="UDoc_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор учётного документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Stat_ID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор сбора ФДУ-92</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Stat_Code" type="ecat:String5Type">
+                            <xs:annotation>
+                                <xs:documentation>Код сбора ФДУ-92</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Sum" type="ecat:TMoney">
+                            <xs:annotation>
+                                <xs:documentation>Сумма</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="Prim" type="ecat:LongStringType">
+                            <xs:annotation>
+                                <xs:documentation>Примечание</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RefPaymStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос BillPenaltyStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="RefDoc" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="0" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RefDoc">
+        <xs:annotation>
+            <xs:documentation>Одна запись документа Отказ от оплаты</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Doc_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_Num" type="ecat:String100Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_Date" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_State_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="Doc_State_Name" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование состояния</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

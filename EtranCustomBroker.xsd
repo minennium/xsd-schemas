@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+  <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories" schemaLocation="EtranCategories.xsd"/>
+  <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+  
+  <xs:annotation>
+    <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ТБЦ</xs:documentation>
+  </xs:annotation>
+  
+  <xs:element name="CustomBrokerContainer" type="CustomBrokerContainerType">
+    <xs:annotation>
+      <xs:documentation>Запрос передачи в ГВЦ документа. В ответ АС Этран возвращает CustomBrokerContainerReply</xs:documentation>
+    </xs:annotation>
+  </xs:element>  
+  <xs:complexType name="CustomBrokerContainerType">
+    <xs:complexContent>
+      <xs:extension base="ForeingKeyDocument">
+        <xs:sequence>          
+          <xs:element ref="AnyDocument" minOccurs="1" maxOccurs="1"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>  
+  <xs:complexType name="AnyDocumentType">
+    <xs:sequence>
+      <xs:any processContents="lax" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+  
+  <xs:element name="AnyDocument" type="AnyDocumentType"/>
+  
+  <xs:element name="CustomBrokerContainerReply">
+    <xs:annotation>
+      <xs:documentation>Документ, возвращаемый в ответ на передачу сообщения в ГВЦ</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="SimpleAnswer">
+          <xs:sequence>
+            <xs:element name="CustomBrokerMessageId" type="ecat:IDLongType" minOccurs="0" maxOccurs="1">
+            </xs:element>          
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  
+  <xs:element name="CustomBrokerDocumentStatus" type="SimpleStatus">
+    <xs:annotation>
+      <xs:documentation>Запрос списка документов таможенному брокеру, переданного из ГВЦ. В ответ АС Этран возвращает CustomBrokerDocumentStatusReply</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  
+  <xs:element name="CustomBrokerDocumentStatusReply">
+    <xs:annotation>
+      <xs:documentation>Список документов таможенного брокера, переданного из ГВЦ , ожидающих подписания ЭЦП. Ответ на запрос  CustomBrokerDocumentStatus</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="SimpleStatusAnswer">
+          <xs:sequence>
+            <xs:element ref="AnyDocument" minOccurs="0" maxOccurs="unbounded">
+            </xs:element>          
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>  
+</xs:schema>

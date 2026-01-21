@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories"
+    xmlns:ns1="http://service.siw.pktbcki.rzd/">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:import namespace="http://service.siw.pktbcki.rzd/" schemaLocation="ASOUP_SC.xsd"/>
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - внешнее АСУ. 
+            Информационные справки. Схема АСОУП находится в файле ASOUP_SC</xs:documentation>
+    </xs:annotation>
+    <xs:element name="GetInform">
+        <xs:annotation>
+            <xs:documentation>Запрос справки с передачей входных параметров</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="UseGZIPBinary" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Флаг архивирования справки GZIP.
+1 - архивировать. В ответе возвращается архивированная GZIP и закодированная в base64 справка в тегах ASOUP64Reply
+0 - не архивировать. В ответе возвращается справка в CDATA тегах ASOUPReply
+Значение по умолчанию - 0.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+            <xs:anyAttribute namespace="http://service.siw.pktbcki.rzd"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetInformReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Inform_ID" type="xs:int" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор запрашиваемой справки (по НСИ)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="1" ref="Context"/>
+                        <xs:element name="ASOUPReply" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ответ АСОУП в секциях CDATA</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ASOUP64Reply" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ответ АСОУП в base64 сжатый GZIP</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="ErrObj" type="ecat:LongStringType">
+                            <xs:annotation>
+                                <xs:documentation>Объекты , к которым отсутствует доступ у организации Пользователя. Номера вагонов/контейнеров через запятую.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetInformNSI">
+        <xs:annotation>
+            <xs:documentation>Запрос НСИ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:anyAttribute namespace="http://service.siw.pktbcki.rzd"/>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetInformNSIReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="ASOUPReply" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ответ АСОУП в секциях CDATA</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetInformReestr">
+        <xs:annotation>
+            <xs:documentation>Запрос справки с использованием в качестве входного параметра реестра объектов</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Scroll_id" type="xs:int" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор перечня, по которому выполняется запрос.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Inform_ID" type="xs:int" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор запрашиваемой справки (по схеме ASOUP_SC)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="UseGZIPBinary" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Флаг архивирования справки GZIP.
+1 - архивировать. В ответе возвращается архивированная GZIP и закодированная в base64 справка в тегах ASOUP64Reply
+0 - не архивировать. В ответе возвращается справка в CDATA тегах ASOUPReply
+Значение по умолчанию - 0.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="GetInformReestrReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Inform_ID" type="xs:int" minOccurs="1" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор запрашиваемой справки (по НСИ)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="1" ref="Context"/>
+                        <xs:element name="ASOUPReply" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ответ АСОУП в секциях CDATA</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ASOUP64Reply" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ответ АСОУП в base64 сжатый GZIP</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SetInformReestr">
+        <xs:annotation>
+            <xs:documentation>Создание и обновление реестра пономерных перечней для формирования запросов в АСОУП</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ScrollDateBegin" type="ecat:DateTimeType" minOccurs="1"
+                    maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала действия перечня. Не менее текущей даты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ScrollDateEnd" type="ecat:DateTimeType" minOccurs="1"
+                    maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания действия перечня.
+                            По окончании действия перечень не обрабатывается.
+                            Для закрытия всего перечня проставляется текущая дата и время.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element maxOccurs="unbounded" ref="Doc"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Doc">
+        <xs:annotation>
+            <xs:documentation>Объекты перечня</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="ScrollDocID" type="xs:int" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор объекта перечня.
+                            Не указывается при создании нового, заполняется при редактировании уже созданного</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocDateBegin" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала действия объёкта.
+                            При отсутствии подставляется текущая дата.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocDateEnd" type="ecat:DateTimeType" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания действия объёкта (по умолчанию - 01.01.3000)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Type" type="ecat:String255Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Тип входного параметра</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Value" type="ecat:String255Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Значение входного параметра</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SetInformReestrReply">
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Scroll_id" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор перечня.
+                                    Не указывается при создании нового перечня, заполняется при редактировании уже созданного</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ScrollDateBegin" type="ecat:DateTimeType" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала действия перечня. Не менее текущей даты</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ScrollDateEnd" type="ecat:DateTimeType" minOccurs="1"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания действия перечня.
+                                    По окончании действия перечень не обрабатывается.
+                                    Для закрытия всего перечня проставляется текущая дата и время.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="1" ref="Context"/>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" ref="Doc"/>
+                        <xs:choice>
+                            <xs:element name="vagons" nillable="true">
+                                <xs:annotation>
+                                    <xs:documentation>Список вагонов</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="vagon" type="xs:string" nillable="true"
+                                            maxOccurs="unbounded">
+                                            <xs:annotation>
+                                                <xs:documentation>Номер вагона</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="konts" nillable="true">
+                                <xs:annotation>
+                                    <xs:documentation>Список контейнеров</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="kont" type="xs:string" nillable="true"
+                                            maxOccurs="unbounded">
+                                            <xs:annotation>
+                                                <xs:documentation>Номер контейнера</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:choice>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

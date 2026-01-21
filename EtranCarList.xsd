@@ -1,0 +1,1714 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+  xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+  <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+    schemaLocation="EtranCategories.xsd"/>
+  <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+  <xs:element name="carListStatus">
+    <xs:annotation>
+      <xs:documentation>Запрос из АСУ ГО в АС ЭТРАН для получения списка документов (вагонный лист) по обновлению состояния.
+</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:choice>
+          <xs:sequence>
+            <xs:element name="fromDate">
+              <xs:annotation>
+                <xs:documentation>Начиная с даты </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="toDate" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Заканчивая датой </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+          <xs:element name="OperId" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation>ID операции: более указанной ID операции (&gt;) – последнее OperId возвращается в ответе на запрос. При неизвестной последней OperID указать 999999999999999 </xs:documentation>
+            </xs:annotation>
+            <xs:complexType>
+              <xs:attribute name="value" use="required" type="xs:int"/>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+        <xs:element name="InvoiceID" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Поиск по накладным </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" use="required" type="ecat:IDLongType"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CarNumber" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Поиск по номеру вагона (при указании этого тега другие параметры запроса, ограничивающие поиск, игнорируется) </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" use="required" type="ecat:TCarNumber"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CustomResult" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Поиск по операциям (указание по согласованию с разработчиками ЭТРАНА) </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" use="required" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="useOwnerCar" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Поиск по ВЛ владельца вагонов. Без указания параметра не выдаются ВЛ , в которых организация пользователя, выполняющего запрос, является Владельцем вагонов.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType/>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="carListStatusReply">
+    <xs:annotation>
+      <xs:documentation>Ответ на запрос списка ВЛ. </xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="ErrorAnswer">
+          <xs:sequence>
+            <xs:element name="carList" maxOccurs="unbounded" minOccurs="0">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="carListID">
+                    <xs:annotation>
+                      <xs:documentation>ID вагонного листа </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" use="required" type="xs:int"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="carListStateID">
+                    <xs:annotation>
+                      <xs:documentation>Идентификатор состояния вагонного листа</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" use="required" type="xs:int"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="carListState">
+                    <xs:annotation>
+                      <xs:documentation>Наименование состояния вагонного листа</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" use="required" type="ecat:String40Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="carListLastOper">
+                    <xs:annotation>
+                      <xs:documentation>Дата и время последней операции</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element minOccurs="0" name="docPrice">
+                    <xs:annotation>
+                      <xs:documentation>Стоимость запроса/просмотра документа</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:float"/>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+
+            <xs:element name="OperDate">
+              <xs:annotation>
+                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="OperID">
+              <xs:annotation>
+                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Warning" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Предупреждение</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:LongStringType"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+
+
+  <xs:element name="getCarList">
+    <xs:annotation>
+      <xs:documentation>Запрос данных вагонного листа</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="carListID">
+          <xs:annotation>
+            <xs:documentation>ID вагонного листа </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" use="required" type="ecat:IDLongType"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element minOccurs="0" name="usePay">
+          <xs:annotation>
+            <xs:documentation>Флаг подтверждения запроса платного документа.</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getCarListReply">
+    <xs:annotation>
+      <xs:documentation>Данные вагонного листа. Ответ на запрос getCarList</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="ErrorAnswer">
+          <xs:sequence>
+            <xs:element name="сarListID">
+              <xs:annotation>
+                <xs:documentation>ID вагонного листа </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carListNumber">
+              <xs:annotation>
+                <xs:documentation>Номер вагонного листа </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carListStateID">
+              <xs:annotation>
+                <xs:documentation>Идентификатор состояния вагонного листа</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carListState">
+              <xs:annotation>
+                <xs:documentation>Наименование состояния вагонного листа</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:String40Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carListLastOper">
+              <xs:annotation>
+                <xs:documentation>Дата и время последней операции</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarListDateCreate">
+              <xs:annotation>
+                <xs:documentation>Дата и время создания ВЛ</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carFromStationCode">
+              <xs:annotation>
+                <xs:documentation>Станция отправления</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:TSimpleCodeMod11"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carToStationCode">
+              <xs:annotation>
+                <xs:documentation>Станция назначения</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:TSimpleCodeMod11"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarNum421" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Номер с.421\431</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarDateSubmiss" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Время подачи(погрузки) вагона</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carSendKindID">
+              <xs:annotation>
+                <xs:documentation>Вид отправки (KIND_SEND по INV_SEND_TYPE) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarDateLoad" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Дата и время окончания погрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarDateUnload" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Дата и время выгрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOperCode" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Код операции по погрузке(ID по НСИ - COMMON, тип 223)</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOperCodeName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование операции по погрузке</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOperCodeOut" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Код операции по выгрузке(ID по НСИ - COMMON, тип 223)</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOperCodeOutName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование операции по выгрузке</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="invoice" maxOccurs="unbounded" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ВАГОННЫЙ ЛИСТ: Накладные</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="invoiceID">
+                    <xs:annotation>
+                      <xs:documentation>ID накладной</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:IDShortPosType"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invNumber">
+                    <xs:annotation>
+                      <xs:documentation>Номер накладной</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:TInvoiceNumber"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invoiceStateID">
+                    <xs:annotation>
+                      <xs:documentation>ID Текущего состояние накладной </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:Int5"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invoiceState">
+                    <xs:annotation>
+                      <xs:documentation>Текущее состояние накладной </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String40Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invSenderOKPO" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>ОКПО Грузоотправителя</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:TStringOKPO"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invSenderName" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Наименование Грузоотправителя</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:string"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invRecipOKPO" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>ОКПО Грузополучателя</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:TStringOKPO"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invRecipName" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Наименование Грузополучателя</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:string"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invFromStationCode">
+                    <xs:annotation>
+                      <xs:documentation>Код станции отправления</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:ETSNGType"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invFromStationName">
+                    <xs:annotation>
+                      <xs:documentation>Наименование станции отправления</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String40Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invToStationCode">
+                    <xs:annotation>
+                      <xs:documentation>Код станции назначения</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:ETSNGType"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invToStationName">
+                    <xs:annotation>
+                      <xs:documentation>Наименование станции назначения</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String40Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invCont" maxOccurs="unbounded" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>ВАГОННЫЙ ЛИСТ: Накладная: Контейнеры</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="contNumber">
+                          <xs:annotation>
+                            <xs:documentation>Номер контейнера </xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" type="xs:string"/>
+                          </xs:complexType>
+                        </xs:element>
+                        <xs:element name="contTonnage" minOccurs="0">
+                          <xs:annotation>
+                            <xs:documentation>Грузопод. конт. (т) (TONNAGE по НСИ - CONT_TONNAGE) </xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" type="xs:int"/>
+                          </xs:complexType>
+                        </xs:element>
+                        <xs:element name="contWeightGross" minOccurs="0">
+                          <xs:annotation>
+                            <xs:documentation>Массы в кг: брутто</xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" type="ecat:TWeight"/>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invFreight" maxOccurs="unbounded">
+                    <xs:annotation>
+                      <xs:documentation>ВАГОННЫЙ ЛИСТ: Накладная: Грузы</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="contFreightCode">
+                          <xs:annotation>
+                            <xs:documentation>Код груза по ЕТ СНГ</xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" use="required" type="ecat:TSimpleCodeMod11"/>
+                          </xs:complexType>
+                        </xs:element>
+                        <xs:element name="contFreightName">
+                          <xs:annotation>
+                            <xs:documentation>Наименование (до 150 символов)</xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" use="required" type="xs:string"/>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+
+                  </xs:element>
+
+
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTypeID" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Род вагона (ID по НСИ – WAG_TYPE) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTypeCode" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Код рода вагона  </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carNumber">
+              <xs:annotation>
+                <xs:documentation>Номер вагона </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String20Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerCountryCode" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Код страны собственника </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TCountryType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerCountryName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование страны собственника</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:string"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerTypeID" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Тип собственности (ID по НСИ - COMMON, тип 7) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerTypeName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование типа собственности</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerId" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ИД организации-собственника</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerOKPO" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ОКПО организации-собственника</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TStringOKPO"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование организации-собственника</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTonnage" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Грузопод. вагона. (т) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carAxles" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Кол-во осей </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carVolume" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Объем кузова</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carWeightDep" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Масса тары ц (с бруса) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TWeight"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carWeightGross" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Массы в кг: брутто</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TWeight"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carWeightNet" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Массы в кг: нетто</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TWeight"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carRolls" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Ролики</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:byte"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carLength" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Длина по осям сцепления автосцепок </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:string"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carCSL" maxOccurs="unbounded" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ЗПУ</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="sealTypeID">
+                    <xs:annotation>
+                      <xs:documentation>Тип ЗПУ (ID по INV_SEAL_TYPE) </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:IDShortPosType"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealTypeName">
+                    <xs:annotation>
+                      <xs:documentation>Наименование типа ЗПУ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String40Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealMarks" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Знаки</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String20Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealQuantity" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Количество</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:int"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealYear" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Год изготовления </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:int"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealOwnerTypeID" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Тип собственности ЗПУ (ID по НСИ - COMMON, тип 150) </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:Positive3"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealOwnerTypeName" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Наименование типа собственности ЗПУ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String255Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealRailwayID" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Ж/д ЗПУ (ID по RAILWAY) </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:Positive3"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealRailwayCode" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Код Ж/д ЗПУ </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:string"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealRailwayName" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Наименование Ж/д ЗПУ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:string"/>
+                    </xs:complexType>
+                  </xs:element>
+
+                </xs:sequence>
+              </xs:complexType>
+
+            </xs:element>
+            <xs:element name="carTenantID" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ИД организации-Арендатора вагона</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTenantOKPO" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ОКПО организации-Арендатора вагона</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TStringOKPO"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTenantName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование организации-Арендатора вагона</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="ExitStationCode">
+              <xs:annotation>
+                <xs:documentation>Выходная пограничная станция - Код</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TSimpleCodeMod11"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="LoadingOrgID">
+              <xs:annotation>
+                <xs:documentation>Идентификатор организации - организатор погрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="LoadingOrgOKPO">
+              <xs:annotation>
+                <xs:documentation>ОКПО организации - организатор погрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TStringOKPO"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="LoadingOrgName">
+              <xs:annotation>
+                <xs:documentation>Наименование организации - организатор погрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="UnloadRespID">
+              <xs:annotation>
+                <xs:documentation>Идентификатор организации - организатор выгрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="UnloadRespOKPO">
+              <xs:annotation>
+                <xs:documentation>ОКПО организации - организатор выгрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TStringOKPO"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="UnloadRespName">
+              <xs:annotation>
+                <xs:documentation>Наименование организации - организатор выгрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:element name="setCarList">
+    <xs:annotation>
+      <xs:documentation>Запрос создания вагонного листа</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="frontEndID" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Клиентский идентификатор передаваемого запроса. Служит для предотвращения дублирования документа при повторном запросе, в случае, когда на выполнение первоначального запроса был получен ответ ошибки связи (ошибка с кодом 100).
+Если первоначальный запрос был выполнен, а в следствии ошибки с кодом 100 результат запроса не вернулся пользователю, то при повторном запросе с таким же клиентским идентификатором пользователю будет возвращен результат предыдущего запроса. Если при первоначальном запросе документ не был создан -  при повторном запросе документ будет создан, пользователю вернется результат повторного запроса. Если запрос прошел успешно - то данный клиентский идентификатор считается использованным и не должно быть его использование в других запросах. Глубина хранения идентификаторов в БД ЭТРАН составляет 30 дней 
+</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carSendKindID">
+          <xs:annotation>
+            <xs:documentation>Вид отправки (KIND_SEND по INV_SEND_TYPE) </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" use="required" type="xs:int"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carFromStationCode">
+          <xs:annotation>
+            <xs:documentation>Станция отправления</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" use="required" type="ecat:TSimpleCodeMod11"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carToStationCode">
+          <xs:annotation>
+            <xs:documentation>Станция назначения</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" use="required" type="ecat:TSimpleCodeMod11"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Invs">
+          <xs:annotation>
+            <xs:documentation>Вагонный лист: Накладные</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element maxOccurs="unbounded" name="invoiceID">
+                <xs:annotation>
+                  <xs:documentation>Идентификатор накладной</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:attribute name="value" type="ecat:IDLongType"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element minOccurs="0" name="ExitStationCode">
+          <xs:annotation>
+            <xs:documentation>Выходная пограничная станция - Код</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:TSimpleCodeMod11"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element minOccurs="0" name="UnloadRespID">
+          <xs:annotation>
+            <xs:documentation>Идентификатор организации - организатор выгрузки</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:IDShortPosType"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carNumber">
+          <xs:annotation>
+            <xs:documentation>Номер вагона </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:String20Type"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carTypeID" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Род вагона (ID по НСИ – WAG_TYPE) </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="xs:int"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carOwnerCountryCode" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Код страны собственника </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:TCountryType"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carOwnerTypeID" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Тип собственности (ID по НСИ - COMMON, тип 7) </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="xs:int"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carOwnerId" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>ИД организации-собственника</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:IDShortPosType"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carOwnerOKPO" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>ОКПО организации-собственника</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:TStringOKPO"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carTenantID" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>ИД организации-Арендатора вагона</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:IDShortPosType"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carTonnage" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Грузопод. вагона. (т) </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="xs:int"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carAxles" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Кол-во осей </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="xs:int"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carVolume" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Объем кузова</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="xs:int"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carWeightDep" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Масса тары ц (с бруса) </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:TWeight"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carLength" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>Длина по осям сцепления автосцепок </xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="xs:string"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="carCSL" maxOccurs="unbounded" minOccurs="0">
+          <xs:annotation>
+            <xs:documentation>ЗПУ</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="sealTypeID">
+                <xs:annotation>
+                  <xs:documentation>Тип ЗПУ (ID по INV_SEAL_TYPE) </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:attribute name="value" type="ecat:IDShortPosType"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sealMarks" minOccurs="0">
+                <xs:annotation>
+                  <xs:documentation>Знаки</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:attribute name="value" type="ecat:String20Type"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sealQuantity" minOccurs="0">
+                <xs:annotation>
+                  <xs:documentation>Количество</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:attribute name="value" type="xs:int"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sealYear" minOccurs="0">
+                <xs:annotation>
+                  <xs:documentation>Год изготовления </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:attribute name="value" type="xs:int"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sealOwnerTypeID" minOccurs="0">
+                <xs:annotation>
+                  <xs:documentation>Тип собственности ЗПУ (ID по НСИ - COMMON, тип 150) </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:attribute name="value" type="ecat:Positive3"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="sealRailwayID" minOccurs="0">
+                <xs:annotation>
+                  <xs:documentation>Ж/д ЗПУ (ID по RAILWAY) </xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                  <xs:attribute name="value" type="ecat:Positive3"/>
+                </xs:complexType>
+              </xs:element>
+
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element minOccurs="0" name="RespName">
+          <xs:annotation>
+            <xs:documentation>Фамилия ответственного за размещение груза</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:String40Type"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element minOccurs="0" name="RespPost">
+          <xs:annotation>
+            <xs:documentation>Должность ответственного за размещение груза</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:String40Type"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element minOccurs="0" name="useCarNSI">
+          <xs:annotation>
+            <xs:documentation>Использование НСИ вагонов.
+Если указано значение 0 –данные берутся из АБДПВ, если указано значение 1 –данные берется из истории запросов при условии что последний запрос в АБДПВ выполнялся не позднее трех дней назад, в противном случае данные берутся из АБДПВ 
+</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="xs:int"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element minOccurs="0" name="usePrimaryCarNSI">
+          <xs:annotation>
+            <xs:documentation>Приоритетное использование данных НСИ вагонов перед данными запроса
+При указании и указании параметра useCarNSI - данные вагонов, указанные в запросе используются только в том случае если данных нет в НСИ вагонов 
+</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element minOccurs="0" name="notState">
+          <xs:annotation>
+            <xs:documentation>Флаг создания заготовки вагонного листа без перевода в состояние "Вагонный лист заполнен"</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="setCarListReply">
+    <xs:annotation>
+      <xs:documentation>Ответ на запрос создания вагонного листа setCarList</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="ErrorAnswer">
+          <xs:sequence>
+            <xs:element name="сarListID">
+              <xs:annotation>
+                <xs:documentation>ID вагонного листа </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carListNumber">
+              <xs:annotation>
+                <xs:documentation>Номер вагонного листа </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carListStateID">
+              <xs:annotation>
+                <xs:documentation>Идентификатор состояния вагонного листа</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carListState">
+              <xs:annotation>
+                <xs:documentation>Наименование состояния вагонного листа</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:String40Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carListLastOper">
+              <xs:annotation>
+                <xs:documentation>Дата и время последней операции</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarListDateCreate">
+              <xs:annotation>
+                <xs:documentation>Дата и время создания ВЛ</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carFromStationCode">
+              <xs:annotation>
+                <xs:documentation>Станция отправления</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:TSimpleCodeMod11"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carToStationCode">
+              <xs:annotation>
+                <xs:documentation>Станция назначения</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:TSimpleCodeMod11"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarNum421" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Номер с.421\431</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarDateSubmiss" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Время подачи(погрузки) вагона</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carSendKindID">
+              <xs:annotation>
+                <xs:documentation>Вид отправки (KIND_SEND по INV_SEND_TYPE) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarDateLoad" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Дата и время окончания погрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="сarDateUnload" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Дата и время выгрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:DateTimeType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOperCode" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Код операции по погрузке(ID по НСИ - COMMON, тип 223)</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOperCodeName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование операции по погрузке</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOperCodeOut" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Код операции по выгрузке(ID по НСИ - COMMON, тип 223)</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOperCodeOutName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование операции по выгрузке</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" use="required" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="invoice" maxOccurs="unbounded" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ВАГОННЫЙ ЛИСТ: Накладные</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="invoiceID">
+                    <xs:annotation>
+                      <xs:documentation>ID накладной</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:IDShortPosType"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invNumber">
+                    <xs:annotation>
+                      <xs:documentation>Номер накладной</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:TInvoiceNumber"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invoiceStateID">
+                    <xs:annotation>
+                      <xs:documentation>ID Текущего состояние накладной </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:Int5"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invoiceState">
+                    <xs:annotation>
+                      <xs:documentation>Текущее состояние накладной </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String40Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invSenderOKPO" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>ОКПО Грузоотправителя</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:TStringOKPO"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invSenderName" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Наименование Грузоотправителя</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:string"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invRecipOKPO" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>ОКПО Грузополучателя</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:TStringOKPO"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invRecipName" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Наименование Грузополучателя</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:string"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invFromStationCode">
+                    <xs:annotation>
+                      <xs:documentation>Код станции отправления</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:ETSNGType"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invFromStationName">
+                    <xs:annotation>
+                      <xs:documentation>Наименование станции отправления</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String40Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invToStationCode">
+                    <xs:annotation>
+                      <xs:documentation>Код станции назначения</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:ETSNGType"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invToStationName">
+                    <xs:annotation>
+                      <xs:documentation>Наименование станции назначения</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String40Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invCont" maxOccurs="unbounded" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>ВАГОННЫЙ ЛИСТ: Накладная: Контейнеры</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="contNumber">
+                          <xs:annotation>
+                            <xs:documentation>Номер контейнера </xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" type="xs:string"/>
+                          </xs:complexType>
+                        </xs:element>
+                        <xs:element name="contTonnage" minOccurs="0">
+                          <xs:annotation>
+                            <xs:documentation>Грузопод. конт. (т) (TONNAGE по НСИ - CONT_TONNAGE) </xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" type="xs:int"/>
+                          </xs:complexType>
+                        </xs:element>
+                        <xs:element name="contWeightGross" minOccurs="0">
+                          <xs:annotation>
+                            <xs:documentation>Массы в кг: брутто</xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" type="ecat:TWeight"/>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="invFreight" maxOccurs="unbounded">
+                    <xs:annotation>
+                      <xs:documentation>ВАГОННЫЙ ЛИСТ: Накладная: Грузы</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="contFreightCode">
+                          <xs:annotation>
+                            <xs:documentation>Код груза по ЕТ СНГ</xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" use="required" type="ecat:TSimpleCodeMod11"/>
+                          </xs:complexType>
+                        </xs:element>
+                        <xs:element name="contFreightName">
+                          <xs:annotation>
+                            <xs:documentation>Наименование (до 150 символов)</xs:documentation>
+                          </xs:annotation>
+                          <xs:complexType>
+                            <xs:attribute name="value" use="required" type="xs:string"/>
+                          </xs:complexType>
+                        </xs:element>
+                      </xs:sequence>
+                    </xs:complexType>
+
+                  </xs:element>
+
+
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTypeID" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Род вагона (ID по НСИ – WAG_TYPE) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTypeCode" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Код рода вагона  </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carNumber">
+              <xs:annotation>
+                <xs:documentation>Номер вагона </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String20Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerCountryCode" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Код страны собственника </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TCountryType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerCountryName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование страны собственника</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:string"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerTypeID" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Тип собственности (ID по НСИ - COMMON, тип 7) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerTypeName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование типа собственности</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerId" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ИД организации-собственника</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerOKPO" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ОКПО организации-собственника</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TStringOKPO"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carOwnerName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование организации-собственника</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTonnage" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Грузопод. вагона. (т) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carAxles" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Кол-во осей </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carVolume" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Объем кузова</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:int"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carWeightDep" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Масса тары ц (с бруса) </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TWeight"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carWeightGross" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Массы в кг: брутто</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TWeight"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carWeightNet" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Массы в кг: нетто</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TWeight"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carRolls" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Ролики</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:byte"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carLength" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Длина по осям сцепления автосцепок </xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="xs:string"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carCSL" maxOccurs="unbounded" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ЗПУ</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="sealTypeID">
+                    <xs:annotation>
+                      <xs:documentation>Тип ЗПУ (ID по INV_SEAL_TYPE) </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:IDShortPosType"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealTypeName">
+                    <xs:annotation>
+                      <xs:documentation>Наименование типа ЗПУ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String40Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealMarks" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Знаки</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String20Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealQuantity" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Количество</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:int"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealYear" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Год изготовления </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:int"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealOwnerTypeID" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Тип собственности ЗПУ (ID по НСИ - COMMON, тип 150) </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:Positive3"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealOwnerTypeName" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Наименование типа собственности ЗПУ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:String255Type"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealRailwayID" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Ж/д ЗПУ (ID по RAILWAY) </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="ecat:Positive3"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealRailwayCode" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Код Ж/д ЗПУ </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:string"/>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="sealRailwayName" minOccurs="0">
+                    <xs:annotation>
+                      <xs:documentation>Наименование Ж/д ЗПУ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                      <xs:attribute name="value" type="xs:string"/>
+                    </xs:complexType>
+                  </xs:element>
+
+                </xs:sequence>
+              </xs:complexType>
+
+            </xs:element>
+            <xs:element name="carTenantID" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ИД организации-Арендатора вагона</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTenantOKPO" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>ОКПО организации-Арендатора вагона</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TStringOKPO"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="carTenantName" minOccurs="0">
+              <xs:annotation>
+                <xs:documentation>Наименование организации-Арендатора вагона</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="ExitStationCode">
+              <xs:annotation>
+                <xs:documentation>Выходная пограничная станция - Код</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TSimpleCodeMod11"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="LoadingOrgID">
+              <xs:annotation>
+                <xs:documentation>Идентификатор организации - организатор погрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="LoadingOrgOKPO">
+              <xs:annotation>
+                <xs:documentation>ОКПО организации - организатор погрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TStringOKPO"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="LoadingOrgName">
+              <xs:annotation>
+                <xs:documentation>Наименование организации - организатор погрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="UnloadRespID">
+              <xs:annotation>
+                <xs:documentation>Идентификатор организации - организатор выгрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="UnloadRespOKPO">
+              <xs:annotation>
+                <xs:documentation>ОКПО организации - организатор выгрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:TStringOKPO"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element minOccurs="0" name="UnloadRespName">
+              <xs:annotation>
+                <xs:documentation>Наименование организации - организатор выгрузки</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:String255Type"/>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

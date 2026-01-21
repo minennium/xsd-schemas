@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getClientContract">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в АС ЭТРАН для получения списка договоров Клиента.
+</xs:documentation>
+        </xs:annotation>
+    </xs:element>
+    <xs:element name="getClientContractReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getClientContract.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+
+                        <xs:element name="Doc" maxOccurs="unbounded" minOccurs="0">
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DocID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор договора</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocNum" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер договора</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocTypeID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Тип договора (PCTYPE_ID по таблице PC_TYPE)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocTypeName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование типа документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ReasonID" type="ecat:IDShortPosType"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор причины перевозки на особых условиях (REASON_ID по НСИ REASONS) , для типа договора ИД=13</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ReasonName" minOccurs="0"
+                                        type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование причины (SHORTNAME по НСИ REASONS)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="StateID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="StateName" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование состояния</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="MPSOrgID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор организации РЖД</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="MPSOrgName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование организации РЖД</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="PC_OrgID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор оргаинзации Клиента</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="PC_OrgName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование оргаинзации Клиента</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DateBegin" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата вступления договора в действие</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DateEnd" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата окончания действия договора</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DateSign" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата подписания договора</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DateSuspend" type="ecat:DateType"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата приостановки договора</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

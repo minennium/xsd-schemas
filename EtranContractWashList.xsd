@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getContractWashList">
+        <xs:annotation>
+            <xs:documentation>Запрос списка договоров, доступных для выбора в накладной при заполнении прилагаемого документа «Договор на промывку» . Для выполнения запроса требуется полномочие на предъявление накладной.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="SenderID" type="xs:long">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации
+                            грузоотправителя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="WagNum" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер вагона</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="DogDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата на которую действует договор (по умолчанию
+                            текущая)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RecipID" type="xs:long">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор грузополучателя(ПУЖТ)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ToStationCode" type="ecat:TSimpleCodeMod11">
+                    <xs:annotation>
+                        <xs:documentation>Код станции назначения (ST_CODE по НСИ
+                            STATION)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getContractWashListReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getContractWashList</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="Doc">
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DocID" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор договора в АС ЭТРАН</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocNum" type="ecat:String50Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер договора в АС ЭТРАН</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocDate" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата договора (Для договора КТО – дата создания, для договора на оказание услуг по промывке вагонов – дата регистрации)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocTypeID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор типа документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocTypeName" type="ecat:String100Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование типа документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocStateID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния договора</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocStateName" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование состояния договора</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocDateBegin" minOccurs="0"
+                                        type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата начала действия договора (формируется только для договора на оказание услуг по промывке вагонов)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocDateEnd" minOccurs="0" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата окончания действия договора (формируется только для договора на оказание услуг по промывке вагонов).</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+
+
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:tns="http://suitability.sap.to.etran.rzd/"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://suitability.sap.to.etran.rzd/" elementFormDefault="qualified"
+    attributeFormDefault="unqualified" version="1.0">
+    <xs:element name="getKtiWagonRequest" type="tns:getKtiWagonRequestType"/>
+    <xs:element name="getKtiWagonResponse" type="tns:getKtiWagonResponseType"/>
+    <xs:element name="Fault" type="tns:FaultType"/>
+    <xs:complexType name="getKtiWagonRequestType">
+        <xs:sequence>
+            <xs:element name="wagons" type="tns:WagonsType">
+                <xs:annotation>
+                    <xs:documentation>Вагоны</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:sequence minOccurs="0">
+                <xs:element name="dtBegin" type="xs:dateTime">
+                    <xs:annotation>
+                        <xs:documentation>Начало периода </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="dtEnd" type="xs:dateTime">
+                    <xs:annotation>
+                        <xs:documentation>Конец периода</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+            <xs:element name="ridgeWidth" type="xs:integer" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>к отдаче все сведения по вагону, в которых на момент измерения КТИ толщина гребня менее указанного значения</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="WagonsType">
+        <xs:sequence>
+            <xs:element name="wagonNumber" type="xs:integer" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="getKtiWagonResponseType">
+        <xs:sequence>
+            <xs:element name="wagon" type="tns:WagonType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="WagonType">
+        <xs:sequence>
+            <xs:element name="invNum" type="xs:integer">
+                <xs:annotation>
+                    <xs:documentation>Номер вагона</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="dt" type="xs:dateTime" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Дата и время прохода устройства</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="road" type="xs:string" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Дорога</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="prevEsr" type="xs:string" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Предыдущая станция</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="nextEsr" type="xs:string" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Следующая станция</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ridgeWidthMin" type="xs:decimal" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Мин значение толщины гребня на вагоне</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="thickRimMin" type="xs:decimal" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Мин значение толщины обода</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="axis" type="tns:AxisType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="AxisType">
+        <xs:sequence>
+            <xs:element name="numAxis" type="xs:integer" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Номер оси в вагоне</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ridgeWidthLeft" type="xs:decimal" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>толщина гребня слева</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ridgeWidthRight" type="xs:decimal" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>толщина гребня справа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="thickRimLeft" type="xs:decimal" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Толщина обода слева</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="thickRimRight" type="xs:decimal" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Толщина обода справа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="FaultType">
+        <xs:sequence>
+            <xs:element name="faultcode" type="xs:string"/>
+            <xs:element name="faultstring" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+</xs:schema>

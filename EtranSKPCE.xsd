@@ -1,0 +1,1661 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="setSKPCEmonth">
+        <xs:annotation>
+            <xs:documentation>Запрос передачи данных Наряд-заказа ГЭ на месяц в вагонах клиентами </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="OrgID" type="xs:int" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации клиента Значение по умолчанию - ИД организации пользователя, выполняющего запрос</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SKPCEOrderMonth" type="ecat:MonthYearType" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Месяц и год Наряд-заказа ГЭ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OrderDataCE" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation>Данные Наряд-заказа ГЭ на месяц </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:choice>
+                                <xs:choice>
+                                    <xs:element name="transCntrCE_ID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="transCntrCE_Num" type="ecat:String100Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:choice>
+                                <xs:element name="PetitionEDID" type="xs:long">
+                                    <xs:annotation>
+                                        <xs:documentation>Идентификатор заявления о присоединении к единому договору</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                            </xs:choice>
+                            <xs:element name="Action" type="xs:int" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Признак действия со строкой.
+                                        0 - Добавление новой строки (значение по умолчанию)
+                                        1 - Изменение строки наряд заказа (используется совместно с ) 
+                                        2 - Удаление строки наряд заказа (используется совместно с )</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="CE_OrderStringID" type="xs:int" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор строки Наряд-заказа ГЭ на месяц (из getSKPCEmonthReply), обязательный для проведения изменения или удаления (Action 1,2) </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="DepartureInf" maxOccurs="unbounded" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Данные по отправлению вагонов по услуге «Грузовой экспресс» </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:choice>
+                                            <xs:annotation>
+                                                <xs:documentation>Рекомендовано использовать graph_id для точного определения записи нитки </xs:documentation>
+                                            </xs:annotation>
+                                            <xs:choice>
+                                                <xs:element name="Id_Nit" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ИД нитки графика. </xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="graph_id" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер распоряжения - Идентификатор нитки (ЭТРАН)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:choice>
+                                            <xs:element name="ClaimExpressID" type="xs:long">
+                                                <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявки на услугу Грузовой экспресс (указывается только если передан PetitionEDID). Не обрабатывается при указании transCntrCE_ID или transCntrCE_Num</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                        </xs:choice>
+                                        <xs:element name="DepartDate" type="ecat:DateType">
+                                            <xs:annotation>
+                                                <xs:documentation>Плановый день месяца отправления.</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="WagCount" type="xs:int">
+                                            <xs:annotation>
+                                                <xs:documentation>Количество вагонов к отправлению в плановый день месяца</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setSKPCEmonthReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос передачи Наряд-заказа ГЭ на месяц клиентами </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+
+
+                        <xs:element name="OrgID" type="xs:int" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор клиента.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="OrgOKPOCode" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО Клиента</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OrgName" type="ecat:String255Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Наименование клиента.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="SKPCEOrderMonth" type="ecat:MonthYearType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Месяц и год Наряд-заказа ГЭ на месяц</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="OrderCE_ROW">
+                            <xs:annotation>
+                                <xs:documentation>Строка данных Наряд-заказа ГЭ на месяц</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+
+                                    <xs:element name="CE_OrderStringID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор строки Наряд-заказа ГЭ на месяц </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:choice>
+                                        <xs:sequence>
+                                            <xs:element name="transCntrCE_ID" type="xs:int">
+                                                <xs:annotation>
+                                                  <xs:documentation>Идентификатор договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                            <xs:element name="transCntrCE_Num"
+                                                type="ecat:String100Type">
+                                                <xs:annotation>
+                                                  <xs:documentation>Номер договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                        </xs:sequence>
+                                        <xs:sequence>
+                                            <xs:element name="PetitionEDID" type="xs:long">
+                                                <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявления о присоединении к единому договору</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                            <xs:element name="PetitionToEDNum"
+                                                type="ecat:String50Type">
+                                                <xs:annotation>
+                                                  <xs:documentation>Номер заявления</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:choice>
+                                    <xs:element name="OrderFromRWID" type="ecat:TRailwayType">
+                                        <xs:annotation>
+                                            <xs:documentation>Код дороги отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderFromRWName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование дороги отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SenderID" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор грузоотправителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SenderOKPO" type="ecat:TStringOKPO"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>ОКПО грузоотправителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SenderName" type="ecat:String255Type"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование грузоотправителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipID" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор грузополучателя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipOKPO" type="ecat:TStringOKPO"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>ОКПО грузополучателя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipName" type="ecat:String255Type"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование грузополучателя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="GgNumber" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер группы груза по НСИ SUM_FREIGHT.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="GgName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование группы груза.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderPogrStationCode"
+                                        type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции погрузки.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderPogrStationName"
+                                        type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции погрузки.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderFromStationCode"
+                                        type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции отправления ГЭ.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderFromStationName"
+                                        type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции отправления ГЭ.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RasfStationCode" type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RasfStationName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderRasfRWID" type="ecat:TRailwayType"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Код дороги расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderRasfRWName" type="ecat:String255Type"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование дороги расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="planWagsAmount" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Суммарное плановое количество вагонов по нитке графика за месяц. </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="trainNum" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер поезда.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DepartTime" type="ecat:TimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Время отправления.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DepartureInf" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные по планируемому количеству отправляемых вагонов по дням месяца</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Id_Nit" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ИД нитки графика. </xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="DepartDate" type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Плановый день месяца отправления.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagCount" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Планируемое количество вагонов к отправлению</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:choice>
+                                                  <xs:element name="graph_id" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер распоряжения - Идентификатор нитки (ЭТРАН)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:sequence>
+                                                  <xs:element name="ClaimExpressID" type="xs:long"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявки на услугу грузовой экспресс </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="ClaimExpressNum"
+                                                  type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер заявки на услугу грузовой экспресс</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                </xs:choice>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+
+
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSKPCEmonth">
+        <xs:annotation>
+            <xs:documentation>Запрос данных Наряд-заказа ГЭ на месяц </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="OrgID" type="xs:int" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации клиента. Значения по умолчанию - ИД организации пользователя, выполняющего запрос.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SKPCEOrderMonth" type="ecat:MonthYearType">
+                    <xs:annotation>
+                        <xs:documentation>Месяц и год Наряд-заказа ГЭ на месяц</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSKPOCEmonthReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getSKPCEmonth</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="OrgID" type="xs:int" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор клиента.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="OrgOKPOCode" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО Клиента</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OrgName" type="ecat:String255Type" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Наименование клиента.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="SKPCEOrderMonth" type="ecat:MonthYearType" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Месяц и год Наряд-заказа ГЭ на месяц</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="SKPCEmonthData" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Данные Наряд-заказа ГЭ на месяц </xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="idStr_CE" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор строки месячного плана отправления ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:choice>
+                                        <xs:sequence>
+                                            <xs:element name="transCntrCE_ID" type="xs:int">
+                                                <xs:annotation>
+                                                  <xs:documentation>Идентификатор договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                            <xs:element name="transCntrCE_Num"
+                                                type="ecat:String100Type">
+                                                <xs:annotation>
+                                                  <xs:documentation>Номер договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                        </xs:sequence>
+                                        <xs:sequence>
+                                            <xs:element name="PetitionEDID" type="xs:long">
+                                                <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявления о присоединении к единому договору</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                            <xs:element name="PetitionToEDNum"
+                                                type="ecat:String50Type">
+                                                <xs:annotation>
+                                                  <xs:documentation>Номер заявления</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:choice>
+                                    <xs:element name="planFromRWID" type="ecat:TRailwayType">
+                                        <xs:annotation>
+                                            <xs:documentation>Код дороги отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="planFromRWName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование дороги отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SenderID" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор грузоотправителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SenderOKPO" type="ecat:TStringOKPO"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>ОКПО грузоотправителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SenderName" type="ecat:String255Type"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование грузоотправителя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipID" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор грузополучателя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipOKPO" type="ecat:TStringOKPO"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>ОКПО грузополучателя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RecipName" type="ecat:String255Type"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование грузополучателя</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="GgNumber" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер группы груза по НСИ SUM_FREIGHT.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="GgName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование группы груза.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderPogrStationCode"
+                                        type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции погрузки.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderPogrStationName"
+                                        type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции погрузки.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderFromStationCode"
+                                        type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции отправления ГЭ.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderFromStationName"
+                                        type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции отправления ГЭ.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RasfStationCode" type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RasfStationName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderRasfRWID" type="ecat:TRailwayType"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Код дороги расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OrderRasfRWName" type="ecat:String255Type"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование дороги расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="planWagsAmount" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Суммарное плановое количество вагонов по нитке графика за месяц</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="trainNum" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер поезда.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DepartTime" type="ecat:TimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Время отправления.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DepartureInf" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные по планируемому количеству отправляемых вагонов по дням месяца</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Id_Nit" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ИД нитки графика. </xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="DepartDate" type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Плановый день месяца отправления.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="WagCount" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Планируемое количество вагонов к отправлению</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:choice>
+                                                  <xs:element name="graph_id" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер распоряжения - Идентификатор нитки (ЭТРАН)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:sequence>
+                                                  <xs:element name="ClaimExpressID" type="xs:long"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявки на услугу грузовой экспресс </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="ClaimExpressNum"
+                                                  type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер заявки на услугу грузовой экспресс</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                </xs:choice>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSKPCEOrder">
+        <xs:annotation>
+            <xs:documentation>Запрос получения данных по Месячному плану отправления ГЭ </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="OrgID" type="xs:int" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации клиента – не обязателен при запросе информационными системами ОАО «РЖД». При запросе клиентом, если не указан, то  по умолчанию - ИД организации пользователя, выполняющего запрос</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="SKPCEOrderMonth" type="ecat:MonthYearType">
+                    <xs:annotation>
+                        <xs:documentation>Месяц и год Месячного плана отправления ГЭ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSKPCEOrderReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getSKPCEOrder</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+
+                        <xs:element name="MNTHROW" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Строка плана ГЭ на месяц</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="MNTHStrokaID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор группировочной строки плана</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SKPCEOrderMonth" type="ecat:MonthYearType">
+                                        <xs:annotation>
+                                            <xs:documentation>Месяц и год месячного плана отправления ГЭ </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFromRWID" type="ecat:TRailwayType">
+                                        <xs:annotation>
+                                            <xs:documentation>Код дороги отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFromRWName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование дороги отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFromStationCode"
+                                        type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции отправления ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFromStationName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции отправления ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowRasfStationCode"
+                                        type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowRasfStationName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowRasfRWID" type="ecat:TRailwayType">
+                                        <xs:annotation>
+                                            <xs:documentation>Код дороги расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowRasfRWName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование дороги расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SummTrainAmount" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Суммарное плановое количество поездов</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SummWagsAmount" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Суммарное плановое количество вагонов</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowtrainNum" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер поезда.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowDepartTime" type="ecat:TimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Время отправления.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DepartSchedule">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные по плановому количеству отправляемых поездов и вагонов по дням месяца </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+
+                                                <xs:element maxOccurs="unbounded" name="Day">
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="DepartDate" type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Плановый день месяца отправления.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="TrainCount" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество поездов к отправлению в плановый день месяца.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="WagCount" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов к отправлению в плановый день месяца. </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="PlanDateArrive"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата и время прибытия (план). </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element maxOccurs="unbounded" name="SKPCEOrderData">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные Месячного плана отправления ГЭ по организации</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="OrgID" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор клиента.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="OrgOKPOCode"
+                                                  type="ecat:TStringOKPO" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код ОКПО клиента</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="OrgName" type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование клиента.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:choice>
+                                                  <xs:sequence>
+                                                  <xs:element name="transCntrCE_ID" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="transCntrCE_Num"
+                                                  type="ecat:String100Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  <xs:sequence>
+                                                  <xs:element name="PetitionEDID" type="xs:long">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявления о присоединении к единому договору</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PetitionToEDNum"
+                                                  type="ecat:String50Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер заявления</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                </xs:choice>
+                                                <xs:element name="TEOCntrCE_UID" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Уникальный идентификатор договора по услуге ГЭ АСУ ТО. Формируется только для АСУ ТО</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="TEOCntrCE_ID"
+                                                  type="ecat:IDLongType" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор договора по услуге ГЭ АСУ ТО. Формируется только для АСУ ТО</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="DataCE_ROW"
+                                                  maxOccurs="unbounded">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Строка данных Месячного плана отправления ГЭ по договору клиента </xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+
+                                                  <xs:element name="CE_OrderStringID" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор подстроки месячного плана отправления ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrderFromRWID"
+                                                  type="ecat:TRailwayType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код дороги отправления</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrderFromRWName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование дороги отправления</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="SenderID" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор грузоотправителя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="SenderOKPO"
+                                                  type="ecat:TStringOKPO">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО Грузоотправителя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="SenderName"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование грузоотправителя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="RecipID" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор грузополучателя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="RecipOKPO"
+                                                  type="ecat:TStringOKPO">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО Грузополучателя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="RecipName"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование грузополучателя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="GgNumber" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер группы груза по НСИ SUM_FREIGHT.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="GgName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование группы груза.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrderPogrStationCode"
+                                                  type="ecat:TSimpleCodeMod11">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код станции погрузки.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrderPogrStationName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование станции погрузки.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrderFromStationCode"
+                                                  type="ecat:TSimpleCodeMod11">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код станции отправления ГЭ.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrderFromStationName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование станции отправления ГЭ.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="RasfStationCode"
+                                                  type="ecat:TSimpleCodeMod11">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код станции расформирования ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="RasfStationName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование станции расформирования ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrderRasfRWID"
+                                                  type="ecat:TRailwayType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код дороги расформирования ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrderRasfRWName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование дороги расформирования ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="planWagsAmount" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Суммарное плановое количество вагонов по нитке графика за месяц. </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="trainNum" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер поезда.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="DepartTime" type="ecat:TimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Время отправления.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="ThreadUID"
+                                                  type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер нитки. Внутренний номер нитки графика в АСУ ТО. Уникальный идентификатор. Только для АСУ ТО</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="ThreadID"
+                                                  type="ecat:IDLongType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор нитки. Внутренний номер нитки графика в АСУ ТО. Только для АСУ ТО. </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="TEOPrivCE_UID" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Уникальный идентификатор привязки договора по услуге ГЭ. Только для АСУ ТО. </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="TEOPrivCE_ID"
+                                                  type="ecat:IDLongType" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор привязки договора по услуге ГЭ. Только для АСУ ТО. </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="ClaimExpressID" type="xs:long"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявки на услугу грузовой экспресс </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="ClaimExpressNum"
+                                                  type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер заявки на услугу грузовой экспресс</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="DepartureInf"
+                                                  maxOccurs="unbounded">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Данные по плановому количеству отправляемых поездов и вагонов по дням месяца </xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+
+                                                  <xs:element name="DepartDate" type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Плановый день месяца отправления.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="WagCount" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Количество вагонов к отправлению в плановый день месяца. </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="PlanDateArrive"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата и время прибытия (план). </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSKPCE">
+        <xs:annotation>
+            <xs:documentation>Запрос данных по Суточному плану отправления поездов в рамках услуги «Грузовой экспресс» (СКП-ГЭ) </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="OrgID" type="xs:int" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации клиента. Значения по умолчанию - ИД организации пользователя, выполняющего запрос.
+                            Не обязателен при запросе информационными системами ОАО "РЖД", в этом случае возвращаются данные по всем клиентам.
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ClpDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Отчётная дата суточного плана ГЭ.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSKPCEReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getSKPCE
+            </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DAYROW" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Строка суточного плана ГЭ</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DayStrID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор группировочной строки суточного плана</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ClpDate" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Отчётная дата суточного плана ГЭ.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFromRWID" type="ecat:TRailwayType">
+                                        <xs:annotation>
+                                            <xs:documentation>Код дороги отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFromRWName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование дороги отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFromStationCode"
+                                        type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции отправления ГЭ.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFromStationName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции отправления ГЭ.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowRasfStationCode"
+                                        type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowRasfStationName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowRasfRWID" type="ecat:TRailwayType">
+                                        <xs:annotation>
+                                            <xs:documentation>Код дороги расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowRasfRWName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование дороги расформирования ГЭ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowTrainNum" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер поезда(план).</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowTrainAmount" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Планируемое количество поездов</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowWagsAmount" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Планируемое количество вагонов</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="rowSoglTrains" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Согласованное количество поездов</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="rowSoglWags" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Согласованное количество вагонов</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFactTrainNum" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер поезда - факт по отправлению</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFactTrainIndex" type="ecat:String20Type"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Индекс поезда по факту отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="rowFactDepartTIme"
+                                        type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Фактические дата и время отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="rowFactWagsAmount" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Фактическое количество вагонов отправлено</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="rowFactDelayTime"
+                                        type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation>Величина отклонения от времени по графику</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="SKPCEData" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные Суточного плана отправления в рамках услуги «Грузовой экспресс» (СКП-ГЭ) по организации </xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="OrgID" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор организации клиента.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="OrgOKPOCode"
+                                                  type="ecat:TStringOKPO" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код ОКПО клиента</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="OrgName" type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование клиента.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:choice>
+                                                  <xs:sequence>
+                                                  <xs:element name="transCntrCE_ID" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="transCntrCE_Num"
+                                                  type="ecat:String100Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  <xs:sequence>
+                                                  <xs:element name="PetitionEDID" type="xs:long">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявления о присоединении к единому договору</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PetitionToEDNum"
+                                                  type="ecat:String50Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер заявления</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                </xs:choice>
+                                                <xs:element name="DataPerDayCE"
+                                                  maxOccurs="unbounded" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Строка данных Суточного плана ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="planStringDayID_CE"
+                                                  type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор подстроки суточного плана.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="contractRouteUID"
+                                                  type="ecat:IDLongType" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Уид договорной привязки. Формируется только для АСУ ТО.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="planFromRWID"
+                                                  type="ecat:TRailwayType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код дороги отправления.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="planFromRWName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование дороги отправления.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="SenderID" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор грузоотправителя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="SenderOKPO"
+                                                  type="ecat:TStringOKPO">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО грузоотправителя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="SenderName"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование грузоотправителя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="RecipID"
+                                                  type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор грузополучателя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="RecipOKPO"
+                                                  type="ecat:TStringOKPO">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО грузополучателя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="RecipName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование грузополучателя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="GgNumber" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер группы груза по НСИ SUM_FREIGHT.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="GgName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование группы груза.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanPogrStationCode"
+                                                  type="ecat:TSimpleCodeMod11">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код станции погрузки.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanPogrStationName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование станции погрузки.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanFromStationCode"
+                                                  type="ecat:TSimpleCodeMod11">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код станции отправления ГЭ.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanFromStationName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование станции отправления ГЭ.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanRasfStationCode"
+                                                  type="ecat:TSimpleCodeMod11">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код станции расформирования ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanRasfStationName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование станции расформирования ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanRasfRWID"
+                                                  type="ecat:TRailwayType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код дороги расформирования ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanRasfRWName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование дороги расформирования ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Id_Nit" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор договорной нитки</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="trainNum" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер поезда(план).</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+
+                                                  <xs:element name="PlanDateDepart"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата и время отправления (план).</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanDateArrive"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата и время прибытия (план)..</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PlanWagsAmount" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Планируемое количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="SoglWags"
+                                                  type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Согласованное количество вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="FactTrainNum" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер поезда - факт по отправлению</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="FactTrainIndex"
+                                                  type="ecat:String20Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Индекс поезда по факту отправления</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="CarCountTrain" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Отправлено вагонов</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="PlanTrain"
+                                                  type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Подтверждение отправления поездов с учетом согласования РЖД. Формируется только для АСУ ТО</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="FactDepartTIme"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Фактические дата и время отправления</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="FactDelayTime"
+                                                  type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Величина отклонения от времени по графику</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="ClaimExpressID" type="xs:long"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор заявки на услугу грузовой экспресс </xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="ClaimExpressNum"
+                                                  type="ecat:String20Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер заявки на услугу грузовой экспресс</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getThreadListSKPCE">
+        <xs:annotation>
+            <xs:documentation>Запрос списка действующих ниток графика из договора на оказание услуги «Грузовой экпресс».</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="OrgID" type="xs:int" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации клиента Значение по умолчанию - ИД организации пользователя, выполняющего запрос</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+
+                <xs:choice minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Если не указан, то возвращаются данные по всем действующим договорам клиента</xs:documentation>
+                    </xs:annotation>
+                    <xs:element name="transCntrCE_ID" type="xs:int">
+                        <xs:annotation>
+                            <xs:documentation>Идентификатор договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="transCntrCE_Num" type="ecat:String100Type">
+                        <xs:annotation>
+                            <xs:documentation>Номер договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:choice>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getThreadListSKPCEReply">
+        <xs:annotation>
+            <xs:documentation>Cписок действующих ниток графика из договора на оказание услуги «Грузовой экпресс». Ответ на запрос getThreadListSKPCE</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="ThreadList">
+                            <xs:annotation>
+                                <xs:documentation>Список ниток графика по договору Клиента</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="OrgID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор организации клиента Значение по умолчанию - ИД организации пользователя, выполняющего запрос</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="transCntrCE_ID" type="xs:int" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="transCntrCE_Num" type="ecat:String100Type"
+                                        minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер договора на оказание услуги «Грузовой экспресс».</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element maxOccurs="unbounded" minOccurs="0" name="ThreadROW">
+                                        <xs:annotation>
+                                            <xs:documentation>Одна запись нитки графика по договору</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="Thread_ID" type="ecat:IDLongType"
+                                                  minOccurs="1">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ИД нитки графика. </xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+
+                                                <xs:element name="trainNum" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер поезда.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ThrDateBegin"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата начала действия нитки</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ThrDateEnd"
+                                                  type="ecat:DateTimeType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата окончания действия нитки</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="isGruzh" type="ecat:IDLongType"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Вид маршрута 1- груженый
+                                                            0 - порожний</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="SenderID" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор грузоотправителя</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="SenderOKPO"
+                                                  type="ecat:TStringOKPO" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО грузоотправителя</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="SenderName"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование грузоотправителя</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="RecipID" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор грузополучателя</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="RecipOKPO" type="ecat:TStringOKPO"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ОКПО грузополучателя</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="RecipName"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование грузополучателя</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="ColWags"
+                                                  type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Длина поезда в вагонах</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="GgNumber" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер группы груза по НСИ SUM_FREIGHT.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="GgName" type="ecat:String255Type"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование группы груза.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ThrPogrStationCode"
+                                                  type="ecat:TSimpleCodeMod11" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код станции погрузки.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ThrPogrStationName"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование станции погрузки.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ThrOporStationCode"
+                                                  type="ecat:TSimpleCodeMod11">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код опорной станции ГЭ.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ThrOporStationName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование опорной станции ГЭ.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ThrToStationCode"
+                                                  type="ecat:TSimpleCodeMod11">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Код станции назначения ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ThrToStationName"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование станции назначения ГЭ</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="DepartTime" type="ecat:TimeType"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Время отправления поезда с опорной станции</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="isCombined"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Совместное использование (0-нет, 1- да)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="graph_id" type="xs:int">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер распоряжения - Идентификатор нитки (ЭТРАН)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

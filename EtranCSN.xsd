@@ -1,0 +1,681 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО. Согласие на отстой вагонов</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="getCSN">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных Согласия на отстой вагонов. В ответ АС Этран возвращает getCSNReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="CSNID" type="ecat:IDLongType" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="useMod11" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Получение 6-значных кодов в ответе</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="useCapacity">
+                    <xs:annotation>
+                        <xs:documentation>Формировать данные рассчета вместимости ПНП
+Без указания флага в запросе , в ответе  не формируется блок PPCapacity</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getCSNReply">
+        <xs:annotation>
+            <xs:documentation>Данные Согласия на отстой вагонов. Ответ на запрос getCSN</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+
+                        <xs:element name="CSNID" type="ecat:IDLongType" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocNumber" type="ecat:String255Type" maxOccurs="1"
+                            minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="SIDING_OWN" type="xs:int" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Владелец п/п</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="OrgNameOwn" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование владельца п/п</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CLORG" type="xs:int" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Владелец (отправитель) вагонов</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="OrgNameClient" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Владелец (отправитель) вагонов (наименование)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DATE_FROM" type="ecat:DateType" maxOccurs="1"
+                            minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Начало отстоя</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DATE_TO" type="ecat:DateType" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Окончание отстоя</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DATE_EXPIRE" type="ecat:DateType" maxOccurs="1"
+                            minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания действия согласия</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="STATION" type="ecat:TSimpleCodeMod11" maxOccurs="1"
+                            minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Станция примыкания - код</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="WAG_COUNT" type="ecat:IDLongType" maxOccurs="1"
+                            minOccurs="1" form="qualified">
+                            <xs:annotation>
+                                <xs:documentation>Количество вагонов</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="NeedForECP" type="xs:int" maxOccurs="1" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.) </xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="csnPcalDocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ИД договора ЭП</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="csnPcalDocNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер договора ЭП</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="csnPcalClientID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ИД организации Получателя вагонов</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="csnPcalClienOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации Получателя вагонов</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="csnPcalClientINN" type="ecat:inn">
+                            <xs:annotation>
+                                <xs:documentation>ИНН организации Получателя вагонов</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="csnPcalClientName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации Получателя вагонов</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="csnDocDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата согласия</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="PPCapacity">
+                            <xs:annotation>
+                                <xs:documentation>Расчет вместимости ПНП</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="requestDate" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные актуальны на дату </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="EsvPnp" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные о свободной емкости (Есв пнп) определяются по следующей формуле:
+Есв пнп = Епнп – Рпнп– ОФпнп + Кпнп</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="EPNPWags" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Общее предельно допустимое количество вагонов на путях отстоя ПНП ежесуточно (по договору ЭП), ваг. (Епнп) </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RPNPWags" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Количество вагонов, размещенных в отстое на данном ПНП на текущий момент времени, ваг. (Рпнп)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OFPNPWags" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Количество вагонов в пути следования с отметкой «в отстой на собственных путях» на данный ПНП, ваг. (ОФпнп)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="KPNPWags" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные о количестве выведенных вагонов из отстоя, ваг. (Кпнп)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CSNAssent">
+        <xs:annotation>
+            <xs:documentation>Запрос создания Согласия на отстой вагонов</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="frontEndId" maxOccurs="1" minOccurs="0" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Клиентский идентификатор передаваемого запроса. Служит для предотвращения дублирования документа при повторном запросе, в случае, когда на выполнение первоначального запроса был получен ответ ошибки связи (ошибка с кодом 100).
+Если первоначальный запрос был выполнен, а вследствие ошибки с кодом 100 результат запроса не вернулся пользователю, то при повторном запросе с таким же клиентским идентификатором пользователю будет возвращен результат предыдущего запроса. Если при первоначальном запросе документ не был создан -  при повторном запросе документ будет создан, пользователю вернется результат повторного запроса. Если запрос прошел успешно - то данный клиентский идентификатор считается использованным и не должно быть его использование в других запросах 
+</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="SIDING_OWN" type="ecat:IDLongType" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Владелец п/п  - идентификатор ПУЖТ.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="CLORG" type="ecat:IDLongType" maxOccurs="1" minOccurs="0"
+                    form="qualified">
+                    <xs:annotation>
+                        <xs:documentation>Владелец (отправитель) вагонов - идентификатор ПУЖТ.
+Необязательный параметр, значение по умолчанию - ИД организации, выполняющей запрос.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DATE_FROM" type="ecat:DateType" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Начало отстоя</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DATE_TO" type="ecat:DateType" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Окончание отстоя</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DATE_EXPIRE" type="ecat:DateType" maxOccurs="1" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания действия согласия</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="STATION" type="ecat:TSimpleCodeMod11" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Станция примыкания - код ЕСР</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="WAG_COUNT" type="ecat:IDLongType" maxOccurs="1" minOccurs="1"
+                    form="qualified">
+                    <xs:annotation>
+                        <xs:documentation>Количество вагонов</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="csnPcalDocID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>ИД договора ЭП</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+
+                <xs:element minOccurs="0" name="csnPcalClientID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>ИД организации Получателя вагонов</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CSNAssentReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос CSNAssent</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="frontEndId" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Клиентский идентификатор передаваемого запроса. Служит для предотвращения дублирования документа при повторном запросе, в случае, когда на выполнение первоначального запроса был получен ответ ошибки связи (ошибка с кодом 100).
+Если первоначальный запрос был выполнен, а вследствие ошибки с кодом 100 результат запроса не вернулся пользователю, то при повторном запросе с таким же клиентским идентификатором пользователю будет возвращен результат предыдущего запроса. Если при первоначальном запросе документ не был создан -  при повторном запросе документ будет создан, пользователю вернется результат повторного запроса. Если запрос прошел успешно - то данный клиентский идентификатор считается использованным и не должно быть его использование в других запросах 
+</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="CSNID" type="ecat:IDLongType" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocNumber" type="ecat:String255Type" maxOccurs="1"
+                            minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Номер документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="SIDING_OWN" type="TOrganization" maxOccurs="1"
+                            minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Владелец п/п</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="CLORG" type="TOrganization" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Владелец (отправитель) вагонов</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DATE_FROM" type="ecat:DateType" maxOccurs="1"
+                            minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Начало отстоя</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DATE_TO" type="ecat:DateType" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Окончание отстоя</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DATE_EXPIRE" type="ecat:DateType" maxOccurs="1"
+                            minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания действия согласия</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="STATION" type="TStation" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Станция примыкания</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="WAG_COUNT" type="ecat:IDLongType" maxOccurs="1"
+                            minOccurs="1" form="qualified">
+                            <xs:annotation>
+                                <xs:documentation>Количество вагонов</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="NeedForECP" type="xs:int" maxOccurs="1" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.) </xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="csnPcalDocID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ИД договора ЭП</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="csnPcalDocNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер договора ЭП</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="csnPcalClientID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ИД организации Получателя вагонов</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="csnPcalClienOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации Получателя вагонов</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="csnPcalClientINN" type="ecat:inn">
+                            <xs:annotation>
+                                <xs:documentation>ИНН организации Получателя вагонов</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="csnPcalClientName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации Получателя вагонов</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="csnDocDate" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата согласия</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="PPCapacity">
+                            <xs:annotation>
+                                <xs:documentation>Расчет вместимости ПНП</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="requestDate" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные актуальны на дату </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="EsvPnp" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные о свободной емкости (Есв пнп) определяются по следующей формуле:
+                                                Есв пнп = Епнп – Рпнп– ОФпнп + Кпнп</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="EPNPWags" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Общее предельно допустимое количество вагонов на путях отстоя ПНП ежесуточно (по договору ЭП), ваг. (Епнп) </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="RPNPWags" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Количество вагонов, размещенных в отстое на данном ПНП на текущий момент времени, ваг. (Рпнп)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="OFPNPWags" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Количество вагонов в пути следования с отметкой «в отстой на собственных путях» на данный ПНП, ваг. (ОФпнп)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="KPNPWags" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Данные о количестве выведенных вагонов из отстоя, ваг. (Кпнп)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CSNSpoil">
+        <xs:annotation>
+            <xs:documentation>Запрос порчи Согласия на отстой вагонов</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="CSNID" type="ecat:IDLongType" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CSNSpoilReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос CSNSpoil</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="CSNID" type="ecat:IDLongType" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocState" type="ecat:String40Type">
+                            <xs:annotation>
+                                <xs:documentation>Состояние документа</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="SIDING_OWN" type="TOrganization" maxOccurs="1"
+                            minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Владелец п/п</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="CLORG" type="TOrganization" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Владелец (отправитель) вагонов</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DATE_FROM" type="ecat:DateType" maxOccurs="1"
+                            minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Начало отстоя</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="DATE_TO" type="ecat:DateType" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Окончание отстоя</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="STATION" type="TStation" maxOccurs="1" minOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Станция примыкания</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="WAG_COUNT" type="ecat:IDLongType" maxOccurs="1"
+                            minOccurs="1" form="qualified">
+                            <xs:annotation>
+                                <xs:documentation>Количество вагонов</xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                        <xs:element name="NeedForECP" type="xs:int" maxOccurs="1" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.) </xs:documentation>
+                            </xs:annotation>
+
+                        </xs:element>
+                    </xs:sequence>
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CSNStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списка Согласий на отстой вагонов. Рекомендуется запрашивать данные за период не более 1 часа. В ответ АС Этран возвращает CSNStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" type="ecat:DateTimeType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="OperId" type="ecat:IDLongType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CSNStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос CSNStatus.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="CSN" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CSN">
+        <xs:annotation>
+            <xs:documentation>Одна запись Согласия на отстой вагонов</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocNumber" type="ecat:String255Type" maxOccurs="1" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номер документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата создания документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocState" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NeedForECP" maxOccurs="1" minOccurs="0" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.) </xs:documentation>
+                    </xs:annotation>
+
+                </xs:element>
+                <xs:element name="csnDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата согласия</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

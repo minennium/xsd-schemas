@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getCFPRef">
+        <xs:annotation>
+            <xs:documentation>Запрос АСУ ГО справки по углеродному следу</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:sequence>
+                    <xs:annotation>
+                        <xs:documentation>Блок с данными, содержащими отчетный период, обязательно должен быть заполнен, или по дате приема груза к перевозке, или по раскредитованию, период не более 31 дня</xs:documentation>
+                    </xs:annotation>
+                    <xs:sequence>
+                        <xs:annotation>
+                            <xs:documentation>Фильтр по дате приема груза к перевозке</xs:documentation>
+                        </xs:annotation>
+                        <xs:element name="FromDatePriem" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала периода по дате приема груза к перевозке</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToDatePriem" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания периода по дате приема груза к перевозке</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                    <xs:sequence>
+                        <xs:annotation>
+                            <xs:documentation>Фильтр по дате раскредитования</xs:documentation>
+                        </xs:annotation>
+                        <xs:element name="FromDateRaskr" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала периода по дате раскредитования</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ToDateRaskr" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания периода по дате раскредитования</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:sequence>
+                <xs:sequence minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дополнительные параметры</xs:documentation>
+                    </xs:annotation>
+                    <xs:element name="STCodeFrom" minOccurs="0" type="ecat:TSimpleCodeMod11">
+                        <xs:annotation>
+                            <xs:documentation>Код станции отправления</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="STCodeTo" minOccurs="0" type="ecat:TSimpleCodeMod11">
+                        <xs:annotation>
+                            <xs:documentation>Код станции назначения</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="FRCodeETSNG" minOccurs="0" type="ecat:TSimpleCodeMod11">
+                        <xs:annotation>
+                            <xs:documentation>Код груза ЕТСНГ</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="NOM_NAK" minOccurs="0" type="ecat:String20Type">
+                        <xs:annotation>
+                            <xs:documentation>Номер накладной</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:sequence>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getCFPRefReply">
+        <xs:annotation>
+            <xs:documentation>Данные справки по углеродному следу, ответ на запрос getCFPRef</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+
+                    <xs:sequence>
+                        <xs:element name="DateReport" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата и время получения данных справки</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Row" maxOccurs="unbounded" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Строка данных справки</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DOC_ID" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор накладной</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NOM_NAK" type="ecat:String20Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер накладной</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="FRCodeETSNG" type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код груза ЕТСНГ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="FRNameETSNG" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование груза ЕТСНГ</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="CountWag" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Количество вагонов</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="WagList">
+                                        <xs:annotation>
+                                            <xs:documentation>Список вагонов</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element maxOccurs="unbounded" name="WagNum">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер вагона</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                    <xs:element name="STCodeFrom" type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="STNameFrom" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции отправления</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="STCodeTo" type="ecat:TSimpleCodeMod11">
+                                        <xs:annotation>
+                                            <xs:documentation>Код станции назначения</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="STNameTo" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование станции назначения</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="Dist" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Общее расстояние, км</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DatePriem" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата приема груза к перевозке</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DateRaskr" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата раскредитования</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="EmiVol" type="xs:float">
+                                        <xs:annotation>
+                                            <xs:documentation>Общий объем выбросов CO2 от перевозки по маршруту следования груза, т СО2</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

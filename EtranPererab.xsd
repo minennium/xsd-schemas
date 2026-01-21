@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories" schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - внешнее АСУ. Справочник данных перерабатывающих способностей подъездных путей.</xs:documentation>
+    </xs:annotation>
+    
+    <xs:element name="GETSTPERERABASSZI">
+        <xs:annotation>
+            <xs:documentation>Запрос данных перерабатывающих способностей подъездных путей. В ответ АС Этран возвращает GETSTPERERABASSZIREPLAY</xs:documentation>
+        </xs:annotation>
+    </xs:element>
+    
+    <xs:element name="GETSTPERERABASSZIREPLAY">
+        <xs:annotation>
+            <xs:documentation>Данные перерабатывающих способностей подъездных путей. Ответ на запрос GETSTPERERABASSZI</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="ROW" minOccurs="0" maxOccurs="unbounded">
+                        </xs:element>          
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    
+    <xs:element name="ROW">
+        <xs:annotation>
+            <xs:documentation> Одна строка в справочнике</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>   
+            <xs:sequence>
+                <xs:element name="KodECP" type="ecat:TSimpleCode" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Код ЕСР станции.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="KodOKPOSobstPP" type="ecat:TString8" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Код ОКПО владельца путей необщего пользования.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="KodOKPOGruzOtpr" type="ecat:TString8" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Код ОКПО грузоотправителя.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="MaxPererab" type="ecat:IDShortPosType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Мощность переработки (ваг/сутки).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="KodGruzNMKL" type="ecat:Positive3" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Группа груза.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="KodRPS" type="ecat:String5Type" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Код рода вагона (KIND_CAR.RV_CODE).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="TypeControl" type="CheckType" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Тип контроля (0 - условный, 1 - безусловный).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="TypeOgran" type="OgranType" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Тип ограничения (погрузка, выгрузка, погрузка-выгрузка. COMMON.PARAM_ID=264).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FrontPogr" type="ecat:IDShortPosType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Вместимость фронта погрузки.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ON_OFF" type="CheckType" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>0 - выключен, иначе - включен.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:simpleType name="OgranType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-2]{1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="CheckType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-1]{1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

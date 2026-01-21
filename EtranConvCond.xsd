@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО. КЗО - конвенционные запрещения и ограничения</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="ConvCondStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списков(статусов) КЗО. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает ConvCondStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getConvCond">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных КЗО. В ответ АС Этран возвращает getConvCondReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор (docid) КЗО</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getConvCondReply">
+        <xs:annotation>
+            <xs:documentation>Данные КЗО. Ответ на запрос getConvCond</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор (docid) КЗО</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ADDRESS" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Адрес</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                        <xs:element name="NUMCC" type="ecat:String20Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>№ КЗО Внутренний</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NUMCONTROL" type="ecat:String20Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>№ Контрольный</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DATEBEGIN" type="ecat:DateType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата начала действия</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DATEEND" type="ecat:DateType" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата окончания действия</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RESPPERSPOST" type="ecat:String70Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Должность ответственного лица</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RESPPERS" type="ecat:String70Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Ответственное лицо</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ADDTEXT" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Доп. текст КЗО</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CCTEXT" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Полный текст КЗО</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="NUMTELEGRAMM" type="ecat:String20Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>№ телеграммы</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DATETELEGRAMM" type="ecat:DateType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата телеграммы</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="USETYPE_ID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Тип использования.     
+ID по НСИ - COMMON для paramid=133</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CCTYPE_ID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Тип использования.     
+ID по НСИ - COMMON для paramid=132</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="SRCNUMCONTROL" type="ecat:String20Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Основание - №</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="SRCRESPPERS" type="ecat:String40Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Основание - Ответственное лицо</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CCRWSERVNAME" type="ecat:String40Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Основание - Служба ЖД основания</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="SRCTEXT" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Основание - Полный текст</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="FORMULASTR" type="ecat:LongStringType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Описание(текстовое) формулы для проверки</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="RECIPS" type="xs:string" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Станции назначения для проверки</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ABORTNUMCC" type="ecat:String20Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Внутренний № отмены</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ABORTNUMCONTROL" type="ecat:String20Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Контрольный № отмены</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="ABORTDATE" type="ecat:DateType" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата отмены</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="CONDDOCTYPE_ID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Тип огданичивающего документа (КЗО или Параграф). 
+ID по НСИ - COMMON для paramid=142</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="PERM_CC_ID" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор КЗО для разрешения</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="COMMENTS" type="ecat:String255Type" minOccurs="0"
+                            maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Коментарии (Краткое содержание)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="PR_COPY" type="xs:int" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Пригодно для автомат. проверки (1-Да, 2-Нет)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="RC_CAPLIMIT" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>% ограничения перерабатывающей способности</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" ref="CCOrg"/>
+                        <xs:element minOccurs="0" ref="CCCondItems"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+
+
+    <xs:element name="ConvCondStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос ConvCondStatus.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="ConvCond" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ConvCond">
+        <xs:annotation>
+            <xs:documentation>Одна запись КЗО</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа КЗО</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата КЗО</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocState" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CCOrg">
+        <xs:annotation>
+            <xs:documentation>Организация основания</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Name" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование организации основания</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CCCondItems">
+        <xs:annotation>
+            <xs:documentation>Пункты КЗО</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element maxOccurs="unbounded" name="CCCondItem">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="OrderNum" type="xs:int" minOccurs="1" maxOccurs="1">
+                                <xs:annotation>
+                                    <xs:documentation>Номер пункта</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="ItemText" type="ecat:LongStringType">
+                                <xs:annotation>
+                                    <xs:documentation>Текст пункта</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="ADDText" type="ecat:LongStringType">
+                                <xs:annotation>
+                                    <xs:documentation>Дополнительный текст пункта</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="tmp_id" type="xs:long">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор пункта </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="FormulaText" type="ecat:LongStringType">
+                                <xs:annotation>
+                                    <xs:documentation>Текстовое описание условия проверки</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

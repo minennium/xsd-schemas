@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="setAttestation">
+        <xs:annotation>
+            <xs:documentation>Запрос передачи в АС ЭТРАН информации об аттестации представителей грузоотправителя, грузополучателя в комиссии представителя инфраструктуры</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="AttestPersonID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор аттестуемого сотрудника.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Doc" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>МТУ/НТУ</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+
+                            <xs:element name="AttestNTU_MTU_ID" type="ecat:IDLongType"
+                                maxOccurs="unbounded" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор типа документа НТУ/МТУ АСКМ (NM_ID по НСИ ASKM_TU_LIST) </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+
+                        </xs:sequence>
+                    </xs:complexType>
+
+                </xs:element>
+                <xs:element name="Paragraphs" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Аттестуемые разделы</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="AttestTU_ID" type="ecat:IDLongType"
+                                maxOccurs="unbounded" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор типа документа ТУ по АСКМ(BASE_TU_ID по НСИ FASTENING) </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element minOccurs="0" name="tu_auto">
+                                <xs:annotation>
+                                    <xs:documentation>Ввод документа "Технические условия размещения и крепления автомобилей, автопоездов, автоприцепов, полуприцепов, съемных автомобильных кузовов в порожнем или груженом состоянии при перевозке в грузовых вагонах, утвержденные приказом Минтранса России от 26 июля 2017 г. № 278" </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="attestationPlaceID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор организации РЖД  (АФТО/ТЦФТО, принимающее аттестацию) по getOrgPassport</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="notState">
+                    <xs:annotation>
+                        <xs:documentation>Флаг создания заготовки. При укзаании параметра будет создана заготовка свидетельства без подачи на рассмотрение.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setAttestationReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на setAttestationnRequest (запрос передачи в АС ЭТРАН информации об аттестации представителей грузоотправителя, грузополучателя в комиссии представителя инфраструктуры)</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="AttestID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор свидетельства об атестации.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="AttestNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер свидетельства об аттестации.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestStateID" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния свидетельства.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestState" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния свидетельства.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestDateCreate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата создания свидетельства об аттестации.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestOrgID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ИД организации клиента
+</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestOrgOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации клиента.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestPersonID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор аттестуемого сотрудника.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestPersonFIO" type="ecat:String500Type">
+                            <xs:annotation>
+                                <xs:documentation>ФИО аттестуемого сотрудника.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestPersonPost" type="ecat:String500Type">
+                            <xs:annotation>
+                                <xs:documentation>Должность аттестуемого сотрудника.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Doc" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>МТУ/НТУ</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+
+                                    <xs:element name="AttestNTU_MTU_ID" type="ecat:IDLongType"
+                                        maxOccurs="unbounded" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор типа документа НТУ/МТУ АСКМ (NM_ID по НСИ ASKM_TU_LIST) </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+
+                                </xs:sequence>
+                            </xs:complexType>
+
+                        </xs:element>
+                        <xs:element name="Paragraphs" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Технические условия размещения и крепления грузов в железнодорожном подвижном составе (в соответствии с базой подсистемы АСКМ ТУ)</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="AttestTU_ID" type="ecat:IDLongType"
+                                        maxOccurs="unbounded" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор типа документа ТУ по АСКМ(BASE_TU_ID по НСИ FASTENING) </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="tu_auto">
+                                        <xs:annotation>
+                                            <xs:documentation>флаг наличия документа "Технические условия размещения и крепления автомобилей, автопоездов, автоприцепов, полуприцепов, съемных автомобильных кузовов в порожнем или груженом состоянии при перевозке в грузовых вагонах, утвержденные приказом Минтранса России от 26 июля 2017 г. № 278" </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="AttestNeedForECP" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="attestationPlaceID" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации РЖД  (АФТО/ТЦФТО, принимающее аттестацию) по getOrgPassport</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="attestationPlaceName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации РЖД  (АФТО/ТЦФТО, принимающее аттестацию)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getAttestationCert">
+        <xs:annotation>
+            <xs:documentation>Запрос данных документа "Сведения об аттетации".</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="AttestID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор свидетельства об атестации.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getAttestationCertReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на getAttestationCertInfo запрос данных документа "Сведения об аттетации".</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="AttestID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор свидетельства об атестации.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="AttestNum" type="ecat:String20Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер свидетельства об аттестации.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestStateID" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор состояния свидетельства.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestState" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование состояния свидетельства.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestDateCreate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата создания свидетельства об аттестации.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestOrgID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ИД организации клиента
+</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestOrgOKPO" type="ecat:TStringOKPO">
+                            <xs:annotation>
+                                <xs:documentation>ОКПО организации клиента.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestOrgName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestPersonID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор аттестуемого сотрудника.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestPersonFIO" type="ecat:String500Type">
+                            <xs:annotation>
+                                <xs:documentation>ФИО аттестуемого сотрудника.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="AttestPersonPost" type="ecat:String500Type">
+                            <xs:annotation>
+                                <xs:documentation>Должность аттестуемого сотрудника.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="Doc" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>МТУ/НТУ</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+
+                                    <xs:element name="AttestNTU_MTU_ID" type="ecat:IDLongType"
+                                        maxOccurs="unbounded" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор типа документа НТУ/МТУ АСКМ (NM_ID по НСИ ASKM_TU_LIST) </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+
+                                </xs:sequence>
+                            </xs:complexType>
+
+                        </xs:element>
+                        <xs:element name="Paragraphs" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Технические условия размещения и крепления грузов в железнодорожном подвижном составе (в соответствии с базой подсистемы АСКМ ТУ)</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="AttestTU_ID" type="ecat:IDLongType"
+                                        maxOccurs="unbounded" minOccurs="0">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор типа документа ТУ по АСКМ(BASE_TU_ID по НСИ FASTENING) </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="tu_auto">
+                                        <xs:annotation>
+                                            <xs:documentation>флаг наличия документа"Технические условия размещения и крепления автомобилей, автопоездов, автоприцепов, полуприцепов, съемных автомобильных кузовов в порожнем или груженом состоянии при перевозке в грузовых вагонах, утвержденные приказом Минтранса России от 26 июля 2017 г. № 278" </xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="AttestNeedForECP" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="attestationPlaceID" type="ecat:IDShortPosType"
+                            minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор организации РЖД  (АФТО/ТЦФТО, принимающее аттестацию) по getOrgPassport</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="attestationPlaceName" type="ecat:String255Type"
+                            minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Наименование организации РЖД  (АФТО/ТЦФТО, принимающее аттестацию)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="AttestationStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос статуса документа "Сведения об аттетации".</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Начиная с даты: больше или равно указанной даты .</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" type="ecat:DateTimeType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Заканчивая датой менее указанной даты </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="OperID" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>ID последней операции в диапазоне дат выполняемого запроса (для последующих запросов) </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="AttestationStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на AttestationStatus запрос статуса документа "Сведения об аттетации".</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="Attestation" maxOccurs="unbounded" minOccurs="0">
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="AttestID" type="ecat:IDLongType">
+                                        <xs:annotation>
+                                            <xs:documentation>ИД Свидетельства об аттестации.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="AttestNum" type="ecat:String20Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер свидетельства об аттестации.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="AttestStateID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>ИД состояния документа.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="AttestStateName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование состояния.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="AttestNeedForECP" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="AttestLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+
+                        </xs:element>
+                        <xs:element name="OperID" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>ID последней операции в диапазоне дат выполняемого запроса (для последующих запросов) </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperDate" type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Последняя дата диапазона выполнения запроса (для последующих запросов) </xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

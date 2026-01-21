@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+    <xs:element name="getSLClaim">
+        <xs:annotation>
+            <xs:documentation>Запрос АСУ ГО данных документа - заявки на оказание услуги по погрузке/выгрузке </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="xs:long">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="getSLClaimReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос getSLClaim</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="SLClaimData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SLClaimStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос списка документов с типом "Заявка на оказание услуги по погрузке/выгрузке" . Период запроса ограничен 3 часами.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:choice>
+                <xs:sequence>
+                    <xs:element name="fromDate" maxOccurs="1" type="ecat:DateTimeType">
+                        <xs:annotation>
+                            <xs:documentation>Дата начала периода.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                        <xs:annotation>
+                            <xs:documentation>Дата конца периода.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                </xs:sequence>
+                <xs:element name="OperId" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                    </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:choice>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SLClaimStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос SLClaimStatus </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" minOccurs="0" name="Claim">
+                            <xs:annotation>
+                                <xs:documentation>Одна запись найденной заявки</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="DocId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор Заявки</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocNum" type="ecat:String20Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер Заявки</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocDate" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата создания заявки</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="ClientID" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор организации - Клиента</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocState" type="ecat:String40Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Состояние документа</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="NeedForECP" type="xs:int" maxOccurs="1">
+                                        <xs:annotation>
+                                            <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.) </xs:documentation>
+                                        </xs:annotation>
+
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setServLoadClaim">
+        <xs:annotation>
+            <xs:documentation>Запрос подачи документа "Заявка на оказание услуги по погрузке/выгрузке" на согласование </xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element minOccurs="0" name="frontEndID" type="xs:long">
+                    <xs:annotation>
+                        <xs:documentation>Клиентский идентификатор передаваемого запроса</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OperType" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Вид операции ( 1 - Погрузка , 2 - Выгрузка).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="STCode" type="ecat:TSimpleCodeMod11">
+                    <xs:annotation>
+                        <xs:documentation>Код железнодорожной станции предоставления услуг (ST_CODE по НСИ STATION)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="PlaceOper">
+                    <xs:annotation>
+                        <xs:documentation>Места погрузки/выгрузки</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element maxOccurs="unbounded" name="Place" type="ecat:String255Type">
+                                <xs:annotation>
+                                    <xs:documentation>Место погрузки/выгрузки</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="MVolume" type="xs:long">
+                    <xs:annotation>
+                        <xs:documentation>Предполагаемый объем (в среднем в месяц) в вагонах</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FRCode" type="ecat:TSimpleCodeMod11">
+                    <xs:annotation>
+                        <xs:documentation>Код груза ЕТСНГ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="PackTypes">
+                    <xs:annotation>
+                        <xs:documentation>Типы упаковки</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element maxOccurs="10" name="PackType" type="xs:int">
+                                <xs:annotation>
+                                    <xs:documentation>Тип упаковки (POCKET по НСИ INV_PACK_TYPE_NSI)</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="OperResources" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Механизмы для осуществления грузовых операций</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="CarTypeID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Род подвижного состава (CAR_TYPE_ID по НСИ CAR_TYPE )</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="FinishDate" minOccurs="0" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата окончания действия заявки. (Значение по умолчанию - дата последнего числа текущего года).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setServLoadClaimReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос setServLoadClaim</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="SLClaimData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SLClaimRevoke">
+        <xs:annotation>
+            <xs:documentation>Запрос на отзыв документа "Заявка на оказание услуги по погрузке/выгрузке"</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="xs:long">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="Remark" type="ecat:LongStringType">
+                    <xs:annotation>
+                        <xs:documentation>Примечание к операции отзыва</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SLClaimRevokeReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос SLClaimRevoke</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="SLClaimData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SLClaimProlong">
+        <xs:annotation>
+            <xs:documentation>Запрос на продление документа "Заявка на оказание услуги по погрузке/выгрузке"</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocID" type="xs:long">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ProlongDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата продления заявки.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="Remark" type="ecat:LongStringType">
+                    <xs:annotation>
+                        <xs:documentation>Примечание к операции продления</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="SLClaimProlongReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос SLClaimProlong</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="SLClaimData"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:group name="SLClaimData">
+        <xs:annotation>
+            <xs:documentation>Структура сообщения - Данные заявки на оказание услуг по погрузке/выгрузке</xs:documentation>
+        </xs:annotation>
+        <xs:sequence>
+            <xs:element name="DocID" type="xs:long">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор документа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="NomZayav" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Номер заявки</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmStateID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmStateName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование состояния документа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmDateCreate" type="ecat:DateTimeType">
+                <xs:annotation>
+                    <xs:documentation>Дата создания заявки</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmLastOperDate" type="ecat:DateTimeType">
+                <xs:annotation>
+                    <xs:documentation>Дата последней операции по документу</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="clmDateReg" type="ecat:DateType" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Дата регистрации заявки</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="NeedForECP" type="xs:int" maxOccurs="1">
+                <xs:annotation>
+                    <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо, но не от организации пользователя, 2 - ЭЦП от организации пользователя, 3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от организации пользователя и откатывать нельзя.) </xs:documentation>
+                </xs:annotation>
+
+            </xs:element>
+            <xs:element name="ClorgID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор организации Клиента</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ClorgOKPO" type="ecat:TStringOKPO">
+                <xs:annotation>
+                    <xs:documentation>ОКПО организации - Клиента</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ClorgName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование организации -Клиента</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="OperType" type="xs:int">
+                <xs:annotation>
+                    <xs:documentation>Вид операции ( 1 - Погрузка , 2 - Выгрузка).</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="StationCode" type="ecat:TSimpleCodeMod11">
+                <xs:annotation>
+                    <xs:documentation>Код станции (ST_CODE по НСИ STATION)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="StationName" type="ecat:String40Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование станции</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element minOccurs="0" name="PlaceOper">
+                <xs:annotation>
+                    <xs:documentation>Места погрузки/выгрузки</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" name="Place" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Место погрузки/выгрузки</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="MVolume" type="xs:long">
+                <xs:annotation>
+                    <xs:documentation>Предполагаемый объем (в среднем в месяц) в вагонах</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="FRCode" type="ecat:TSimpleCodeMod11">
+                <xs:annotation>
+                    <xs:documentation>Код груза ЕТСНГ</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="FRName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование груза ЕТСНГ</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="OperResources" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Механизмы для осуществления грузовых операций</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="PackTypes" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Типы упаковки</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="PackType" maxOccurs="10">
+                            <xs:annotation>
+                                <xs:documentation>Запись типа упаковки</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="PackTypeID" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Тип упаковки (POCKET по НСИ INV_PACK_TYPE_NSI)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="PackTypeName" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование (NAME По НСИ INV_PACK_TYPE_NSI)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="CarTypeID" type="xs:int">
+                <xs:annotation>
+                    <xs:documentation>Род подвижного состава (CAR_TYPE_ID по НСИ CAR_TYPE )</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="CarTypeName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование рода пс (NAME по НСИ CAR_TYPE)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="PlaceOperRZD" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Места погрузки/выгрузки (заполняется Сотрудником ОАО "РЖД")</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="unbounded" name="Place">
+                            <xs:annotation>
+                                <xs:documentation>Запись одного места</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="LoadPlace" type="ecat:LongStringType">
+                                        <xs:annotation>
+                                            <xs:documentation>Место погрузки/выгрузки, Заполняется Сотрудником ОАО "РЖД"</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="Norms" type="ecat:String255Type">
+                                        <xs:annotation>
+                                            <xs:documentation>Технологические нормы на погрузку/выгрузку грузов в/из вагона</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="Dist" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Расстояние, за которое взимается сбор за подачу/уборку вагонов в оба конца, км</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="Capacity" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Вместимость мест погрузки/выгрузки</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="PodWags" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Возможное количество одновременной подачи вагонов на место общего пользования</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+
+            <xs:element name="FinishDate" type="ecat:DateType" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Дата окончания действия заявки. </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ProlongDate" minOccurs="0" type="ecat:DateType">
+                <xs:annotation>
+                    <xs:documentation>Дата продления заявки.</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:group>
+</xs:schema>

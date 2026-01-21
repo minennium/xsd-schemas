@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:msdata="urn:schemas-microsoft-com:xml-msdata"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:element name="BillDZStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных счета на погашение дебиторской задолженности. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает BillDZStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDLongType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getBillDZ">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных счета на погашение дебиторской задолженности. В ответ АС Этран возвращает getBillDZReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор счета на погашение дебиторской задолженности.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="Flag" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Флаг. 1-отдать только Счет - блок Act 
+                            2-отдать только Сопроводительное письмо к счету - блок DocList  
+                            0-отдать обе части документа: и Счет, и Сопроводительное письмо к счету. </xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="FlagType" default="0"/>
+                    </xs:complexType>
+                </xs:element>
+
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getBillDZReply">
+        <xs:annotation>
+            <xs:documentation>Данные счета на погашение дебиторской задолженности. Ответ на запрос getBillDZ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element name="DocId" type="ecat:IDShortPosType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор счета на погашение дебиторской задолженности</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="DocNum" type="ecat:String70Type">
+                            <xs:annotation>
+                                <xs:documentation>Номер счета на погашение дебиторской задолженности</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element ref="Bill" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>XML с данными счета на погашение дебиторской задолженности (из АСУФР)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element ref="DocList" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>XML с данными cопроводительного письма к счету (из АСУФР)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="BillDZStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос BillDZStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="billdz" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:IDLongType" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="billdz">
+        <xs:annotation>
+            <xs:documentation> Одна запись счета на погашение дебиторской задолженности.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="BillDZID">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор счета на погашение дебиторской задолженности.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="BillDZStateID">
+                    <xs:annotation>
+                        <xs:documentation>ID состояния счета на погашение дебиторской задолженности.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:Positive3" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="BillDZState" minOccurs="0" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Наименование состояния счета на погашение дебиторской задолженности.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String40Type" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="BillDZNumber">
+                    <xs:annotation>
+                        <xs:documentation>Номер счета на погашение дебиторской задолженности.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:String40Type" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="BillDZLastOper">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="Bill">
+        <xs:annotation>
+            <xs:documentation>XML с данными счета на погашение дебиторской задолженности (из АСУФР).</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="COMMON">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="item" minOccurs="1" maxOccurs="unbounded">
+                                <xs:annotation>
+                                    <xs:documentation>Данные таблицы</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:attribute name="name" type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation>Наименование услуги</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:attribute>
+                                    <xs:attribute name="summ_tariff" type="ecat:TMoney">
+                                        <xs:annotation>
+                                            <xs:documentation>Тариф</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:attribute>
+                                    <xs:attribute name="summ_nds" type="ecat:TMoney">
+                                        <xs:annotation>
+                                            <xs:documentation>НДС</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:attribute>
+                                    <xs:attribute name="summ_pay" type="ecat:TMoney">
+                                        <xs:annotation>
+                                            <xs:documentation>К оплате</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:attribute>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="doc_type">
+                            <xs:annotation>
+                                <xs:documentation>Тип документа</xs:documentation>
+                            </xs:annotation>
+                            <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                    <xs:enumeration value="DZ_INVOICE"/>
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="invoice_num" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Номер счета</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="invoice_date" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата счета</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="inn" type="ecat:inn">
+                            <xs:annotation>
+                                <xs:documentation>ИНН</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="kpp" type="ecat:kpp">
+                            <xs:annotation>
+                                <xs:documentation>КПП</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="receiver" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Получатель</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="receiver_address" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Адрес получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="bank" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Банк получателя</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="account_rub" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Руб. счет</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="account_corr" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Корр. счет</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="sender" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Грузоотправитель</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="payer" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Плательщик</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="payer_address" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Адрес плательщика</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="period_year" type="xs:gYear">
+                            <xs:annotation>
+                                <xs:documentation>Год</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="period_month" type="ecat:TMonth">
+                            <xs:annotation>
+                                <xs:documentation>Месяц</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="code_els" type="ecat:els">
+                            <xs:annotation>
+                                <xs:documentation>Код ЕЛС</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="contract_num" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Номер договора</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="contract_date" type="ecat:DateType">
+                            <xs:annotation>
+                                <xs:documentation>Дата договора</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="pp" type="xs:decimal">
+                            <xs:annotation>
+                                <xs:documentation>Пункт продаж</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="pv" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Пункт выдачи</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="total_tariff" type="ecat:TMoney">
+                            <xs:annotation>
+                                <xs:documentation>Тариф</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="total_nds" type="ecat:TMoney">
+                            <xs:annotation>
+                                <xs:documentation>НДС</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="total_pay" type="ecat:TMoney">
+                            <xs:annotation>
+                                <xs:documentation>К оплате</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="total_text" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>К оплате - прописью</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="DocList">
+        <xs:annotation>
+            <xs:documentation>XML с данными cопроводительного письма к счету (из АСУФР)</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="COMMON">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="item" minOccurs="1" maxOccurs="unbounded">
+                                <xs:annotation>
+                                    <xs:documentation>Данные таблицы</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:attribute name="num" type="xs:decimal">
+                                        <xs:annotation>
+                                            <xs:documentation>Порядковый номер</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:attribute>
+                                    <xs:attribute name="invoice_num" type="xs:string">
+                                        <xs:annotation>
+                                            <xs:documentation>Номер счета</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:attribute>
+                                    <xs:attribute name="invoice_date" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Дата счета</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:attribute>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:attribute name="doc_type">
+                            <xs:annotation>
+                                <xs:documentation>Тип документа</xs:documentation>
+                            </xs:annotation>
+                            <xs:simpleType>
+                                <xs:restriction base="xs:string">
+                                    <xs:enumeration value="DZ_LETTER"/>
+                                </xs:restriction>
+                            </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="to" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Кому</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="code_els" type="ecat:els">
+                            <xs:annotation>
+                                <xs:documentation>Код ЕЛС</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="station_code" type="ecat:TSimpleCodeMod11">
+                            <xs:annotation>
+                                <xs:documentation>Код станции</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                        <xs:attribute name="station_name" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Название станции</xs:documentation>
+                            </xs:annotation>
+                        </xs:attribute>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:simpleType name="FlagType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-2]{1}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

@@ -1,0 +1,243 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+  xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+  <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+    schemaLocation="EtranCategories.xsd"/>
+  <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+  <xs:annotation>
+    <xs:documentation>Сообщения информационного обмена АС Этран -внешнее АСУ.ЭГК</xs:documentation>
+  </xs:annotation>
+  <xs:element name="getEGK">
+    <xs:annotation>
+      <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных ЭГК</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence maxOccurs="1" minOccurs="1">
+        <xs:element name="EGK_id">
+          <xs:annotation>
+            <xs:documentation>Идентификатор ЭГК документа</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element maxOccurs="1" minOccurs="0" name="Doc_id">
+          <xs:annotation>
+            <xs:documentation>Идентификатор документа</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element maxOccurs="1" minOccurs="0" name="SD_TYPE_ID">
+          <xs:annotation>
+            <xs:documentation>Идентификатор типа ЭГК</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getEGKReply">
+    <xs:annotation>
+      <xs:documentation>Данные ЭГК. Ответ на запрос getEGK</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="SimpleAnswer">
+          <xs:sequence>
+            <xs:element name="EGK_id">
+              <xs:annotation>
+                <xs:documentation>Идентификатор ЭГК документа</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element maxOccurs="1" minOccurs="1" name="Doc_id">
+              <xs:annotation>
+                <xs:documentation>Идентификатор документа</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element maxOccurs="1" minOccurs="1" name="SD_TYPE_ID">
+              <xs:annotation>
+                <xs:documentation>Идентификатор типа ЭГК</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="EGK" type="ecat:LongStringType">
+              <xs:annotation>
+                <xs:documentation>Файл ЭГК в base64</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="FILEEXT" type="ecat:String20Type">
+              <xs:annotation>
+                <xs:documentation>Расширение файла</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="DESCR" type="ecat:LongStringType">
+              <xs:annotation>
+                <xs:documentation>Примечание</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+            <xs:element name="DATE_LOAD" type="ecat:DateTimeType">
+              <xs:annotation>
+                <xs:documentation>Дата и время загрузки файла в ЭТРАН</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEGK">
+    <xs:annotation>
+      <xs:documentation>Запрос из АСУ ГО в ЭТРАН для передачи данных ЭГК</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence maxOccurs="1" minOccurs="1">
+        <xs:element maxOccurs="1" minOccurs="1" name="Doc_id">
+          <xs:annotation>
+            <xs:documentation>Идентификатор документа</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element maxOccurs="1" minOccurs="1" name="SD_TYPE_ID" type="ecat:IDShortPosType">
+          <xs:annotation>
+            <xs:documentation>Идентификатор типа ЭГК (SD_TYPE_ID по НСИ SD_TYPES ) </xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="EGK" type="xs:string">
+          <xs:annotation>
+            <xs:documentation>Файл ЭГК в base64</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="FILEEXT" type="ecat:String20Type">
+          <xs:annotation>
+            <xs:documentation>Расширение файла</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="DESCR" type="ecat:LongStringType">
+          <xs:annotation>
+            <xs:documentation>Примечание</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetEGKReply">
+    <xs:annotation>
+      <xs:documentation>Результат приёма ЭГК.Ответ на запрос SetEGK.</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="SimpleAnswer">
+          <xs:sequence>
+            <xs:element name="EGK_id">
+              <xs:annotation>
+                <xs:documentation>Идентификатор ЭГК документа</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element maxOccurs="1" minOccurs="1" name="Doc_id">
+              <xs:annotation>
+                <xs:documentation>Идентификатор документа</xs:documentation>
+              </xs:annotation>
+              <xs:complexType>
+                <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+              </xs:complexType>
+            </xs:element>
+            <xs:element maxOccurs="1" minOccurs="1" name="SD_TYPE_ID">
+              <xs:annotation>
+                <xs:documentation>Идентификатор типа ЭГК</xs:documentation>
+              </xs:annotation>
+            </xs:element>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getEGKDocDescr">
+    <xs:annotation>
+      <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списка ЭГК по документу</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence maxOccurs="1" minOccurs="1">
+        <xs:element maxOccurs="1" minOccurs="1" name="Doc_id">
+          <xs:annotation>
+            <xs:documentation>Идентификатор документа</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getEGKDocDescrReply">
+    <xs:annotation>
+      <xs:documentation>Данные списка ЭГК по документу. Ответ на запрос getEGKDocDescr</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="SimpleAnswer">
+          <xs:sequence>
+            <xs:element maxOccurs="unbounded" minOccurs="0" ref="EGK"/>
+          </xs:sequence>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="EGK">
+    <xs:annotation>
+      <xs:documentation>Одна запись об ЭГК</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="EGK_id">
+          <xs:annotation>
+            <xs:documentation>Идентификатор ЭГК документа</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element maxOccurs="1" minOccurs="1" name="Doc_id">
+          <xs:annotation>
+            <xs:documentation>Идентификатор документа</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:attribute name="value" type="ecat:IDShortPosType" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element maxOccurs="1" minOccurs="1" name="SD_TYPE_ID">
+          <xs:annotation>
+            <xs:documentation>Идентификатор типа ЭГК</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="FILEEXT" type="ecat:String20Type">
+          <xs:annotation>
+            <xs:documentation>Расширение файла</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="DESCR" type="ecat:LongStringType">
+          <xs:annotation>
+            <xs:documentation>Примечание</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+        <xs:element name="DATE_LOAD" type="ecat:DateTimeType">
+          <xs:annotation>
+            <xs:documentation>Дата и время загрузки файла в ЭТРАН</xs:documentation>
+          </xs:annotation>
+        </xs:element>
+
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

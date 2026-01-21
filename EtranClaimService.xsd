@@ -1,0 +1,1537 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="ClaimServiceStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения списка заявок на оказание услуг. Рекомендуется запрашивать данные за период не более трех часов. В ответ АС Этран возвращает ClaimServiceStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation>
+                            Идентификатор элемента списка (обычно идентификатор операции в истории электронного документа) начиная с которого производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getClaimService">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных заявки на оказание услуг. В ответ АС Этран возвращает getClaimServiceReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="claimServiceID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор заявки оказанных услуг</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="setClaimService">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для создания заявки на оказание услуг. В ответ АС Этран возвращает setClaimServiceReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="claimcreatesign" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Признак создания документа.
+1 - создавать
+0 - не создавать, только расчёт суммы</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="claimServiceOffer" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер оферты</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="claimType" minOccurs="0" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Тип заявки
+тип заявки, возможные значения: (1- Заявка на оказание услуг (Значение по умолчанию); 6- Заявка на изменение доступа в ЭТРАН).</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:choice>
+                    <xs:sequence>
+                        <xs:annotation>
+                            <xs:documentation>Параметры для оформления заявки на оказание услуг (claimType=1)</xs:documentation>
+                        </xs:annotation>
+                        <xs:element name="claimServiceRespName" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>ФИО ответственного лица.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="claimServiceRespPost" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Должность ответственного лица.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="claimServiceRespMail" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>E-mail ответственного лица.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="claimServiceRespPhone" type="ecat:String255Type">
+                            <xs:annotation>
+                                <xs:documentation>Телефон ответственного лица.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="claimServiceRW" type="ecat:Positive3" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>ЖД оказания услуг. Для работ типов 1,3-6.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="claimServiceRespID" type="xs:int" minOccurs="0">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор ответственного лица</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:choice>
+                            <xs:sequence>
+                                <xs:annotation>
+                                    <xs:documentation>Для 2 типа работ. Начало работы по электронному обмену документами.</xs:documentation>
+                                </xs:annotation>
+                                <xs:element name="right">
+                                    <xs:annotation>
+                                        <xs:documentation> Cписок прав.</xs:documentation>
+                                    </xs:annotation>
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="rightID" type="xs:int" minOccurs="1"
+                                                maxOccurs="unbounded">
+                                                <xs:annotation>
+                                                  <xs:documentation>Идентификатор права ri_rights.riright_id.</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                                <xs:element name="operatorEDOOrgID" type="ecat:IDShortPosType"
+                                    minOccurs="0">
+                                    <xs:annotation>
+                                        <xs:documentation>Идентификатор организации оператора ЭДО, EDO_OPERATORS.ORG_ID</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="dateBegin" type="ecat:DateType">
+                                    <xs:annotation>
+                                        <xs:documentation>Дата начала обмена с ОАО "РЖД" электронными документами.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="EDOClientID" type="xs:string" minOccurs="0">
+                                    <xs:annotation>
+                                        <xs:documentation>Идентификатор клиента. Строка до 46 символов</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                            </xs:sequence>
+                            <xs:element name="AddEmpRight">
+                                <xs:annotation>
+                                    <xs:documentation>Для 3 типа работ. Расширение перечня прав (полномочий), типы ЭП</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element maxOccurs="unbounded" name="Row">
+                                            <xs:annotation>
+                                                <xs:documentation>Строка с одним сотрудником</xs:documentation>
+                                            </xs:annotation>
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                  <xs:annotation>
+                                                  <xs:documentation/>
+                                                  </xs:annotation>
+                                                  <xs:element name="rightDov" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation> Cписок прав.</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="rightID" type="xs:int"
+                                                  minOccurs="1" maxOccurs="unbounded">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор права ri_rights.riright_id.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+                                                  <xs:element name="UserChangeType"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип внесения изменений. 
+1 - Расширение полномочий, 2 - тип ЭП</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="ECPType"
+                                                  type="ecat:IDShortPosType" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип ЭП. 
+1 - УНЭП
+2 - КЭП
+3 - ПЭП</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="dateBeginDov"
+                                                  type="ecat:DateType" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата начала действия доверенности</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="dateEndDov" type="ecat:DateType"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата окончания действия доверенности</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="DovNumber"
+                                                  type="ecat:String40Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер доверенности</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="UserIDDov"
+                                                  type="ecat:IDShortPosType" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор пользователя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="SCPhoneNumber"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер телефона для подтверждения простой подписи.(sign confirmation). Вводится 10 числовых знаков в формате 9xxxxxxxxx.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="SNILS"
+                                                  type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Снилс (для УКЭП) (11 числовых символов) (только числа без разделителя), обязательный для ECPType= 2 (КЭП)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="UserMail"
+                                                  type="ecat:String70Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Email для подтверждения простой подписи в формате  __@__.__. Обязательно для ECPType=3.
+</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:sequence>
+                                <xs:annotation>
+                                    <xs:documentation>Для 1,4,5 типа работ.</xs:documentation>
+                                </xs:annotation>
+                                <xs:element name="workCS" minOccurs="1" maxOccurs="unbounded">
+                                    <xs:annotation>
+                                        <xs:documentation> Одна запись работ по заявке на оказание услуг.</xs:documentation>
+                                    </xs:annotation>
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="workID" type="ecat:IDShortPosType">
+                                                <xs:annotation>
+                                                  <xs:documentation>Идентификатор работы cps_works.work_id.</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                            <xs:element name="workASOZ" minOccurs="0"
+                                                maxOccurs="unbounded">
+                                                <xs:annotation>
+                                                  <xs:documentation> Одна запись работ по заявке АС ОЗ.</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="ASOZNumber" type="string1to11"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер заявки в АС ОЗ.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="ASOZStateID" type="xs:int"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор состояния заявки в АС ОЗ.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="ASOZStateName"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование состояния заявки в АС ОЗ.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="ASOZStateDate"
+                                                  type="ecat:DateTimeType" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>дата заявки в АС ОЗ.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="userFIO"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ФИО пользователя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="last_name"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Фамилия пользователя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="first_name"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Имя пользователя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="second_name"
+                                                  type="ecat:String255Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Отчество пользователя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="userlogin"
+                                                  type="ecat:String20Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Запрашиваемый логин (при регистрации пользователя)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="userMail"
+                                                  type="ecat:String70Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Адрес ЭП пользователя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="usermobilephone"
+                                                  type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер телефона в формате 9xxxxxxxxx – 10 цифр без пробелов</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                </xs:complexType>
+                                            </xs:element>
+                                            <xs:element name="valNumber" type="ecat:IDLongType"
+                                                minOccurs="0">
+                                                <xs:annotation>
+                                                  <xs:documentation>Числовое значение реквизита работы по заявке на ОУ.</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                            <xs:element name="valVarchar" type="ecat:LongStringType"
+                                                minOccurs="0">
+                                                <xs:annotation>
+                                                  <xs:documentation>Строковое значение реквизита работы по заявке на ОУ.</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                            <xs:element name="val2Number" type="ecat:IDLongType"
+                                                minOccurs="0">
+                                                <xs:annotation>
+                                                  <xs:documentation>Второй числовой параметр для работы.</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                                <xs:element minOccurs="0" name="NetworkNode" type="NetworkNodeType">
+                                    <xs:annotation>
+                                        <xs:documentation>Сетевой узел ViPNet.
+
+Указывается только для work_id=51 (Продление лицензии на право использования ПО VipNet Client)
+
+Справка: Для определения наименования рабочего места Вам необходимо в ПО ViPNet Client перейти в окно «Справка» —&gt; «О программе» ПО ViPNet Client» и скопировать наименование "Сетевой узел ViPNet" формата: "XX_ИНН_X_наименование".</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element ref="VipNetContract" minOccurs="0" maxOccurs="unbounded">
+                                    <xs:annotation>
+                                        <xs:documentation>Договор на поручение прав использования VipNet.</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                            </xs:sequence>
+                            <xs:sequence>
+                                <xs:annotation>
+                                    <xs:documentation>Для типа работ [9] - Внесение в паспорт клиента сотрудников предприятия</xs:documentation>
+                                </xs:annotation>
+                                <xs:element name="EmpToAdd">
+                                    <xs:annotation>
+                                        <xs:documentation>Добавляемые сотрудники</xs:documentation>
+                                    </xs:annotation>
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element maxOccurs="unbounded" name="Emp">
+                                                <xs:annotation>
+                                                  <xs:documentation>Запись с данными одного сотрудника</xs:documentation>
+                                                </xs:annotation>
+                                                <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="empLastName"
+                                                  type="ecat:String40Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Фамилия</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empFirstName"
+                                                  type="ecat:String40Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Имя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empSecondName"
+                                                  type="ecat:String40Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Отчество</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="DateBirth"
+                                                  type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата рождения</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empPost"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор должности по справочнику</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empPostFactName"
+                                                  type="ecat:String100Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Фактическое наименование должности</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="PassportType"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип документа удостоверения личности
+                                                            1 - Паспорт гражданина РФ
+                                                            2 - Паспорт гражданина СССР
+                                                            3 - Удостоверение личности
+                                                            4 - Военный билет
+                                                            5 - Паспорт гражданина иностранного государства</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="regAdress"
+                                                  type="ecat:String300Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Адрес регистрации</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrgAdressID"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор адреса организации пользователя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PasportSeries"
+                                                  type="ecat:String20Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Серия паспорта</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PasportNum" type="xs:string"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер паспорта (до 12 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="issueDepName" type="xs:string"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование отделения выдачи удостоверения личности (150 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="issueDate" type="ecat:DateType"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата выдачи</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Fax1" type="xs:string"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Факс 1 ( строка до 23 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Fax2" type="xs:string"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Факс2 ( строка до 23 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="TelNumGor"
+                                                  type="ecat:String40Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Телефон (городской)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="TelNumRZD"
+                                                  type="ecat:String40Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Телефон (РЖД)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="TelNumPrivate"
+                                                  type="ecat:String40Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Домашний телефон</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empEMAIL" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>E-MAIL (до 200 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="TELEX"
+                                                  type="ecat:String50Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Телекс</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="MobilePhone" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер мобильного телефона 10 знаков</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                </xs:complexType>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+
+                            </xs:sequence>
+                            <xs:sequence>
+                                <xs:annotation>
+                                    <xs:documentation>Для типа работ [10] - «Исключение из паспорта клиента сотрудников предприятия».</xs:documentation>
+                                </xs:annotation>
+                                <xs:element name="EmpToExclude">
+                                    <xs:annotation>
+                                        <xs:documentation>сотрудник, которого требуется исключить из паспорта организации.</xs:documentation>
+                                    </xs:annotation>
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="EmpID" type="ecat:IDShortPosType">
+                                                <xs:annotation>
+                                                  <xs:documentation>Идентификатор сотрудника</xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                            </xs:sequence>
+                            <xs:sequence>
+                                <xs:annotation>
+                                    <xs:documentation>Для типа работ "Тип электронной подписи организации"</xs:documentation>
+                                </xs:annotation>
+                                <xs:element name="OrgECPType">
+                                    <xs:annotation>
+                                        <xs:documentation>Тип электронной подписи организации.
+Алгоритм добавления / удаления типа электронной подписи настроен следующим образом: 
+В тегах ECPTypeID указываются идентификаторы типов электронной подписи, которые будут отмечены в заявке на оказание услуг, а затем в оферте. 
+Для удаления типа требуется не указать его идентификатор. 
+Т.е. , если пользователю необходимо исключить из оферты ЭОД/ИВУ тип электронной подписи УНЭП , то необходимо передать те типы, которые необходимо оставить , то есть ECPTypeID=2 и(или) ECPTypeID=3.   </xs:documentation>
+                                    </xs:annotation>
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element maxOccurs="unbounded" name="ECPTypeID"
+                                                minOccurs="0">
+                                                <xs:annotation>
+                                                  <xs:documentation>Идентификатор типа электронной подписи для оферты. 
+                                              
+                                                Тип ЭП. 
+                                                1 - УНЭП
+                                                2 - КЭП
+                                                3 - ПЭП(по умолчанию). </xs:documentation>
+                                                </xs:annotation>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                            </xs:sequence>
+                            <xs:element name="ExcEmpRight">
+                                <xs:annotation>
+                                    <xs:documentation>Исключение электронных документов (прав) (для 8 работы)</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="Row" maxOccurs="unbounded">
+                                            <xs:annotation>
+                                                <xs:documentation>Запись одного сотрудника на исключение</xs:documentation>
+                                            </xs:annotation>
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                  <xs:element name="UserIDDov"
+                                                  type="ecat:IDShortPosType" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор пользователя.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="rightDov" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation> Cписок прав на удаление.</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="rightID" type="xs:int"
+                                                  minOccurs="1" maxOccurs="unbounded">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор права ri_rights.riright_id.</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:choice>
+                        <xs:element maxOccurs="1" minOccurs="0" ref="UCAddress"/>
+                    </xs:sequence>
+                    <xs:sequence>
+                        <xs:annotation>
+                            <xs:documentation>Для claimType=6</xs:documentation>
+                        </xs:annotation>
+                        <xs:element name="claimChangeAccess">
+                            <xs:annotation>
+                                <xs:documentation>блок параметров для оформления заявки на изменение доступа в ЭТРАН. Обязательный для claimType = 6, для claimType=1 не обрабатывается</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="ChangeType" type="xs:int">
+                                        <xs:annotation>
+                                            <xs:documentation>Заявка на : 0 - Отключение пользователя; 1 - Продление полномочий</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element name="user_id" type="xs:long">
+                                        <xs:annotation>
+                                            <xs:documentation>Идентификатор пользователя организации</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                    <xs:element minOccurs="0" name="ChangeDate" type="ecat:DateType">
+                                        <xs:annotation>
+                                            <xs:documentation>Продлено до - Дата (Обязательный параметр при продлении полномочий ChangeType=1)</xs:documentation>
+                                        </xs:annotation>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:choice>
+
+            </xs:sequence>
+
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getClaimServiceReply">
+        <xs:annotation>
+            <xs:documentation>Данные заявки на оказание услуг. Ответ на запрос getClaimService</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="dataClaim"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ClaimServiceStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос ClaimServiceStatus</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="claimService" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:DateTimeType" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="0" maxOccurs="1">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного элемента списка, применяется для получения списка при следующей итерации</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:attribute name="value" type="ecat:IDLongType" use="required"/>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="claimService">
+        <xs:annotation>
+            <xs:documentation> Одна запись заявки на оказание услуг.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="claimServiceID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор заявки на оказание услуг.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="claimServiceStateID" type="ecat:Positive3">
+                    <xs:annotation>
+                        <xs:documentation>ID состояния  заявки на оказание услуг.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="claimServiceState" minOccurs="0" maxOccurs="1"
+                    type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование состояния  заявки на оказание услуг.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="claimServiceNumber" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер  заявки на оказание услуг.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="claimServiceLastOper" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="right">
+        <xs:annotation>
+            <xs:documentation> Одна запись списка прав.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="rightID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор права ri_rights.riright_id.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="rightName" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование права ri_rights.name.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="workCS">
+        <xs:annotation>
+            <xs:documentation> Одна запись работ по заявке на оказание услуг.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="workID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор работы cps_works.work_id.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="workName" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Наименование работы cps_works.name.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="workASOZ" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation> Одна запись работ по заявке АС ОЗ.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="ASOZNumber" type="string1to11" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор заявки в АС ОЗ.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="UserID" type="xs:int" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор заявки в АС ОЗ.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="last_name" type="ecat:String255Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Фамилия пользователя.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="first_name" type="ecat:String255Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Имя пользователя.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="second_name" type="ecat:String255Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Отчество пользователя.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="userFIO" type="ecat:String255Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>ФИО пользователя.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="ASOZStateName" type="ecat:String255Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Наименование состояния заявки в АС ОЗ</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="userlogin" type="ecat:String20Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Запрашиваемый логин (при регистрации пользователя)</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="propsName" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование реквизита работы.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="valNumber" type="ecat:IDLongType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Числовое значение реквизита работы по заявке на ОУ.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="strPropsName" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование строкового реквизита.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="valVarchar" type="ecat:LongStringType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Строковое значение реквизита работы по заявке на ОУ.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="propsName2" type="ecat:String255Type" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Наименование второго числового реквизита.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="val2Number" type="ecat:IDLongType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Второй числовой параметр для работы.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="factDateBegin" type="ecat:DateType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала выполнения работы.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="workCost" minOccurs="0" maxOccurs="unbounded">
+                    <xs:annotation>
+                        <xs:documentation> Одна запись списка работ по прейскуранту.</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="pricePoint" type="ecat:String100Type">
+                                <xs:annotation>
+                                    <xs:documentation>Пункт прайса.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="priceWorkName" type="ecat:String255Type">
+                                <xs:annotation>
+                                    <xs:documentation>Наименование строки прайса.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="workPrice" type="ecat:String40Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Рассчитанная стоимость по данной строке прайса.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="workCount" type="xs:int">
+                                <xs:annotation>
+                                    <xs:documentation>Количество, для которого считалась стоимость.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="VipNetContract">
+        <xs:annotation>
+            <xs:documentation> Одна запись договора на поручение прав использования VipNet.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="contractNumber" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер договора.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="dateBegin" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="dateEnd" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="pointNumber" type="ecat:LongStringType" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Номер абонентского пункта.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="UCAddress">
+        <xs:annotation>
+            <xs:documentation>Адрес доставки продуктов УЦ</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="PostIndex" type="xs:string" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Индекс (6 знаков)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+
+                <xs:element name="Region" type="ecat:String255Type" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Область</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="City" type="ecat:String40Type" maxOccurs="1" minOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Населённый пункт</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Address" type="ecat:String255Type" minOccurs="1" maxOccurs="1">
+                    <xs:annotation>
+                        <xs:documentation>Улица, дом, картира</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="RegionID" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор региона RG_ID по НСИ REGION</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="setClaimServiceReply">
+        <xs:annotation>
+            <xs:documentation>Данные заявки на оказание услуг. Ответ на запрос setClaimService</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:group ref="dataClaim"/>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:simpleType name="string1to11">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="11"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:group name="dataClaim">
+        <xs:sequence>
+            <xs:element name="claimServiceID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор заявки на оказание услуг</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="claimServiceNum" type="ecat:String40Type">
+                <xs:annotation>
+                    <xs:documentation>Номер заявки на оказание услуг</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="claimServiceOffer" type="ecat:String40Type">
+                <xs:annotation>
+                    <xs:documentation>Номер оферты</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="claimServiceDate" type="ecat:DateType">
+                <xs:annotation>
+                    <xs:documentation>Дата заявки на оказание услуг</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="claimServiceStateID" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="claimServiceState" type="ecat:String40Type">
+                <xs:annotation>
+                    <xs:documentation>Состояние документа</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="claimServiceOrgId" type="ecat:IDShortPosType">
+                <xs:annotation>
+                    <xs:documentation>Идентификатор организации заявителя в АС ЭТРАН.</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="claimServiceOrgName" type="ecat:String255Type">
+                <xs:annotation>
+                    <xs:documentation>Наименование организации заявителя.</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="claimType" type="xs:int">
+                <xs:annotation>
+                    <xs:documentation>Тип заявки
+                        тип заявки, возможные значения: (1- Заявка на оказание услуг (Значение по умолчанию); 6- Заявка на изменение доступа в ЭТРАН).</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:choice>
+                <xs:annotation>
+                    <xs:documentation>Формирование зависит от выбранного claimType</xs:documentation>
+                </xs:annotation>
+                <xs:sequence>
+                    <xs:annotation>
+                        <xs:documentation>Блок парамеров заявки claimType=1</xs:documentation>
+                    </xs:annotation>
+                    <xs:element name="claimServiceRespName" type="ecat:String255Type">
+                        <xs:annotation>
+                            <xs:documentation>ФИО ответственного лица.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="claimServiceRespPost" type="ecat:String255Type">
+                        <xs:annotation>
+                            <xs:documentation>Должность ответственного лица.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="claimServiceRespMail" type="ecat:String255Type">
+                        <xs:annotation>
+                            <xs:documentation>E-mail ответственного лица.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="claimServiceRespPhone" type="ecat:String255Type">
+                        <xs:annotation>
+                            <xs:documentation>Телефон ответственного лица.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="claimServiceS" type="ecat:String100Type">
+                        <xs:annotation>
+                            <xs:documentation>Наименование работ, NSI_DB.COMMON категори 912. Запятая - разделитель. Например ",1,2,5,"</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="claimServiceRW" type="ecat:Positive3" minOccurs="0">
+                        <xs:annotation>
+                            <xs:documentation>ЖД оказания услуг.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="claimServiceCost" type="ecat:TMoney" minOccurs="0">
+                        <xs:annotation>
+                            <xs:documentation>Стоимость работ по заявке на оказание услуг.</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:element name="claimServiceConnSign" type="xs:int" minOccurs="0">
+                        <xs:annotation>
+                            <xs:documentation>Признак первичного подключения
+                        1 - Первичное
+                        2 - Повторное</xs:documentation>
+                        </xs:annotation>
+                    </xs:element>
+                    <xs:choice>
+                        <xs:sequence>
+                            <xs:annotation>
+                                <xs:documentation>Для 2 типа работ. Начало работы по электронному обмену документами.</xs:documentation>
+                            </xs:annotation>
+                            <xs:element ref="right" minOccurs="1" maxOccurs="unbounded">
+                                <xs:annotation>
+                                    <xs:documentation>Список прав на электронные документы.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="operatorEDOOrgID" type="ecat:IDShortPosType"
+                                minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор организации оператора ЭДО, EDO_OPERATORS.ORG_ID</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="dateBegin" type="ecat:DateType" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Дата начала обмена с ОАО "РЖД" электронными документами.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element name="EDOClientID" type="ecat:String40Type" minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор клиента.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:element name="AddEmpRight">
+                            <xs:annotation>
+                                <xs:documentation>Сотрудники на добавление прав(полномочий). Формируется Для 3 типа работ. Расширение перечня прав (полномочий), типы ЭП</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="Row" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                            <xs:documentation>Записи сотрудников по заявке</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:annotation>
+                                                  <xs:documentation/>
+                                                </xs:annotation>
+                                                <xs:element name="rightDov" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation> Cписок прав.Обязательно для UserChangeType=1</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element maxOccurs="unbounded" ref="right"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                                <xs:element name="UserChangeType"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип внесения изменений. 
+                                            1 - Расширение полномочий, 2 - тип ЭП</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="ECPType"
+                                                  type="ecat:IDShortPosType" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип ЭП. 
+                                            1 - УНЭП
+                                            2 - КЭП
+                                            3 - ПЭП.
+                                            Обязательно для UserChangeType=2</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="dateBeginDov" type="ecat:DateType"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата начала действия доверенности</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="dateEndDov" type="ecat:DateType"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата окончания действия доверенности</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="DovNumber"
+                                                  type="ecat:String40Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер доверенности</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="UserIDDov"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор пользователя.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="UserFIODov"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ФИО пользователя</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="SCPhoneNumber"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер телефона для подтверждения простой подписи.(sign confirmation). Вводится 10 числовых знаков в формате 9xxxxxxxxx.
+                                            </xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="SNILS"
+                                                  type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Снилс (для УКЭП) (11 числовых символов) (только числа без разделителя), обязательный для ECPType= 2 (КЭП)</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="UserMail"
+                                                  type="ecat:String70Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Email для подтверждения простой подписи в формате  __@__.__. 
+                                                        </xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                        <xs:sequence>
+                            <xs:annotation>
+                                <xs:documentation>Для 1,4,5 типа работ.</xs:documentation>
+                            </xs:annotation>
+                            <xs:element ref="workCS" minOccurs="1" maxOccurs="unbounded">
+                                <xs:annotation>
+                                    <xs:documentation>Работа по заявке на оказание услуг</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element minOccurs="0" name="NetworkNode" type="NetworkNodeType">
+                                <xs:annotation>
+                                    <xs:documentation>Сетевой узел ViPNet.
+                            
+ Указывается только для work_id=51 (Продление лицензии на право использования ПО VipNet Client)
+                            
+                         </xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                            <xs:element ref="VipNetContract" minOccurs="0" maxOccurs="unbounded">
+                                <xs:annotation>
+                                    <xs:documentation>Договор на поручение прав использования VipNet.</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:sequence>
+                            <xs:annotation>
+                                <xs:documentation>Для типа работ [9] - Внесение в паспорт клиента сотрудников предприятия</xs:documentation>
+                            </xs:annotation>
+                            <xs:element name="EmpToAdd">
+                                <xs:annotation>
+                                    <xs:documentation>Добавляемые сотрудники</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element maxOccurs="unbounded" name="Emp">
+                                            <xs:annotation>
+                                                <xs:documentation>Запись с данными одного сотрудника</xs:documentation>
+                                            </xs:annotation>
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                  <xs:element name="EMP_ID"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор пользователя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empLastName"
+                                                  type="ecat:String40Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Фамилия</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empFirstName"
+                                                  type="ecat:String40Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Имя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empSecondName"
+                                                  type="ecat:String40Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Отчество</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="DateBirth"
+                                                  type="ecat:DateType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата рождения</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empPost"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор должности по справочнику</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empPostName"
+                                                  type="ecat:String70Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование должности по справочнику</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empPostFactName"
+                                                  type="ecat:String100Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Фактическое наименование должности</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="PassportType"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Тип документа удостоверения личности
+                                                                    1 - Паспорт гражданина РФ
+                                                                    2 - Паспорт гражданина СССР
+                                                                    3 - Удостоверение личности
+                                                                    4 - Военный билет
+                                                                    5 - Паспорт гражданина иностранного государства</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="regAdress"
+                                                  type="ecat:String300Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Адрес регистрации</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrgAdressID"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор адреса организации пользователя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="OrgAdress"
+                                                  type="ecat:LongStringType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Адрес организации пользователя</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PasportSeries"
+                                                  type="ecat:String20Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Серия паспорта</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="PasportNum" type="xs:string"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер паспорта (до 12 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="issueDepName" type="xs:string"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Наименование отделения выдачи удостоверения личности (150 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="issueDate" type="ecat:DateType"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Дата выдачи</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Fax1" type="xs:string"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Факс 1 ( строка до 23 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="Fax2" type="xs:string"
+                                                  minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Факс2 ( строка до 23 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="TelNumGor"
+                                                  type="ecat:String40Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Телефон (городской)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="TelNumRZD"
+                                                  type="ecat:String40Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Телефон (РЖД)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="TelNumPrivate"
+                                                  type="ecat:String40Type" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Домашний телефон</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="empEMAIL" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>E-MAIL (до 200 символов)</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element minOccurs="0" name="TELEX"
+                                                  type="ecat:String50Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Телекс</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                  <xs:element name="MobilePhone" type="xs:string">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Номер мобильного телефона 10 знаков</xs:documentation>
+                                                  </xs:annotation>
+                                                  </xs:element>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:sequence>
+                            <xs:annotation>
+                                <xs:documentation>Для типа работ [10] - «Исключение из паспорта клиента сотрудников предприятия».</xs:documentation>
+                            </xs:annotation>
+                            <xs:element name="EmpToExclude">
+                                <xs:annotation>
+                                    <xs:documentation>Исключаемый сотрудник,  из паспорта организации.</xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="EmpID" type="ecat:IDShortPosType">
+                                            <xs:annotation>
+                                                <xs:documentation>Идентификатор сотрудника</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="empLastName" type="ecat:String40Type">
+                                            <xs:annotation>
+                                                <xs:documentation>Фамилия</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="empFirstName" type="ecat:String40Type">
+                                            <xs:annotation>
+                                                <xs:documentation>Имя</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                        <xs:element name="empPostFactName" type="ecat:String100Type">
+                                            <xs:annotation>
+                                                <xs:documentation>Фактическое наименование должности</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:sequence>
+                            <xs:annotation>
+                                <xs:documentation>"Тип электронной подписи организации"</xs:documentation>
+                            </xs:annotation>
+                            <xs:element name="OrgECPType">
+                                <xs:annotation>
+                                    <xs:documentation>Тип электронной подписи организации.
+                                           </xs:documentation>
+                                </xs:annotation>
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element maxOccurs="unbounded" name="ECPTypeID">
+                                            <xs:annotation>
+                                                <xs:documentation>Идентификатор типа электронной подписи для оферты. 
+                                                        
+                                                        Тип ЭП. 
+                                                        1 - УНЭП
+                                                        2 - КЭП
+                                                        3 - ПЭП</xs:documentation>
+                                            </xs:annotation>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:element name="ExcEmpRight">
+                            <xs:annotation>
+                                <xs:documentation>Исключение электронных документов (прав) (для 8 работы)</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="Row" maxOccurs="unbounded">
+                                        <xs:annotation>
+                                            <xs:documentation>Запись одного сотрудника на исключение</xs:documentation>
+                                        </xs:annotation>
+                                        <xs:complexType>
+                                            <xs:sequence>
+                                                <xs:element name="UserIDDov"
+                                                  type="ecat:IDShortPosType">
+                                                  <xs:annotation>
+                                                  <xs:documentation>Идентификатор пользователя.</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element minOccurs="0" name="UserFIODov"
+                                                  type="ecat:String255Type">
+                                                  <xs:annotation>
+                                                  <xs:documentation>ФИО пользователя</xs:documentation>
+                                                  </xs:annotation>
+                                                </xs:element>
+                                                <xs:element name="rightDov" minOccurs="0">
+                                                  <xs:annotation>
+                                                  <xs:documentation> Cписок прав.Обязательно для UserChangeType=1</xs:documentation>
+                                                  </xs:annotation>
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element maxOccurs="unbounded" ref="right"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                </xs:element>
+                                            </xs:sequence>
+                                        </xs:complexType>
+                                    </xs:element>
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:choice>
+                    <xs:element maxOccurs="1" minOccurs="0" ref="UCAddress"/>
+                </xs:sequence>
+                <xs:sequence>
+                    <xs:annotation>
+                        <xs:documentation>Блок параметров заявки claimType =6</xs:documentation>
+                    </xs:annotation>
+                    <xs:element name="claimChangeAccess">
+                        <xs:annotation>
+                            <xs:documentation>блок параметров для заявки на изменение доступа в ЭТРАН. Обязательный для claimType = 6</xs:documentation>
+                        </xs:annotation>
+                        <xs:complexType>
+                            <xs:sequence>
+                                <xs:element name="ChangeType" type="xs:int">
+                                    <xs:annotation>
+                                        <xs:documentation>Заявка на : 0 - Отключение пользователя; 1 - Продление полномочий</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="User_id" type="xs:long">
+                                    <xs:annotation>
+                                        <xs:documentation>Идентификатор пользователя организации</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element name="User_Fio" type="ecat:String500Type">
+                                    <xs:annotation>
+                                        <xs:documentation>ФИО Пользователя</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                                <xs:element minOccurs="0" name="ChangeDate" type="ecat:DateType">
+                                    <xs:annotation>
+                                        <xs:documentation>Продлено до - Дата (Обязательный параметр при продлении полномочий ChangeType=1)</xs:documentation>
+                                    </xs:annotation>
+                                </xs:element>
+                            </xs:sequence>
+                        </xs:complexType>
+                    </xs:element>
+                </xs:sequence>
+            </xs:choice>
+        </xs:sequence>
+    </xs:group>
+    <xs:simpleType name="NetworkNodeType">
+        <xs:annotation>
+            <xs:documentation>Строка от 0 до 56 символов</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:string">
+            <xs:minLength value="0"/>
+            <xs:maxLength value="56"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

@@ -1,0 +1,1173 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+    xmlns:ecat="http://intellex.ru/Etran/ASUASU/Categories">
+    <xs:import namespace="http://intellex.ru/Etran/ASUASU/Categories"
+        schemaLocation="EtranCategories.xsd"/>
+    <xs:include schemaLocation="EtranCommonMessages.xsd"/>
+
+    <xs:include schemaLocation="EDO_DOC.xsd"/>
+    <xs:annotation>
+        <xs:documentation>Сообщения информационного обмена АС Этран - АСУ ГО.</xs:documentation>
+    </xs:annotation>
+
+    <xs:element name="ActStatus">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных актам общей формы и
+                коммерческим актам. Рекомендуется запрашивать данные за период не более трех часов.
+                В ответ АС Этран возвращает ActStatusReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fromDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата начала периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="toDate" minOccurs="0" maxOccurs="1" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата конца периода.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="OperId" minOccurs="0" maxOccurs="1" type="ecat:IDLongType">
+                    <xs:annotation>
+                        <xs:documentation> Идентификатор элемента списка (обычно идентификатор
+                            операции в истории электронного документа) начиная с которого
+                            производится выборка элементов списка при его сканировании
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getAct">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для получения данных акта общей формы КП ЭДО
+                и коммерческих актов. В ответ АС Этран возвращает getActReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта общей формы</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="getActReply">
+        <xs:annotation>
+            <xs:documentation>Данные акта. Ответ на запрос getAct. Тело документа КП ЭДО содержится в тегах
+                Doccontent в base64, описание приведено в Руководстве программиста в разделе 9 и в
+                схемах GU22.xsd, GU105.xsd.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:choice>
+                            <xs:sequence minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Документ ЕАСАПР</xs:documentation>
+                                </xs:annotation>
+                                <xs:element name="aofId" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                                <xs:element name="parentAofId" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofNum" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                                <xs:element name="aofSite" type="xs:string" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofStatus" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofStation" type="xs:string" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofReason" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofDate" type="xs:date" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="eventDateTime" type="xs:dateTime" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="eventDateTimeBegin" type="xs:dateTime"
+                                    minOccurs="0" maxOccurs="1"/>
+                                <xs:element name="aofCarrier" type="xs:string" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofDescription" type="xs:string" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="downtimeBeginEnd" type="xs:boolean" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="downtimeWayNum" type="xs:string" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="downtimeWayOwner" type="xs:string" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="downtimeChargingType" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="downtimeChargingReason" type="xs:string"
+                                    minOccurs="0" maxOccurs="1"/>
+                                <xs:element name="downtimeChargingDate" type="xs:date" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="downtimeChargingPerson" type="xs:string"
+                                    minOccurs="0" maxOccurs="1"/>
+                                <xs:element name="key_aof" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                                <xs:element name="telId" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                                <xs:element name="paymentId" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofOwner" type="xs:string" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofProlongDay" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofReasonDelay" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofReasonFailure" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="aofStationInput" type="xs:string" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="force_save" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="orderId" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                                <xs:element name="query" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                                <xs:element name="clientid" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="failureId" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="delayTimeCO31" type="xs:float" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="AppDuration" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="delayTime" type="xs:int" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="tgnlResponsible" type="xs:string" minOccurs="0"
+                                    maxOccurs="1"/>
+                                <xs:element name="participant" minOccurs="0" maxOccurs="unbounded">
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="participantName" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="participantPosition" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="participantSign" type="xs:boolean"
+                                                minOccurs="0" maxOccurs="1"/>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                                <xs:element name="train" minOccurs="0" maxOccurs="1">
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="trainStage" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="trainNum" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="trainIndex" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="trainDateTime" type="xs:dateTime"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="asideOrderNum" type="xs:int"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="asideOrderDateTime" type="xs:dateTime"
+                                                minOccurs="0" maxOccurs="1"/>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                                <xs:element name="carriage" minOccurs="0" maxOccurs="unbounded">
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="carNum" type="xs:string" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="carType" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="carAxles" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="carCapacity" type="xs:int"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="carTare" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="carCaliber" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="carOwner" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="weightDoc" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="weightWeighing" type="xs:int"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="maintenanceContract" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="vu25Num" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="vu25Date" type="xs:date" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="vu36Num" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="vu36Date" type="xs:date" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="carListStation" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="carListDate" type="xs:date"
+                                                minOccurs="0" maxOccurs="1"/>
+
+                                            <xs:element name="aof1" type="xs:string" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="carOwnerAlt" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="carAG" type="xs:boolean" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="carStatus" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+
+
+                                            <xs:element name="shipment" minOccurs="0"
+                                                maxOccurs="unbounded">
+                                                <xs:complexType>
+                                                  <xs:sequence>
+
+                                                  <xs:element name="send" minOccurs="0"
+                                                  maxOccurs="1">
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="sendNum" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sendType" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sendDateTime" type="xs:dateTime"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sendDelivery" type="xs:date"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sendProlong" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sender" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="senderName" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="reciever" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="recieverName" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="stationFrom" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="stationFromName"
+                                                  type="xs:string" minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="stationTo" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="stationToName" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="uno" type="xs:int" minOccurs="0"
+                                                  maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+
+                                                  <xs:element name="cont" minOccurs="0"
+                                                  maxOccurs="1">
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="contNum" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="contSize" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="contOwner" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="contOwnerAlt" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+
+                                                  <xs:element name="cargo" minOccurs="0"
+                                                  maxOccurs="1">
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="cargoCode" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="cargoName" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+
+                                                  <xs:element name="zpu" minOccurs="0" maxOccurs="1">
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="zpuType" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="zpuNum" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+
+                                                  </xs:sequence>
+                                                </xs:complexType>
+                                            </xs:element>
+
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                                <xs:element name="receiverejection" minOccurs="0" maxOccurs="1">
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="VagWithCargo" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="OccupiedWayType" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="RejectionReason" type="xs:int"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="Norma" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="Responsibility" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="receiverejectionadd" minOccurs="0"
+                                                maxOccurs="unbounded">
+                                                <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="Id" type="xs:int" minOccurs="0"
+                                                  maxOccurs="1"/>
+                                                  <xs:element name="DocType" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="DocDate" type="xs:dateTime"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="DocNum" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                </xs:complexType>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                                <xs:element name="receiveacception" minOccurs="0" maxOccurs="1">
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="pushakts" minOccurs="0"
+                                                maxOccurs="unbounded">
+                                                <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="AktOfNum" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                </xs:complexType>
+                                            </xs:element>
+                                            <xs:element name="popakts" minOccurs="0"
+                                                maxOccurs="unbounded">
+                                                <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="AktOfNum" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="AktDate" type="xs:dateTime"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="AktSite" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="AktNum" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="Checked" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                </xs:complexType>
+                                            </xs:element>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                                <xs:element name="info_pay" minOccurs="0" maxOccurs="unbounded">
+                                    <xs:complexType>
+                                        <xs:sequence>
+                                            <xs:element name="idDelay" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="carNum" type="xs:string" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="contNum" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="sendUno" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="stationDelay" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="dateBegin" type="xs:dateTime"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="dateEnd" type="xs:dateTime"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="aktBegin" type="xs:string"
+                                                minOccurs="0" maxOccurs="1"/>
+                                            <xs:element name="aktEnd" type="xs:string" minOccurs="0"
+                                                maxOccurs="1"/>
+                                            <xs:element name="delayTime" type="xs:int" minOccurs="0"
+                                                maxOccurs="1"/>
+                                        </xs:sequence>
+                                    </xs:complexType>
+                                </xs:element>
+                            </xs:sequence>
+                            <xs:sequence minOccurs="0">
+                                <xs:annotation>
+                                    <xs:documentation>Документ КП ЭДО</xs:documentation>
+                                </xs:annotation>
+                                <xs:element minOccurs="0" ref="Request">
+                                    <xs:annotation>
+                                        <xs:documentation/>
+                                    </xs:annotation>
+                                </xs:element>
+                            </xs:sequence>
+                        </xs:choice>
+                        <xs:element ref="DocState"/>
+                    </xs:sequence>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActAgreement">
+        <xs:annotation>
+            <xs:documentation>Запрос из АСУ ГО в ЭТРАН для подписания/отклонения акта общей формы и
+                коммерческого акта. В ответ АС Этран возвращает ActAgreementReply</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта общей формы</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Action" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор действия. 
+0 - отклонить акт
+1 - подписать акт
+2- с разногласиями (для документов ГУ-23 с ИД причин 441, 1277)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Comment" type="ecat:String255Type">
+                    <xs:annotation>
+                        <xs:documentation>Причина отклонения для неформализованного ввода - не более 150 символов.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="Reason" maxOccurs="unbounded" minOccurs="0">
+                    <xs:annotation>
+                        <xs:documentation>Причина отклонения</xs:documentation>
+                    </xs:annotation>
+                    <xs:complexType>
+                        <xs:sequence maxOccurs="1" minOccurs="1">
+                            <xs:element name="Reason_ID" type="ecat:IDShortPosType">
+                                <xs:annotation>
+                                    <xs:documentation>Идентификатор причины отклонения из НСИ. 
+Для акта ГУ-22 причина выбирается по НСИ GU22_REASON.
+Для акта ГУ-23 причина выбирается по НСИ ACT_REASON</xs:documentation>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActAgreementReply">
+        <xs:annotation>
+            <xs:documentation>Данные акта общей формы. Ответ на запрос
+                ActAgreement</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:choice>
+                        <xs:sequence>
+                            <xs:annotation>
+                                <xs:documentation>Документ ЕАСАПР</xs:documentation>
+                            </xs:annotation>
+                            <xs:element name="aofId" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="parentAofId" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="aofNum" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="aofSite" type="xs:string" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="aofStatus" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="aofStation" type="xs:string" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="aofReason" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="aofDate" type="xs:date" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="eventDateTime" type="xs:dateTime" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="eventDateTimeBegin" type="xs:dateTime" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="aofCarrier" type="xs:string" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="aofDescription" type="xs:string" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="downtimeBeginEnd" type="xs:boolean" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="downtimeWayNum" type="xs:string" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="downtimeWayOwner" type="xs:string" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="downtimeChargingType" type="xs:int" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="downtimeChargingReason" type="xs:string" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="downtimeChargingDate" type="xs:date" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="downtimeChargingPerson" type="xs:string" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="key_aof" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="telId" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="paymentId" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="aofOwner" type="xs:string" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="aofProlongDay" type="xs:int" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="aofReasonDelay" type="xs:int" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="aofReasonFailure" type="xs:int" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="aofStationInput" type="xs:string" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="force_save" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="orderId" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="query" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="clientid" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="failureId" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="delayTimeCO31" type="xs:float" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="AppDuration" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="delayTime" type="xs:int" minOccurs="0" maxOccurs="1"/>
+                            <xs:element name="tgnlResponsible" type="xs:string" minOccurs="0"
+                                maxOccurs="1"/>
+                            <xs:element name="participant" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="participantName" type="xs:string"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="participantPosition" type="xs:string"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="participantSign" type="xs:boolean"
+                                            minOccurs="0" maxOccurs="1"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="train" minOccurs="0" maxOccurs="1">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="trainStage" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="trainNum" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="trainIndex" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="trainDateTime" type="xs:dateTime"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="asideOrderNum" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="asideOrderDateTime" type="xs:dateTime"
+                                            minOccurs="0" maxOccurs="1"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="carriage" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="carNum" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carType" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carAxles" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carCapacity" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carTare" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carCaliber" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carOwner" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="weightDoc" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="weightWeighing" type="xs:int"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="maintenanceContract" type="xs:string"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="vu25Num" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="vu25Date" type="xs:date" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="vu36Num" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="vu36Date" type="xs:date" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carListStation" type="xs:string"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="carListDate" type="xs:date" minOccurs="0"
+                                            maxOccurs="1"/>
+
+                                        <xs:element name="aof1" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carOwnerAlt" type="xs:string"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="carAG" type="xs:boolean" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carStatus" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+
+
+                                        <xs:element name="shipment" minOccurs="0"
+                                            maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+
+                                                  <xs:element name="send" minOccurs="0"
+                                                  maxOccurs="1">
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="sendNum" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sendType" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sendDateTime" type="xs:dateTime"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sendDelivery" type="xs:date"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sendProlong" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="sender" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="senderName" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="reciever" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="recieverName" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="stationFrom" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="stationFromName"
+                                                  type="xs:string" minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="stationTo" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="stationToName" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="uno" type="xs:int" minOccurs="0"
+                                                  maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+
+                                                  <xs:element name="cont" minOccurs="0"
+                                                  maxOccurs="1">
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="contNum" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="contSize" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="contOwner" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="contOwnerAlt" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+
+                                                  <xs:element name="cargo" minOccurs="0"
+                                                  maxOccurs="1">
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="cargoCode" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="cargoName" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+
+                                                  <xs:element name="zpu" minOccurs="0" maxOccurs="1">
+                                                  <xs:complexType>
+                                                  <xs:sequence>
+                                                  <xs:element name="zpuType" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="zpuNum" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  </xs:sequence>
+                                                  </xs:complexType>
+                                                  </xs:element>
+
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="receiverejection" minOccurs="0" maxOccurs="1">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="VagWithCargo" type="xs:string"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="OccupiedWayType" type="xs:string"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="RejectionReason" type="xs:int"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="Norma" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="Responsibility" type="xs:string"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="receiverejectionadd" minOccurs="0"
+                                            maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                  <xs:element name="Id" type="xs:int" minOccurs="0"
+                                                  maxOccurs="1"/>
+                                                  <xs:element name="DocType" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="DocDate" type="xs:dateTime"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="DocNum" type="xs:string"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="receiveacception" minOccurs="0" maxOccurs="1">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="pushakts" minOccurs="0"
+                                            maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                  <xs:element name="AktOfNum" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                        <xs:element name="popakts" minOccurs="0"
+                                            maxOccurs="unbounded">
+                                            <xs:complexType>
+                                                <xs:sequence>
+                                                  <xs:element name="AktOfNum" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="AktDate" type="xs:dateTime"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="AktSite" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="AktNum" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                  <xs:element name="Checked" type="xs:int"
+                                                  minOccurs="0" maxOccurs="1"/>
+                                                </xs:sequence>
+                                            </xs:complexType>
+                                        </xs:element>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                            <xs:element name="info_pay" minOccurs="0" maxOccurs="unbounded">
+                                <xs:complexType>
+                                    <xs:sequence>
+                                        <xs:element name="idDelay" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="carNum" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="contNum" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="sendUno" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="stationDelay" type="xs:string"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="dateBegin" type="xs:dateTime"
+                                            minOccurs="0" maxOccurs="1"/>
+                                        <xs:element name="dateEnd" type="xs:dateTime" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="aktBegin" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="aktEnd" type="xs:string" minOccurs="0"
+                                            maxOccurs="1"/>
+                                        <xs:element name="delayTime" type="xs:int" minOccurs="0"
+                                            maxOccurs="1"/>
+                                    </xs:sequence>
+                                </xs:complexType>
+                            </xs:element>
+                        </xs:sequence>
+                        <xs:sequence>
+                            <xs:annotation>
+                                <xs:documentation>Документ КП ЭДО</xs:documentation>
+                            </xs:annotation>
+                            <xs:element minOccurs="0" ref="Request">
+                                <xs:annotation>
+                                    <xs:documentation/>
+                                </xs:annotation>
+                            </xs:element>
+                        </xs:sequence>
+                    </xs:choice>
+
+
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="ActStatusReply">
+        <xs:annotation>
+            <xs:documentation>Ответ на запрос ActStatus.</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:complexContent>
+                <xs:extension base="SimpleAnswer">
+                    <xs:sequence>
+                        <xs:element ref="Act" minOccurs="0" maxOccurs="unbounded"> </xs:element>
+                        <xs:element name="OperDate" minOccurs="1" maxOccurs="1"
+                            type="ecat:DateTimeType">
+                            <xs:annotation>
+                                <xs:documentation>Дата последнего проанализированного элемента
+                                    списка, применяется для получения списка при следующей
+                                    итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="OperId" minOccurs="1" maxOccurs="1" type="ecat:IDLongType">
+                            <xs:annotation>
+                                <xs:documentation>Идентификатор последнего проанализированного
+                                    элемента списка, применяется для получения списка при следующей
+                                    итерации</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:extension>
+            </xs:complexContent>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Act">
+        <xs:annotation>
+            <xs:documentation>Одна запись акта</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DocId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор акта общей формы</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ActType" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Тип акта. 0-Акт ЕАСАПР 1-Акт КП ЭДО</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="NeedForEcp" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Ожидание ЭЦП (-2 - Признак оформления документа по
+                            технологии с использованием ЭЦП не вычислен, -1 - Документ оформлен не
+                            по технологии с использованием ЭЦП, 0 – ЭЦП не ожидается, 1 - ЭЦП надо,
+                            но не от организации пользователя, 2 - ЭЦП от организации пользователя,
+                            3 - ЭЦП от организации пользователя, но ТаймАут просрочен, 4 - ЭЦП от
+                            организации пользователя и откатывать нельзя.)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocNum" type="ecat:String20Type">
+                    <xs:annotation>
+                        <xs:documentation>Номер акта общей формы</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocDate" type="ecat:DateType">
+                    <xs:annotation>
+                        <xs:documentation>Дата акта общей формы</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocStateId" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор состояния документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocState" type="ecat:String40Type">
+                    <xs:annotation>
+                        <xs:documentation>Состояние документа</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="DocLastOper" type="ecat:DateTimeType">
+                    <xs:annotation>
+                        <xs:documentation>Дата последней операции над документом.</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="Reason">
+        <xs:annotation>
+            <xs:documentation>Причина отклонения</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence maxOccurs="1" minOccurs="1">
+                <xs:element name="Reason_ID" type="ecat:IDShortPosType">
+                    <xs:annotation>
+                        <xs:documentation>Идентификатор причины отклонения из НСИ</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="data">
+        <xs:annotation>
+            <xs:documentation>Данные Акта КП ЭДО</xs:documentation>
+        </xs:annotation>
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="reason_act_code" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Код причины составления акта</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="reason_delay_code" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>ИД причины задержки</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="downtime_begin_end" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Признак акта на простой(начало или окончания простоя 0 = начало 1 = окончание)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="event_date_time" type="xs:dateTime">
+                    <xs:annotation>
+                        <xs:documentation>Дата и время начала или окончания простоя</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="number" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер акта ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="railway_station_name" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Название станции на которой оформляется Акт ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="railway_station_code" type="int6">
+                    <xs:annotation>
+                        <xs:documentation>Код станции на которой оформляется Акт ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="railway_name" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Название железной дороги которой принадлежит станция на которой оформляется Акт ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="train_number" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Номер поезда по которому оформляется Акт ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="train_index" type="string_index">
+                    <xs:annotation>
+                        <xs:documentation>Индекс поезда по которому оформляется Акт ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="arrival_date" type="rjddate">
+                    <xs:annotation>
+                        <xs:documentation>Дата прибытия поезда по которому оформляется Акт ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="arrival_time" type="rjdtime">
+                    <xs:annotation>
+                        <xs:documentation>Время прибытия поезда по которому оформляется Акт ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="train_path" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Название перегона на котором оформляется Акт ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="date" type="rjddate">
+                    <xs:annotation>
+                        <xs:documentation>Дата оформления Акта ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="person" type="person_type"/>
+                <xs:element minOccurs="0" name="transporter" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Название организации-перевозчика вагона по которому оформляется Акт ГУ-23</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="railway_station_from_name" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Название станции отправления</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="railway_station_from_code" type="int6">
+                    <xs:annotation>
+                        <xs:documentation>Код станции отправления</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="railway_station_to_name" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Название станции назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="railway_station_to_code" type="int6">
+                    <xs:annotation>
+                        <xs:documentation>Код станции назначения</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="depart_number" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Отправка №. Указывается номер накладной</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="depart_date" type="rjddate">
+                    <xs:annotation>
+                        <xs:documentation>Дата приема груза к перевозке</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="wagon" type="wagon_type"/>
+                <xs:element name="print_form" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Печатная форма документа. (передается закодированный контент в Base 64 )</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="reasons" type="reasons_type"/>
+                <xs:element minOccurs="0" name="client" type="xs:string">
+                    <xs:annotation>
+                        <xs:documentation>Наименование клиента</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="orgid" type="xs:int">
+                    <xs:annotation>
+                        <xs:documentation>Id клиента в АС ЭТРАН (id ПУЖТ)</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name=" client_okpo" type="okpo">
+                    <xs:annotation>
+                        <xs:documentation>ОКПО клиента</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="client_inn" type="inn">
+                    <xs:annotation>
+                        <xs:documentation>ИНН клиента</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element minOccurs="0" name="client_kpp" type="kpp">
+                    <xs:annotation>
+                        <xs:documentation>КПП клиента</xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:complexType name="person_type">
+        <xs:sequence>
+            <xs:element maxOccurs="15" minOccurs="2" name="row">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="person_name" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>ФИО представителя ОАО «РЖД» или клиента, присутствующего при составлении акта</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="person_appointment" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Наименование должности представителя ОАО «РЖД» или клиента, присутствующего при составлении акта</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="company_name" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Наименование предприятия (станции) представителя ОАО «РЖД» или клиента</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="company_code" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Отраслевой код предприятия ОАО «РЖД». Передается при составлении ГУ-23 с участием других структурных подразделений ОАО «РЖД»</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="wagon_type">
+        <xs:sequence>
+            <xs:element maxOccurs="150" minOccurs="1" name="row">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="wagon_number" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Вагон, контейнер №</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="cargo_name" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Наименование груза</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="aof_id_begin" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>ИД акта на начало задержки</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="aof_number_begin" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Номер акта на начало задержки</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="dt_begin" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Дата и время начала задержки (формат ISO yyyy-mm-ddThh:mm)</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element minOccurs="0" name="prolong_day" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>Количество суток продления</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="send_info" type="send_type"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="send_type">
+        <xs:sequence>
+            <xs:element minOccurs="0" name="row">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="uno" type="xs:int">
+                            <xs:annotation>
+                                <xs:documentation>УНО</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="reasons_type">
+        <xs:sequence>
+            <xs:element maxOccurs="200" name="row">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element maxOccurs="15" name="info" type="xs:string">
+                            <xs:annotation>
+                                <xs:documentation>Описание обстоятельств, вызвавших составление акта</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:simpleType name="rjddate">
+        <xs:restriction base="xs:string">
+            <xs:pattern
+                value="((([0][1-9])|([1-2][0-9])|([3][0-1]))[.](([0][1-9])|([1][0-2]))[.]\d{4})?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="rjdtime">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(([0-1][0-9])|([2][0-3]))[:]([0-5][0-9])"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="string_index">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\w{4}[\s+]\w{3}[\s+]\w{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="int6">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(\d{1,6})?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="inn">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(\d{1,16})?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="kpp">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(\d{1,15})?"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="okpo">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(\d{1,11})?"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>
